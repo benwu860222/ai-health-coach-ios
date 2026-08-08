@@ -2,9 +2,18 @@
 
 ## 文件狀態
 
-Draft for Product Owner, privacy/legal and AI-processor approval.
+Draft — Product Owner approved Taiwan and United States launch storefronts, Traditional Chinese and English launch languages, and an individual-developer App Store seller type on 2026-08-08. Privacy/legal, contact and AI-processor approvals remain pending.
 
 本文件是 MVP 的產品與工程政策，不是正式對外 Privacy Policy，也不取代適用市場的法律審查。Blocking decisions 未解決前不得加入 `gate:ready-for-dev`，不得處理真實 Production 健康資料或 meal images。
+
+## 已核准的 launch context
+
+- Launch storefronts：Taiwan 與 United States
+- Launch languages：Traditional Chinese (`zh-Hant`) 與 English (`en`)
+- App Store seller／data-controller type：individual developer
+- Product Owner 尚需提供 individual developer 的實際 legal name、jurisdiction、public support contact、privacy／deletion contact、security contact 及 public policy URLs。
+- HealthKit purpose strings、consent、disclaimer、escalation、meal-estimate、billing、deletion、support 與 incident copy 必須在 `zh-Hant` 和 `en` 保持相同語意、安全門檻與資料承諾。
+- Storefront 或語言不得改變資料最小化、retention、prohibited outputs、conservative fallback 或 deletion policy。
 
 ## 原則
 
@@ -189,7 +198,7 @@ Production processor 必須在合約與實際設定上確認：
 - 支援刪除／incident process
 - 傳輸與靜態加密
 - subprocessors 可被揭露
-- 使用區域符合核准 launch markets
+- processor storage／processing region、subprocessors 與 cross-border transfer basis 已針對 Taiwan 和 United States storefronts 完成揭露與 privacy/legal review
 - processor failure 不會把 request body寫入可長期搜尋的 logs
 
 未取得上述證據前，只能使用 synthetic data，不能處理真實 Production HealthKit summary 或 meal image。
@@ -421,7 +430,7 @@ Automated schema tests fail builds when any forbidden health, meal, prompt, outp
 
 ### AC-P14 Store and policy consistency
 
-The in-app Privacy Policy, App Store privacy answers, processor list, HealthKit usage descriptions and observed network traffic describe the same data practices.
+The `zh-Hant` and `en` in-app Privacy Policy, App Store privacy answers, processor list, HealthKit usage descriptions and observed network traffic describe the same data practices for Taiwan and United States storefronts.
 
 ### AC-P15 Production restriction
 
