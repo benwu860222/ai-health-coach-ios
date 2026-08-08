@@ -4,7 +4,7 @@
 
 Build a native iOS fitness and lifestyle coach that translates Apple Health signals into understandable daily recovery, training, and nutrition guidance. Use SwiftUI, SwiftData, and HealthKit. Treat Android as out of scope for the MVP.
 
-The Linear project `AI Health Coach iOS` in team `Benwu workspace` is the source of truth for product scope and workflow state.
+The Linear project `AI Health Coach iOS` in team `AI Health Coach` (`AHC`) is the source of truth for product scope and workflow state.
 
 ## Delivery workflow
 
@@ -23,7 +23,7 @@ Use Linear labels:
 - `gate:ready-for-dev`, `gate:ready-for-qa`, `gate:release-approved`
 - `risk:health-safety`
 
-For human-readable ticket titles and comments, use `[Product Manager]`, `[Coding Engineer]`, or `[QA Engineer]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `BEN-5` are team-generated identifiers, not role names.
+For human-readable ticket titles and comments, use `[Product Manager]`, `[Coding Engineer]`, or `[QA Engineer]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `AHC-5` are team-generated identifiers, not role names.
 
 Do not infer readiness from a label alone. Verify the linked specification, commit, checks, QA evidence, and provider state.
 
