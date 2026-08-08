@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#E8F1F8"/>
+  <circle cx="128" cy="132" r="78" fill="#FFFFFF" stroke="#245B82" stroke-width="8"/>
+  <path d="M72 126c20-30 44-37 67-16 17-19 36-15 51 12-21 37-86 53-118 4z" fill="#72A67A"/>
+  <circle cx="106" cy="118" r="14" fill="#E7B65B"/>
+  <circle cx="151" cy="135" r="17" fill="#D77965"/>
+  <text x="128" y="224" text-anchor="middle" font-family="system-ui" font-size="18" fill="#245B82">SYNTHETIC</text>
+</svg>
