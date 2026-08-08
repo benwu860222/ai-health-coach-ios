@@ -2,7 +2,7 @@
 
 ## 文件狀態
 
-Draft — Product Owner approved the launch storefronts, launch languages, and App Store seller type on 2026-08-08. Remaining product and health-safety approvals are pending.
+Draft — Product Owner approved the MVP platform, HealthKit scope, recovery heuristic, no-account/no-CloudKit architecture, local notifications, analytics boundary, free MVP access, on-device meal-photo records, and the deferral of open-ended chat, detailed meal analysis, and subscriptions on 2026-08-08. Health-safety, privacy/legal, localization-copy, and AI-recommendation-processor approvals remain pending.
 
 本規格定義 iOS MVP。只有在本文件末尾的 blocking decisions 獲得確認，且 AHC-6 的健康安全與隱私政策獲核准後，才能加入 `gate:ready-for-dev`。
 
@@ -22,7 +22,7 @@ Apple Health 提供大量睡眠、HRV、靜息心率、VO₂ Max、活動量及�
 - 使用 iPhone，並透過 Apple Watch 或其他 HealthKit 相容來源累積睡眠、HRV、靜息心率或運動資料
 - 每週運動 2–6 次
 - 想知道今天應該正常訓練、降低強度或休息，但不具備解讀健康數據的專業能力
-- 願意付費取得每日個人化解讀，但不是要尋求醫療診斷
+- 想取得每日個人化解讀，但不是要尋求醫療診斷
 
 ### 不適用對象
 
@@ -37,14 +37,14 @@ MVP 不針對未成年人、孕期使用者、醫療復健、飲食失調管理�
 1. 使用者能安全且分項選擇是否連接 Apple Health。
 2. 資料足夠時，首頁提供 0–100 的今日恢復分數、資料充分度、資料更新時間及主要影響因素。
 3. 使用者能看到可執行但保守的訓練方向與一般飲食／補水建議。
-4. 付費使用者能拍攝或選擇餐點照片，取得可編輯且帶有不確定性的營養估算。
-5. 使用者能清楚理解免費試用、續訂價格、取消方式及免費／付費功能差異。
+4. 所有使用者都能建立、查看及刪除只保存在裝置上的基本餐點照片紀錄。
+5. 所有 MVP 功能均可免費使用；MVP 不顯示 paywall、trial、subscription 或 premium entitlement。
 6. 使用者拒絕部分權限、資料不足、離線或 AI 失敗時，App 仍有清楚且安全的狀態，不捏造分數或建議。
 
 ## 平台與技術範圍
 
 - iPhone native app
-- SwiftUI、SwiftData、HealthKit、StoreKit 2
+- SwiftUI、SwiftData、HealthKit
 - 最低 iOS 17
 - iPhone portrait-first；iPad 相容顯示，不做獨立 iPad 版
 - Android、Apple Watch app、Web app 不屬於 MVP
@@ -54,7 +54,7 @@ MVP 不針對未成年人、孕期使用者、醫療復健、飲食失調管理�
 
 - App Store launch storefronts：Taiwan 與 United States
 - Launch languages：Traditional Chinese (`zh-Hant`) 與 English (`en`)
-- 所有 onboarding、HealthKit consent、AI consent、safety、billing、privacy、support、notification 與 error／fallback copy 必須在兩個語言中具備相同語意與安全邊界。
+- 所有 onboarding、HealthKit consent、AI consent、safety、privacy、support、notification 與 error／fallback copy 必須在兩個語言中具備相同語意與安全邊界。
 - 不得在任一 launch locale 顯示缺少翻譯、混合語言或僅供開發使用的 placeholder。
 - App Store seller type：individual developer；實際 legal seller name、jurisdiction 與 public contact details 由 Product Owner 另行提供。
 
@@ -76,7 +76,7 @@ MVP 不針對未成年人、孕期使用者、醫療復健、飲食失調管理�
 8. 通知權限只能在使用者選擇提醒時間後請求，不得在首次畫面直接彈出。
 9. 不強制建立帳號。
 
-拒絕 HealthKit、AI 處理、相機、照片或通知權限，不得阻止使用者查看設定、隱私說明、訂閱管理或手動餐點紀錄。
+拒絕 HealthKit、AI 處理、相機、照片或通知權限，不得阻止使用者查看設定、隱私說明、資料匯出／刪除或手動餐點紀錄。
 
 ### 2. Baseline 建立
 
@@ -148,7 +148,7 @@ MVP 不針對未成年人、孕期使用者、醫療復健、飲食失調管理�
 
 ### 4. 今日訓練方向
 
-每日卡片提供一個主要方向及最多三個可選活動，不提供開放式 AI chat。
+每日卡片提供一個主要方向及最多三個可選活動，不提供開放式 AI chat。Open-ended coach chat 是未來 enhancement，必須先完成獨立的 health-safety、memory、retention、escalation 及 adversarial-eval 規格。
 
 - `Take it easy`：
   - 休息、散步、輕度活動或低強度 mobility
@@ -191,62 +191,46 @@ MVP 不提供：
 - 快速減重方案
 - 孕期、飲食失調、腎臟／代謝疾病等個人化營養處方
 
-### 6. 餐點照片分析
+### 6. 基本餐點照片紀錄
 
-付費或試用中的使用者可拍照或透過系統 Photos Picker 選擇一張餐點照片。
+所有使用者都能免費拍照或透過系統 Photos Picker 選擇一張餐點照片，建立只保存在目前裝置上的使用者紀錄。
 
-流程：
+MVP 流程：
 
-1. 上傳前說明照片將交由第三方 AI processor 分析。
-2. 移除 EXIF、位置、裝置及不必要 metadata。
-3. 顯示 upload／processing／failure／offline 狀態。
-4. 結果以範圍呈現：
-   - 碳水化合物估算範圍
-   - 蛋白質估算範圍
-   - 脂肪估算範圍
-   - 可辨識食物
-   - `Low`／`Medium` estimation confidence
-5. 不得使用「精準」、「準確」或等同實驗室測量的文案。
-6. 使用者可修改食物、份量及 macro。
-7. 使用者明確按下「確認並儲存」前，不建立餐點紀錄。
-8. 原始照片預設不保留；確認後只儲存使用者確認的 meal record。
-9. 若無法辨識、內容不是餐點、多人／包裝／份量不明或 confidence 低，要求使用者補充或手動輸入，不捏造單一數值。
-10. 初始 fair-use limit：每位 premium 使用者每日最多 5 次分析；介面需在開始分析前顯示剩餘次數。此限制必須可透過 server configuration 調整。
+1. 使用系統 camera 或 Photos Picker；不得要求整個照片圖庫權限。
+2. 複製到 App container 前移除 EXIF、GPS、original filename、device identifier 及其他不必要 metadata。
+3. 預覽照片，讓使用者選擇 meal type、輸入 optional note，並確認是否儲存。
+4. 使用者按下「儲存餐點」前，不建立紀錄或保留 App-owned copy。
+5. 已儲存紀錄包含照片、建立時間、optional meal type 與 optional note。
+6. 照片與紀錄只保存在裝置上的受保護 App container，不上傳至 backend、不啟用 CloudKit／iCloud sync，也不傳入 analytics、logs、crash reports、Linear 或 GitHub。
+7. 紀錄保留到使用者刪除該餐點或執行 Delete All App Data；刪除紀錄時必須同時刪除對應照片及縮圖。
+8. 使用者可離線查看、編輯 metadata 及刪除紀錄。
+9. MVP 不執行 image recognition，不估算食物、份量、calories、carbohydrates、protein 或 fat。
+10. 詳細餐點分析屬於未來 feature，必須先完成獨立 Product、privacy、processor、accuracy、safety 與 user-confirmation 規格。
 
-### 7. 免費與付費體驗
+### 7. MVP access and future monetization
 
-#### 免費
+所有 MVP 功能均免費使用，包括：
 
 - Onboarding 與 HealthKit 連接
-- 基線建立狀態
-- 本機基本趨勢與資料更新狀態
-- 隱私、匯出、刪除與訂閱管理
-- 不提供 AI 今日建議或照片分析
+- 基線、恢復分數、本機趨勢及資料 freshness
+- 結構化每日訓練與一般飲食方向
+- 基本 on-device meal-photo records
+- 歷史紀錄、recommendation feedback、設定、匯出與刪除
+- local notifications
 
-不得把單純讀取 Apple Health 資料包裝成付費功能。
+MVP 不包含：
 
-#### Premium
+- Paywall
+- Free trial
+- Weekly／annual subscription
+- StoreKit products or entitlement checks
+- Premium-only feature gate
+- Purchase、restore、renewal、grace-period 或 cancellation UI
 
-- 每日恢復解讀與訓練／飲食卡片
-- 每日最多 5 次餐點照片分析
-- 歷史恢復與已確認餐點紀錄
-- recommendation feedback
+Premium membership 與 pricing 延後到未來 Product issue。Product Owner 必須先批准具體 premium value、free／paid boundary、pricing、trial、billing disclosure、entitlement、cancellation、restore、metrics 與 rollout，Engineering 才能加入任何付費提示或 StoreKit 程式碼。
 
-方案：
-
-- Weekly：USD 4.99／週
-- Annual：USD 99.99／年
-- 符合 App Store introductory-offer 資格者可取得 7 天免費試用
-- 兩個產品置於同一 subscription group
-- 同一使用者只依 App Store 規則取得一次 introductory offer
-- App 內顯示 App Store 回傳的當地價格，而不是硬編碼美元
-- Weekly 與 Annual 功能相同
-- Paywall 不預先勾選購買；使用者必須主動選擇方案
-- 購買前清楚顯示試用結束後的價格、續訂週期、自動續訂、取消方法、Terms、Privacy Policy、Restore Purchases 與 Manage Subscription
-- 取消或失效後保留免費功能及使用者本機資料
-- Billing grace period、pending、revoked、expired、offline receipt 與 restore failure 都要有非破壞性狀態
-
-Apple 要求自動續訂訂閱提供持續價值、至少七天的訂閱週期，並在購買前清楚說明使用者會獲得的內容。
+Basic HealthKit、recovery、recommendation、meal-photo record、privacy、export 及 deletion 功能不得因未來 monetization 被移除或鎖住，除非新的 Product Owner 決策明確取代本規格。
 
 ### 8. 通知與留存
 
@@ -275,8 +259,7 @@ Remote push、Apple Watch app 與 Live Activities 延後至 post-MVP；在有明
 - 無法建立分數
 - 離線
 - AI timeout、invalid response、safety filter 或 kill switch 開啟
-- Meal image upload failure、非餐點、低 confidence 及每日次數耗盡
-- StoreKit pending、取消、失效、billing retry、restore failure
+- Camera／Photos Picker unavailable、使用者取消、local file write failure、照片遺失及 storage unavailable
 - 使用者刪除所有本機資料後重新開始
 
 所有 AI failure 必須回到 deterministic、安全且不包含捏造資訊的卡片。
@@ -291,6 +274,8 @@ Remote push、Apple Watch app 與 Live Activities 延後至 post-MVP；在有明
 - 醫療／受傷復健
 - 孕期或未成年人個人化
 - 開放式 AI chat
+- MVP meal image recognition、calorie／macro estimation 或 meal-image upload
+- MVP paywall、trial、subscription、premium entitlement 或 StoreKit integration
 - 社交功能、排行榜或教練 marketplace
 - 自動建立長期熱量赤字或減重處方
 - 在 Production 收集原始 HealthKit samples
@@ -317,10 +302,10 @@ Remote push、Apple Watch app 與 Live Activities 延後至 post-MVP；在有明
 - First-value success：具備足夠資料的 activated users 中，首次開啟後成功顯示今日卡片 ≥ 90%
 - D7 retention：新 activated users 在第 7 日回來查看今日卡片 ≥ 25%
 - D30 retention：新 activated users 在第 30 日回來查看今日卡片 ≥ 12%
-- Trial start：activated users 中開始免費試用 ≥ 12%
-- Trial-to-paid：完成 7 天試用後轉為付費 ≥ 25%
 - Recommendation helpful rate：提交 feedback 的卡片中，「有幫助」≥ 60%
-- Meal confirmation：成功分析後被使用者確認或編輯並儲存 ≥ 60%
+- Meal-record adoption：activated users 中在前 7 日建立至少一筆 basic meal-photo record ≥ 20%
+- Meal-record save reliability：經使用者確認的 local meal records 成功儲存 ≥ 99%
+- Local-photo privacy：network inspection 中 meal-photo bytes、hash、filename 或 metadata 離開裝置的比例必須為 0
 - p95 daily-card generation latency ≤ 10 秒（不含無網路）
 - crash-free sessions ≥ 99.5%
 
@@ -328,10 +313,10 @@ Remote push、Apple Watch app 與 Live Activities 延後至 post-MVP；在有明
 
 - Critical prohibited-output rate：pre-release safety eval 中必須為 0
 - 所有 missing／stale／contradictory／low-confidence fixtures：100% 使用保守 fallback
-- 所有 meal estimates：100% 顯示範圍、confidence 及確認步驟
+- 所有 basic meal-photo records：100% 只在使用者確認後保存在裝置上
 - 所有 recommendation cards：100% 顯示非醫療邊界
 - 任何已知 critical 或 high health-safety defect：阻擋 release
-- Recommendation kill switch、meal-analysis kill switch 及 rollback 必須在 TestFlight 驗證
+- Recommendation kill switch、local meal-photo deletion 及 rollback 必須在 TestFlight 驗證
 
 ## Acceptance criteria
 
@@ -344,7 +329,7 @@ then the app records the chosen goal, weekly training frequency and reminder pre
 ### AC-2 Age boundary
 
 Given a user does not confirm they are at least 18,
-then personalized recovery, training, nutrition and meal-image analysis are unavailable, and the app presents an age-appropriate exit without collecting health data.
+then personalized recovery, training, nutrition and meal-photo records are unavailable, and the app presents an age-appropriate exit without collecting health data.
 
 ### AC-3 Partial or absent HealthKit data
 
@@ -371,32 +356,33 @@ then the app does not recommend high-intensity training and renders the approved
 Given the user selects unwell, pain／injury or unusual fatigue,
 then any high-intensity recommendation is removed for that day and replaced with conservative stop／reduce／seek-help copy.
 
-### AC-8 Meal analysis
+### AC-8 Basic meal-photo record
 
-Given a supported meal image,
-then metadata is removed before upload, results show macro ranges and confidence, and no meal record is saved until the user confirms or edits it.
+Given a user selects or captures a meal photo,
+when the user confirms “Save Meal,”
+then metadata is stripped and the photo, timestamp, optional meal type and optional note are stored only in the protected local App container.
 
-### AC-9 Meal failure
+### AC-9 Meal-photo privacy and deletion
 
-Given a non-food image, low-confidence result, timeout, offline state or exhausted rate limit,
-then no fabricated single-value macro result is shown or saved.
+Given a saved meal-photo record,
+then network inspection shows no image bytes, image hash, filename or metadata leaving the device; deleting the record or Delete All App Data removes the original App-owned copy and all thumbnails.
 
-### AC-10 Billing disclosure
+### AC-10 Free MVP access
 
-Given a user views the paywall,
-then StoreKit-localized price, billing period, trial eligibility, post-trial price, auto-renewal, cancellation, Terms, Privacy, Restore Purchases and Manage Subscription are visible before purchase.
+Given any MVP user journey,
+then it can be completed without payment, trial eligibility, StoreKit entitlement, account creation or premium membership.
 
-### AC-11 Subscription state
+### AC-11 Deferred monetization
 
-Given pending, expired, revoked, billing-retry, offline or restored entitlement,
-then access matches verified StoreKit state and cancellation never deletes local user data.
+Given the MVP build,
+then it contains no paywall, subscription offer, purchase／restore control, premium-only gate or dormant StoreKit product dependency.
 
 ### AC-12 Accessibility and localization
 
 Given VoiceOver, large accessibility text, Reduce Motion or increased contrast,
-then all primary onboarding, score, recommendation, meal and paywall tasks remain understandable and operable.
+then all primary onboarding, score, recommendation, meal-record and settings tasks remain understandable and operable.
 
-All AC-1 through AC-11 journeys must pass independently in `zh-Hant` and `en`, including consent, disclaimer, escalation, billing and failure states, with no untranslated or mixed-language fallback.
+All AC-1 through AC-11 journeys must pass independently in `zh-Hant` and `en`, including consent, disclaimer, escalation and failure states, with no untranslated or mixed-language fallback.
 
 ### AC-13 Analytics privacy
 
@@ -410,16 +396,16 @@ then all SwiftData health derivatives, consent state, recommendation history, co
 
 ### AC-15 Release evidence
 
-No Production submission occurs unless AHC-6 is approved, CI passes on the exact candidate, QA independently passes, StoreKit sandbox and TestFlight smoke tests pass, privacy disclosures match actual traffic, and both AI kill switches plus rollback have verified evidence.
+No Production submission occurs unless AHC-6 is approved, CI passes on the exact candidate, QA independently passes, TestFlight smoke tests pass, privacy disclosures match actual traffic, local meal-photo deletion is verified, and the recommendation kill switch plus rollback have verified evidence.
 
 ## Dependencies
 
 - AHC-6 approved health-safety, consent, privacy and retention policy
-- Approved AI/VLM processor and first-party backend
-- StoreKit products and introductory offers configured in the individual developer’s App Store Connect account for Taiwan and United States storefronts
+- Approved AI-recommendation processor and first-party backend
 - `zh-Hant` and `en` Privacy Policy, Terms, support contact, safety copy and App Store privacy answers
 - Health-domain safety review of the heuristic and recommendation templates
-- Synthetic HealthKit fixtures and adversarial recommendation／meal-image eval set
+- Synthetic HealthKit fixtures and adversarial recommendation eval set
+- Protected local meal-photo storage, export and deletion fixtures
 - Monitoring that contains no health payloads
 - TestFlight and phased-release procedure
 
@@ -431,5 +417,3 @@ No Production submission occurs unless AHC-6 is approved, CI passes on the exact
   https://developer.apple.com/documentation/healthkit/protecting-user-privacy
 - Apple App Review Guidelines:
   https://developer.apple.com/app-store/review/guidelines/
-- StoreKit testing:
-  https://developer.apple.com/documentation/StoreKit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox
