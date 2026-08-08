@@ -2,7 +2,7 @@
 
 ## 文件狀態
 
-Draft for Product Owner approval.
+Draft — Product Owner approved the launch storefronts, launch languages, and App Store seller type on 2026-08-08. Remaining product and health-safety approvals are pending.
 
 本規格定義 iOS MVP。只有在本文件末尾的 blocking decisions 獲得確認，且 AHC-6 的健康安全與隱私政策獲核准後，才能加入 `gate:ready-for-dev`。
 
@@ -49,6 +49,14 @@ MVP 不針對未成年人、孕期使用者、醫療復健、飲食失調管理�
 - iPhone portrait-first；iPad 相容顯示，不做獨立 iPad 版
 - Android、Apple Watch app、Web app 不屬於 MVP
 - Apple Watch 可作為 HealthKit 資料來源，但 MVP 不建立 watchOS app
+
+## 已核准的發布設定
+
+- App Store launch storefronts：Taiwan 與 United States
+- Launch languages：Traditional Chinese (`zh-Hant`) 與 English (`en`)
+- 所有 onboarding、HealthKit consent、AI consent、safety、billing、privacy、support、notification 與 error／fallback copy 必須在兩個語言中具備相同語意與安全邊界。
+- 不得在任一 launch locale 顯示缺少翻譯、混合語言或僅供開發使用的 placeholder。
+- App Store seller type：individual developer；實際 legal seller name、jurisdiction 與 public contact details 由 Product Owner 另行提供。
 
 ## MVP 使用者流程
 
@@ -383,10 +391,12 @@ then StoreKit-localized price, billing period, trial eligibility, post-trial pri
 Given pending, expired, revoked, billing-retry, offline or restored entitlement,
 then access matches verified StoreKit state and cancellation never deletes local user data.
 
-### AC-12 Accessibility
+### AC-12 Accessibility and localization
 
 Given VoiceOver, large accessibility text, Reduce Motion or increased contrast,
 then all primary onboarding, score, recommendation, meal and paywall tasks remain understandable and operable.
+
+All AC-1 through AC-11 journeys must pass independently in `zh-Hant` and `en`, including consent, disclaimer, escalation, billing and failure states, with no untranslated or mixed-language fallback.
 
 ### AC-13 Analytics privacy
 
@@ -406,8 +416,8 @@ No Production submission occurs unless AHC-6 is approved, CI passes on the exact
 
 - AHC-6 approved health-safety, consent, privacy and retention policy
 - Approved AI/VLM processor and first-party backend
-- StoreKit products and introductory offers configured in App Store Connect
-- Privacy Policy, Terms, support contact and App Store privacy answers
+- StoreKit products and introductory offers configured in the individual developer’s App Store Connect account for Taiwan and United States storefronts
+- `zh-Hant` and `en` Privacy Policy, Terms, support contact, safety copy and App Store privacy answers
 - Health-domain safety review of the heuristic and recommendation templates
 - Synthetic HealthKit fixtures and adversarial recommendation／meal-image eval set
 - Monitoring that contains no health payloads
