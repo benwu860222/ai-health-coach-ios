@@ -23,6 +23,8 @@ Use Linear labels:
 - `gate:ready-for-dev`, `gate:ready-for-qa`, `gate:release-approved`
 - `risk:health-safety`
 
+For human-readable ticket titles, use `[PM]`, `[ENG]`, or `[QA]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `BEN-5` are team-generated identifiers, not role names.
+
 Do not infer readiness from a label alone. Verify the linked specification, commit, checks, QA evidence, and provider state.
 
 ## Safety and privacy invariants
@@ -53,4 +55,3 @@ Do not infer readiness from a label alone. Verify the linked specification, comm
 - HealthKit privacy: https://developer.apple.com/documentation/healthkit/protecting-user-privacy
 - StoreKit testing: https://developer.apple.com/documentation/StoreKit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox
 - OpenAI image inputs: https://developers.openai.com/api/docs/guides/images-vision
-
