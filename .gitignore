@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.cer
+*.key
+*.env
+.env.*
+!.env.example
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+
