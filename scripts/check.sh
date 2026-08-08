@@ -5,7 +5,7 @@ project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 derived_data="${TMPDIR:-/tmp}/ai-health-coach-derived-data"
 
 cd "$project_dir"
-./scripts/scope_guard.sh
+bash ./scripts/scope_guard.sh
 
 xcodebuild \
   -project AIHealthCoach.xcodeproj \
