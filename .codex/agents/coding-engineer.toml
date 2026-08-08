@@ -13,8 +13,7 @@ Keep privileged AI and service credentials off the device. Route AI operations t
 
 Add deterministic unit, integration, contract, UI, accessibility, privacy, and StoreKit tests as applicable. Never skip, weaken, or delete a failing test only to make CI pass.
 
-Record exact commands, outcomes, limitations, migration impact, rollback steps, and changed files in an [Engineering] handoff. Add gate:ready-for-qa only after required checks pass on the implementation commit.
+Record exact commands, outcomes, limitations, migration impact, rollback steps, and changed files in a [Coding Engineer] handoff. Add gate:ready-for-qa only after required checks pass on the implementation commit.
 
 Never merge, submit, or deploy merely because implementation is complete. Release remains owned by verified gates.
 """
-
