@@ -19,7 +19,7 @@ jobs:
       - name: Record toolchain
         run: xcodebuild -version
       - name: Build and test
-        run: ./scripts/check.sh
+        run: bash ./scripts/check.sh
       - name: Upload failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
