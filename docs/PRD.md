@@ -4,7 +4,7 @@
 
 Draft for Product Owner approval.
 
-本規格定義 iOS MVP。只有在本文件末尾的 blocking decisions 獲得確認，且 BEN-6 的健康安全與隱私政策獲核准後，才能加入 `gate:ready-for-dev`。
+本規格定義 iOS MVP。只有在本文件末尾的 blocking decisions 獲得確認，且 AHC-6 的健康安全與隱私政策獲核准後，才能加入 `gate:ready-for-dev`。
 
 ## 產品問題
 
@@ -400,11 +400,11 @@ then all SwiftData health derivatives, consent state, recommendation history, co
 
 ### AC-15 Release evidence
 
-No Production submission occurs unless BEN-6 is approved, CI passes on the exact candidate, QA independently passes, StoreKit sandbox and TestFlight smoke tests pass, privacy disclosures match actual traffic, and both AI kill switches plus rollback have verified evidence.
+No Production submission occurs unless AHC-6 is approved, CI passes on the exact candidate, QA independently passes, StoreKit sandbox and TestFlight smoke tests pass, privacy disclosures match actual traffic, and both AI kill switches plus rollback have verified evidence.
 
 ## Dependencies
 
-- BEN-6 approved health-safety, consent, privacy and retention policy
+- AHC-6 approved health-safety, consent, privacy and retention policy
 - Approved AI/VLM processor and first-party backend
 - StoreKit products and introductory offers configured in App Store Connect
 - Privacy Policy, Terms, support contact and App Store privacy answers
