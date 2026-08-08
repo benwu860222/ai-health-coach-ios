@@ -12,8 +12,8 @@ final class AppShellUITests: XCTestCase {
 
         XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 5))
         app.tabBars.buttons["Today"].tap()
-        XCTAssertTrue(app.otherElements["synthetic-data-banner"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.otherElements["recovery-card"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["synthetic-data-banner"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["recovery-card"].exists)
 
         for tab in ["Health", "Meals", "Guidance", "Settings"] {
             XCTAssertTrue(app.tabBars.buttons[tab].exists, "Missing approved boundary: \(tab)")
