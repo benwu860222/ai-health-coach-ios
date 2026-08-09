@@ -40,9 +40,13 @@ contains_personal_data: false
 - Global requirements: [PRD](../../PRD.md) and [Health Safety & Privacy](../../HEALTH_SAFETY_PRIVACY.md)
 - Design package: [design v0.1](../../design/AHC-7/design-v0.1.md)
 - Human UAT guide draft: [guide v0.1](../../user-testing/AHC-7-swiftui-scaffold.md)
-- Engineering evidence: [implementation evidence](../../engineering/AHC-7/implementation-evidence.md)
+- Engineering plan: [implementation plan v2.0](../../engineering/AHC-7/implementation-plan.md)
+- Current Engineering evidence: [implementation evidence v2.0](../../engineering/AHC-7/implementation-evidence-v2.0.md)
+- Linux-safe test evidence: [local worktree 2026-08-09-01](../../engineering/AHC-7/test-evidence/local-worktree-2026-08-09-01.md)
+- Rollback plan: [rollback plan v1.0](../../engineering/AHC-7/rollback-plan.md)
+- Historical Engineering evidence: [candidate 71faa98e](../../engineering/AHC-7/implementation-evidence.md)
 - QA history: [QA result](../../qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md)
 
 ## Next action
 
-Coding Engineer compares the current implementation against the approved Product v1.0 and design v0.1 artifacts, implements any required deltas, updates Engineering/ADR/test/rollback evidence, and submits an exact candidate for CI and independent QA.
+Coding Engineer locks an exact candidate commit, runs the prescribed macOS 15/Xcode 16.4 checks, and archives immutable CI evidence before independent QA. Human UAT and release remain blocked.
