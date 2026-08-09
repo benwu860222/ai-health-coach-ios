@@ -15,8 +15,8 @@ contains_personal_data: false
 
 - Linear: [AHC-7](https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and)
 - Pull request: [Draft PR #1](https://github.com/benwu860222/ai-health-coach-ios/pull/1)
-- Current owner: Product Manager
-- Current stage: Product specification archive completion
+- Current owner: Coding Engineer
+- Current stage: Ready for Development
 - Design: v0.1, explicitly approved by Ben Wu on 2026-08-09
 - Current human-testable build: none
 - Production: unauthorized
@@ -25,9 +25,9 @@ contains_personal_data: false
 
 | Gate | State | Reason |
 |---|---|---|
-| Product specified | Pending migration review | Existing specification must be archived into the new product set |
+| Product specified | Passed | Discovery, specification, AC, decision log, flow, and UAT guide v1.0 archived |
 | Visual approved | Passed | [Ben approved design v0.1](../../design/AHC-7/approvals/design-v0.1-ben-wu-2026-08-09.md) |
-| Ready for development | Blocked | Product specification set and manifest evidence remain incomplete |
+| Ready for development | Passed | Product set complete and design v0.1 explicitly approved |
 | Ready for QA | Blocked | Documentation changes create a new candidate requiring CI and QA |
 | QA passed | Historical only | Earlier PASS predates the new documentation/design head |
 | Ready for UAT | Blocked | No signed build and locked guide/build/commit tuple |
@@ -45,4 +45,4 @@ contains_personal_data: false
 
 ## Next action
 
-Product Manager completes and archives the AHC-7 product specification set, acceptance criteria, decision log, flow, and locked UAT guide. Engineering may start only after `gate:product-specified` and `gate:ready-for-dev` have immutable evidence.
+Coding Engineer compares the current implementation against the approved Product v1.0 and design v0.1 artifacts, implements any required deltas, updates Engineering/ADR/test/rollback evidence, and submits an exact candidate for CI and independent QA.
