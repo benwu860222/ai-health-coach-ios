@@ -4,7 +4,7 @@
 
 - Linear issue: [AHC-7](https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and)
 - Guide version: Draft v0.1
-- Approved design version: TBD — requires Ben Wu's explicit visual approval
+- Approved design version: AHC-7 design v0.1 — approved by Ben Wu on 2026-08-09
 - Build or TestFlight version: TBD — no human-testable signed build is linked yet
 - Commit SHA: TBD — must match the final UAT build
 - Product owner: Ben Wu
