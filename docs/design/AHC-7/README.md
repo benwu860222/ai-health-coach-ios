@@ -2,7 +2,7 @@
 
 ## Status
 
-Design v0.1 — awaiting Product Owner review. This package is not approved for implementation.
+Design v0.1 — approved by Product Owner Ben Wu on 2026-08-09 as the visual implementation baseline. Product specification and delivery gates remain separate.
 
 ## Review artifacts
 
@@ -17,13 +17,9 @@ Design v0.1 — awaiting Product Owner review. This package is not approved for 
 - Fitness/lifestyle disclaimer remains visible
 - No HealthKit permission, camera, account, cloud, chat, billing, or Production processing UI
 
-## Review decision required from Ben Wu
+## Approval record
 
-Please choose one:
-
-1. Approve AHC-7 design v0.1 as the implementation baseline.
-2. Request specific revisions and keep `gate:visual-approved` closed.
-3. Reject this direction and request a new design concept.
+- [Design v0.1 approval — Ben Wu — 2026-08-09](approvals/design-v0.1-ben-wu-2026-08-09.md)
 
 Approval applies only to the named v0.1 artifacts. It does not approve Engineering, QA, UAT, merge, or release evidence on a future changed commit.
 
@@ -31,4 +27,4 @@ Approval applies only to the named v0.1 artifacts. It does not approve Engineeri
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
-| v0.1 | 2026-08-09 | Initial six-screen wireframe board and Today Light/Dark visual proposal | Pending |
+| v0.1 | 2026-08-09 | Initial six-screen wireframe board and Today Light/Dark visual proposal | Approved by Ben Wu |
