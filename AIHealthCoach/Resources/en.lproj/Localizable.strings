@@ -12,6 +12,9 @@
 "loading" = "Loading";
 "today.recovery" = "Synthetic recovery example";
 "recovery.status.steady" = "Steady";
+"sufficiency.label" = "Data sufficiency";
+"sufficiency.limited" = "Limited data";
+"sufficiency.sufficient" = "Sufficient data";
 "fixture.freshness" = "Fixture date: fixed preview";
 "fixture.contributor.sleep" = "Synthetic sleep: near the fixture target";
 "fixture.contributor.hrv" = "Synthetic HRV: near the fixture baseline";
