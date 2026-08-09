@@ -11,10 +11,11 @@ xcodebuild \
   -project AIHealthCoach.xcodeproj \
   -scheme AIHealthCoach \
   -configuration Release \
-  -destination 'generic/platform=iOS Simulator' \
+  -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.5' \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO \
-  clean build
+  ENABLE_TESTABILITY=YES \
+  clean test
 
 xcodebuild \
   -project AIHealthCoach.xcodeproj \
