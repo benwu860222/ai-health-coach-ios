@@ -6,7 +6,7 @@ cd "$repo_dir"
 
 source_paths=(AIHealthCoach AIHealthCoachTests AIHealthCoachUITests Configurations AIHealthCoach.xcodeproj)
 
-forbidden_runtime='import[[:space:]]+(HealthKit|StoreKit|CloudKit|PhotosUI)|NSHealthShareUsageDescription|NSCameraUsageDescription|NSPhotoLibraryUsageDescription|URLSession|https?://|com\.apple\.developer\.healthkit|com\.apple\.developer\.icloud'
+forbidden_runtime='import[[:space:]]+(HealthKit|StoreKit|CloudKit|PhotosUI|AVFoundation|UserNotifications|ActivityKit|AuthenticationServices|AdSupport|AppTrackingTransparency)|NSHealthShareUsageDescription|NSCameraUsageDescription|NSPhotoLibraryUsageDescription|NSUserTrackingUsageDescription|URLSession|NWPathMonitor|PHPicker|UIImagePickerController|https?://|com\.apple\.developer\.healthkit|com\.apple\.developer\.icloud'
 if rg --line-number --ignore-case "$forbidden_runtime" "${source_paths[@]}" \
   --glob '*.swift' --glob '*.xcconfig' --glob 'project.pbxproj'; then
   echo "AHC-7 scope guard: forbidden runtime, permission, network, or entitlement reference found." >&2
