@@ -121,6 +121,11 @@ private struct RecoveryCard: View {
             Text("today.recovery").font(.headline)
             Text(snapshot.score, format: .number).font(.system(.largeTitle, design: .rounded).bold())
             Label(LocalizedStringKey(snapshot.statusKey), systemImage: "gauge.with.dots.needle.50percent")
+            Label {
+                Text("sufficiency.label") + Text(": ") + Text(LocalizedStringKey(snapshot.sufficiency.localizationKey))
+            } icon: {
+                Image(systemName: "chart.bar.doc.horizontal")
+            }
             Text(LocalizedStringKey(snapshot.freshnessKey)).font(.caption)
             ForEach(snapshot.contributorKeys, id: \.self) { key in
                 Label(LocalizedStringKey(key), systemImage: "circle.fill")
@@ -130,7 +135,6 @@ private struct RecoveryCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.blue.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("today.recovery") + Text(": ") + Text(snapshot.score, format: .number))
         .accessibilityIdentifier("recovery-card")
     }
 }
