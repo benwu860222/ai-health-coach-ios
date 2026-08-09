@@ -19,19 +19,19 @@ artifacts:
   design_package:
     path: docs/design/AHC-7/design-v0.1.md
     version: v0.1
-    status: in-review
-    approved_by: null
-    approval_record: null
+    status: approved
+    approved_by: Ben Wu
+    approval_record: docs/design/AHC-7/approvals/design-v0.1-ben-wu-2026-08-09.md
   wireframe:
     path: docs/design/AHC-7/renders/wireframes-v0.1-archived-github.png
     artifact_id: AHC-7-DESIGN-WIREFRAME-v0.1
     sha256: 5c93c527c95b1ee8e6c64a0d7a1fb13da003aeeba39f8aa3853277ab17b0e126
-    status: in-review
+    status: approved
   today_visual:
     path: docs/design/AHC-7/renders/today-visual-v0.1-github.png
     artifact_id: AHC-7-DESIGN-TODAY-v0.1
     sha256: 1885c9b2cc2a08747ca060ac5d2e11ec6c35ee0620c9699b09d27b6026675ebc
-    status: in-review
+    status: approved
   human_uat_guide:
     path: docs/user-testing/AHC-7-swiftui-scaffold.md
     version: v0.1
@@ -53,7 +53,10 @@ artifacts:
 
 gates:
   product_specified: { passed: false, evidence: [] }
-  visual_approved: { passed: false, evidence: [] }
+  visual_approved:
+    passed: true
+    evidence:
+      - docs/design/AHC-7/approvals/design-v0.1-ben-wu-2026-08-09.md
   ready_for_dev: { passed: false, evidence: [] }
   ready_for_qa: { passed: false, evidence: [] }
   qa_passed: { passed: false, evidence: [] }
