@@ -1,0 +1,62 @@
+schema_version: 1
+feature:
+  issue: AHC-7
+  title: Synthetic-only SwiftUI Scaffold
+  linear_url: https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and
+  pull_request: https://github.com/benwu860222/ai-health-coach-ios/pull/1
+  status: in-review
+  current_stage: visual-design-approval
+  current_design_version: v0.1
+  current_candidate_commit: null
+  current_build_id: null
+
+artifacts:
+  product_requirements:
+    paths:
+      - docs/PRD.md
+      - docs/HEALTH_SAFETY_PRIVACY.md
+    status: draft
+  design_package:
+    path: docs/design/AHC-7/design-v0.1.md
+    version: v0.1
+    status: in-review
+    approved_by: null
+    approval_record: null
+  wireframe:
+    path: docs/design/AHC-7/renders/wireframes-v0.1-archived-github.png
+    artifact_id: AHC-7-DESIGN-WIREFRAME-v0.1
+    sha256: 5c93c527c95b1ee8e6c64a0d7a1fb13da003aeeba39f8aa3853277ab17b0e126
+    status: in-review
+  today_visual:
+    path: docs/design/AHC-7/renders/today-visual-v0.1-github.png
+    artifact_id: AHC-7-DESIGN-TODAY-v0.1
+    sha256: 1885c9b2cc2a08747ca060ac5d2e11ec6c35ee0620c9699b09d27b6026675ebc
+    status: in-review
+  human_uat_guide:
+    path: docs/user-testing/AHC-7-swiftui-scaffold.md
+    version: v0.1
+    status: draft
+  engineering_evidence:
+    path: docs/engineering/AHC-7/implementation-evidence.md
+    status: historical
+  qa_result:
+    path: docs/qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md
+    candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
+    result: pass
+    applicability: historical-pre-documentation-workflow
+  human_uat_result:
+    path: null
+    result: pending
+  release_package:
+    path: null
+    result: not-scheduled
+
+gates:
+  product_specified: { passed: false, evidence: [] }
+  visual_approved: { passed: false, evidence: [] }
+  ready_for_dev: { passed: false, evidence: [] }
+  ready_for_qa: { passed: false, evidence: [] }
+  qa_passed: { passed: false, evidence: [] }
+  ready_for_uat: { passed: false, evidence: [] }
+  uat_approved: { passed: false, evidence: [] }
+  release_approved: { passed: false, evidence: [] }
