@@ -10,6 +10,13 @@ enum FeatureUnavailable: Error, Equatable, Sendable {
 enum DataSufficiency: String, Sendable {
     case limited
     case sufficient
+
+    var localizationKey: String {
+        switch self {
+        case .limited: "sufficiency.limited"
+        case .sufficient: "sufficiency.sufficient"
+        }
+    }
 }
 
 struct RecoverySnapshot: Equatable, Sendable, Identifiable {
