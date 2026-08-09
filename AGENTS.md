@@ -12,20 +12,27 @@ Use `$software-delivery-dispatcher` for backlog, feature, bug, QA, release, and 
 
 Route new feature work sequentially:
 
-1. `product_manager` defines scope, non-goals, metrics, risks, and acceptance criteria.
-2. `coding_engineer` implements the approved issue in an isolated branch and records test evidence.
-3. `qa_engineer` verifies the actual candidate independently and returns PASS or FAIL.
-4. Release automation acts only after every required gate passes on the exact release commit.
+1. `product_manager` defines scope, non-goals, metrics, risks, acceptance criteria, a versioned feature-specific User Testing Guide, annotated wireframes, and visual renders.
+2. Product Owner Ben Wu reviews the versioned wireframes and visual renders. Only Ben's explicit approval may add `gate:visual-approved`; silence, general encouragement, or an agent decision is never approval.
+3. `coding_engineer` implements the explicitly approved design version in an isolated branch and records test evidence.
+4. `qa_engineer` verifies the actual candidate independently and returns PASS or FAIL. Agent QA is technical evidence and cannot approve human acceptance.
+5. Ben, or a human tester explicitly designated by Ben, manually executes the versioned User Testing Guide against the linked build and records UAT PASS or FAIL.
+6. Release automation acts only after every required gate, including human UAT, passes on the exact release candidate.
 
 Use Linear labels:
 
 - `role:product`, `role:engineering`, `role:qa`
-- `gate:ready-for-dev`, `gate:ready-for-qa`, `gate:release-approved`
+- `gate:product-specified`, `gate:visual-approved`, `gate:ready-for-dev`
+- `gate:ready-for-qa`, `gate:qa-passed`, `gate:ready-for-uat`, `gate:uat-approved`, `gate:release-approved`
 - `risk:health-safety`
 
 For human-readable ticket titles and comments, use `[Product Manager]`, `[Coding Engineer]`, or `[QA Engineer]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `AHC-5` are team-generated identifiers, not role names.
 
 Do not infer readiness from a label alone. Verify the linked specification, commit, checks, QA evidence, and provider state.
+
+Before Engineering starts, every user-visible feature must link a versioned design package under `docs/design/AHC-<id>/` and a feature-specific guide under `docs/user-testing/`. Show the wireframes and visual renders to Ben in the conversation and wait for explicit approval of the named version. If implementation must deviate from the approved design, stop and return to Product review.
+
+Agents must never impersonate a human tester, fill the tester attestation, infer UAT approval, or add `gate:uat-approved` without a manual execution record from Ben or his explicitly designated tester. A user-visible or visual change invalidates prior visual approval; any candidate commit change invalidates prior QA and UAT evidence for the new candidate.
 
 ## Safety and privacy invariants
 
@@ -44,6 +51,7 @@ Do not infer readiness from a label alone. Verify the linked specification, comm
 
 - Never bypass required tests, branch protections, signed-build verification, or independent QA.
 - Never auto-merge a commit different from the one QA verified.
+- Never merge a user-visible feature before Ben or his designated human tester records UAT PASS against the exact linked build and guide version.
 - Require TestFlight smoke testing before App Store Production submission.
 - Require monitoring, a recommendation kill switch, and a tested rollback path.
 - Prefer phased release and stop rollout automatically on configured health thresholds.
