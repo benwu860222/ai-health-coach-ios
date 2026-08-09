@@ -2,6 +2,23 @@ import SwiftUI
 
 struct AppShellView: View {
     let dependencies: AppDependencies
+    @State private var hasCompletedOnboarding = false
+
+    var body: some View {
+        if hasCompletedOnboarding {
+            AppTabView(dependencies: dependencies)
+        } else {
+            NavigationStack {
+                OnboardingView {
+                    hasCompletedOnboarding = true
+                }
+            }
+        }
+    }
+}
+
+private struct AppTabView: View {
+    let dependencies: AppDependencies
 
     var body: some View {
         TabView {
@@ -51,6 +68,13 @@ private struct UnavailableState: View {
 }
 
 struct OnboardingView: View {
+    var completion: (() -> Void)?
+    @Environment(\.dismiss) private var dismiss
+
+    init(completion: (() -> Void)? = nil) {
+        self.completion = completion
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -58,7 +82,20 @@ struct OnboardingView: View {
                 Text("onboarding.title").font(.largeTitle.bold())
                 Text("onboarding.body")
                 Label("onboarding.age", systemImage: "person.crop.circle.badge.checkmark")
+                Label("onboarding.noData", systemImage: "lock.shield")
                 Text("wellness.disclaimer").font(.footnote).foregroundStyle(.secondary)
+                Button {
+                    if let completion {
+                        completion()
+                    } else {
+                        dismiss()
+                    }
+                } label: {
+                    Text(LocalizedStringKey(completion == nil ? "onboarding.done" : "onboarding.continue"))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             }
             .padding()
         }
@@ -172,12 +209,16 @@ struct HealthView: View {
 
     var body: some View {
         Group {
-            if let snapshot = model.snapshot {
+            if model.snapshot != nil {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         SyntheticBanner()
                         Text("health.title").font(.title2.bold())
-                        RecoveryCard(snapshot: snapshot)
+                        Label("health.synthetic", systemImage: "cylinder.split.1x2")
+                        Label("health.onDevice", systemImage: "doc.text")
+                        Label("health.noExternal", systemImage: "checkmark.shield")
+                        Text("health.boundary").foregroundStyle(.secondary)
+                        Text("wellness.disclaimer").font(.footnote).foregroundStyle(.secondary)
                     }.padding()
                 }
             } else if model.unavailable {
@@ -225,6 +266,7 @@ struct MealsView: View {
                                 }
                             }
                         }
+                        Text("wellness.disclaimer").font(.footnote).foregroundStyle(.secondary)
                     }.padding()
                 }
             }
@@ -276,6 +318,7 @@ struct SettingsView: View {
             Section("settings.data") {
                 Label("settings.localOnly", systemImage: "iphone")
                 Label("settings.noAccount", systemImage: "person.crop.circle.badge.xmark")
+                Label("settings.ephemeral", systemImage: "internaldrive")
                 NavigationLink("settings.onboarding") { OnboardingView() }
             }
             Section("settings.about") {
