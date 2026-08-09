@@ -8,6 +8,9 @@
 "onboarding.title" = "你的每日生活方式摘要";
 "onboarding.body" = "此架構只展示已核准的產品邊界，不會要求權限或使用個人資料。";
 "onboarding.age" = "本產品為年滿 18 歲的成人設計";
+"onboarding.noData" = "不使用個人資料，也不要求任何權限";
+"onboarding.continue" = "繼續";
+"onboarding.done" = "完成";
 "wellness.disclaimer" = "僅提供健身與生活方式資訊，不構成醫療建議，也不會診斷、治療或預測疾病。";
 "loading" = "載入中";
 "today.recovery" = "合成恢復分數範例";
@@ -26,6 +29,10 @@
 "fixture.meal.description" = "儲存庫自有插圖；未拍攝或儲存任何照片。";
 "fixture.meal.image.label" = "合成餐點測試插圖";
 "health.title" = "資料透明度";
+"health.synthetic" = "所有預覽資料皆為合成資料";
+"health.onDevice" = "只在本機產生以供確定性測試";
+"health.noExternal" = "不連線至網路、伺服器或外部來源";
+"health.boundary" = "此畫面只展示架構邊界，不會存取 Apple 健康或任何真實世界資料。";
 "unavailable.today" = "今日摘要尚未開放";
 "unavailable.health" = "健康資料功能尚未開放";
 "unavailable.meals" = "餐點紀錄功能尚未開放";
@@ -34,5 +41,6 @@
 "settings.data" = "資料邊界";
 "settings.localOnly" = "此架構不連線至網路或雲端";
 "settings.noAccount" = "不會建立帳號";
+"settings.ephemeral" = "此架構狀態只存在本機且不永久保存";
 "settings.onboarding" = "檢視初始設定功能邊界";
 "settings.about" = "關於";
