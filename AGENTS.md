@@ -12,20 +12,29 @@ Use `$software-delivery-dispatcher` for backlog, feature, bug, QA, release, and 
 
 Route new feature work sequentially:
 
-1. `product_manager` defines scope, non-goals, metrics, risks, and acceptance criteria.
-2. `coding_engineer` implements the approved issue in an isolated branch and records test evidence.
-3. `qa_engineer` verifies the actual candidate independently and returns PASS or FAIL.
-4. Release automation acts only after every required gate passes on the exact release commit.
+1. `product_manager` defines scope, non-goals, metrics, risks, acceptance criteria, a versioned feature-specific User Testing Guide, user flows, information architecture, and annotated low-fidelity wireframes.
+2. Product Owner Ben Wu reviews the named low-fidelity wireframe version. Only Ben's explicit approval may add `gate:wireframe-approved`.
+3. `ui_ux_designer` researches current native-platform design conventions, defines the design system and interaction details, and produces a separate high-fidelity render for every in-scope screen and required state. Research sources, design tokens, assets, accessibility decisions, and handoff specifications must be archived with the versioned design package.
+4. Product Owner Ben Wu reviews the complete named high-fidelity design version. Only Ben's explicit approval may add `gate:visual-approved`; silence, general encouragement, partial-screen approval, or an agent decision is never approval.
+5. `coding_engineer` implements only the explicitly approved high-fidelity design version in an isolated local development branch, records automated-test evidence, and announces `gate:ready-for-local-testing` with a versioned testing guide.
+6. Ben, or a human tester explicitly designated by Ben, manually executes the guide using local Xcode and the appropriate iOS, watchOS, or other Apple-platform simulator/device. Local UAT PASS or FAIL must reference the exact candidate.
+7. Only after local UAT approval may the candidate be pushed as a GitHub integration candidate. CI and `qa_engineer` then independently verify the exact pushed commit.
+8. Release automation acts only after every required gate passes on the exact release candidate.
 
 Use Linear labels:
 
-- `role:product`, `role:engineering`, `role:qa`
-- `gate:ready-for-dev`, `gate:ready-for-qa`, `gate:release-approved`
+- `role:product`, `role:design`, `role:engineering`, `role:qa`
+- `gate:product-specified`, `gate:wireframe-approved`, `gate:visual-design-ready-for-review`, `gate:visual-approved`, `gate:ready-for-dev`
+- `gate:ready-for-local-testing`, `gate:uat-approved`, `gate:ready-for-qa`, `gate:qa-passed`, `gate:release-approved`
 - `risk:health-safety`
 
-For human-readable ticket titles and comments, use `[Product Manager]`, `[Coding Engineer]`, or `[QA Engineer]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `AHC-5` are team-generated identifiers, not role names.
+For human-readable ticket titles and comments, use `[Product Manager]`, `[UI/UX Designer]`, `[Coding Engineer]`, or `[QA Engineer]` as a prefix that matches the role label. Treat the `role:*` label—not the title prefix—as the machine-routing source of truth. Linear issue keys such as `AHC-5` are team-generated identifiers, not role names.
 
 Do not infer readiness from a label alone. Verify the linked specification, commit, checks, QA evidence, and provider state.
+
+Before Engineering starts, every user-visible feature must link a versioned low-fidelity wireframe package, a complete high-fidelity visual package under `docs/design/AHC-<id>/`, and a feature-specific guide under `docs/user-testing/`. Show the wireframes first and the later high-fidelity screen renders to Ben in the conversation as separate review gates. Every in-scope screen must have an approved high-fidelity render; one representative screen cannot approve the remaining screens. If implementation must deviate from the approved design, stop and return to UI/UX Design review.
+
+Agents must never impersonate a human tester, fill the tester attestation, infer UAT approval, or add `gate:uat-approved` without a manual execution record from Ben or his explicitly designated tester. A user-visible or visual change invalidates prior visual approval; any candidate commit change invalidates prior QA and UAT evidence for the new candidate.
 
 ## Safety and privacy invariants
 
@@ -44,6 +53,7 @@ Do not infer readiness from a label alone. Verify the linked specification, comm
 
 - Never bypass required tests, branch protections, signed-build verification, or independent QA.
 - Never auto-merge a commit different from the one QA verified.
+- Never merge a user-visible feature before Ben or his designated human tester records UAT PASS against the exact linked build and guide version.
 - Require TestFlight smoke testing before App Store Production submission.
 - Require monitoring, a recommendation kill switch, and a tested rollback path.
 - Prefer phased release and stop rollout automatically on configured health thresholds.
