@@ -12,6 +12,9 @@
 "loading" = "載入中";
 "today.recovery" = "合成恢復分數範例";
 "recovery.status.steady" = "穩定進行";
+"sufficiency.label" = "資料充分度";
+"sufficiency.limited" = "資料有限";
+"sufficiency.sufficient" = "資料充分";
 "fixture.freshness" = "固定的測試預覽日期";
 "fixture.contributor.sleep" = "合成睡眠：接近測試目標";
 "fixture.contributor.hrv" = "合成 HRV：接近測試基線";
