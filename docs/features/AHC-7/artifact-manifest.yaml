@@ -57,7 +57,24 @@ artifacts:
     version: v1.0
     status: approved
   engineering_evidence:
+    path: docs/engineering/AHC-7/implementation-evidence-v2.0.md
+    version: v2.0
+    status: in-review
+  engineering_plan:
+    path: docs/engineering/AHC-7/implementation-plan.md
+    version: v2.0
+    status: in-review
+  engineering_test_evidence:
+    path: docs/engineering/AHC-7/test-evidence/local-worktree-2026-08-09-01.md
+    local_reference: AHC-7-local-worktree-2026-08-09-01
+    result: partial-pass-linux-safe
+  rollback_plan:
+    path: docs/engineering/AHC-7/rollback-plan.md
+    version: v1.0
+    status: in-review
+  historical_engineering_evidence:
     path: docs/engineering/AHC-7/implementation-evidence.md
+    candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
     status: historical
   qa_result:
     path: docs/qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md
