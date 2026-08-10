@@ -47,4 +47,31 @@ actor InMemorySettingsStore: SettingsStore {
     func settings() async throws -> AppSettings { value }
     func save(_ settings: AppSettings) async throws { value = settings }
 }
+
+actor InMemoryGoalStore: GoalStore {
+    private var values: [LifestyleGoal]
+
+    init(seed: [LifestyleGoal] = [.syntheticActivity]) { values = seed }
+
+    func goals() async throws -> [LifestyleGoal] { values }
+    func save(_ goal: LifestyleGoal) async throws {
+        if let index = values.firstIndex(where: { $0.id == goal.id }) { values[index] = goal }
+        else { values.append(goal) }
+    }
+    func remove(id: UUID) async throws { values.removeAll { $0.id == id } }
+}
+
+extension LifestyleGoal {
+    static let syntheticActivity = LifestyleGoal(
+        id: UUID(uuidString: "40000000-0000-0000-0000-000000000001")!,
+        domain: .activity,
+        intent: .moveMore,
+        trackingMode: .qualitative,
+        optionalTarget: nil,
+        source: .manual,
+        status: .active,
+        checkInCount: 2,
+        resumeDate: nil
+    )
+}
 #endif

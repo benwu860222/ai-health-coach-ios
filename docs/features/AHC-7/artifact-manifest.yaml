@@ -5,7 +5,7 @@ feature:
   linear_url: https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and
   pull_request: https://github.com/benwu860222/ai-health-coach-ios/pull/1
   status: todo
-  current_stage: ready-for-development
+  current_stage: implementation-complete-pending-mac-validation
   current_design_version: v0.4
   current_candidate_commit: null
   current_build_id: null
@@ -78,21 +78,21 @@ artifacts:
     version: v2.0
     status: draft-for-engineering-not-executed
   engineering_evidence:
-    path: docs/engineering/AHC-7/implementation-evidence-v2.0.md
-    version: v2.0
-    status: in-review
+    path: docs/engineering/AHC-7/implementation-evidence-v4.0.md
+    version: v4.0
+    status: implementation-complete-pending-mac-validation
   engineering_plan:
-    path: docs/engineering/AHC-7/implementation-plan.md
-    version: v2.0
-    status: in-review
+    path: docs/engineering/AHC-7/implementation-plan-v4.0.md
+    version: v4.0
+    status: implemented-pending-mac-validation
   engineering_test_evidence:
-    path: docs/engineering/AHC-7/test-evidence/local-worktree-2026-08-09-01.md
-    local_reference: AHC-7-local-worktree-2026-08-09-01
-    result: partial-pass-linux-safe
+    path: docs/engineering/AHC-7/test-evidence/v0.4-linux-safe-2026-08-09.md
+    local_reference: AHC-7-v0.4-local-implementation
+    result: pass-linux-safe-mac-validation-pending
   rollback_plan:
-    path: docs/engineering/AHC-7/rollback-plan.md
-    version: v1.0
-    status: in-review
+    path: docs/engineering/AHC-7/rollback-plan-v4.0.md
+    version: v4.0
+    status: ready-for-local-candidate
   historical_engineering_evidence:
     path: docs/engineering/AHC-7/implementation-evidence.md
     candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e

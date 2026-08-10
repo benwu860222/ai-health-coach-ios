@@ -17,6 +17,16 @@ protocol SettingsStore: Sendable {
     func save(_ settings: AppSettings) async throws
 }
 
+protocol GoalStore: Sendable {
+    func goals() async throws -> [LifestyleGoal]
+    func save(_ goal: LifestyleGoal) async throws
+    func remove(id: UUID) async throws
+}
+
+protocol HealthIntegrationAvailability: Sendable {
+    func confirmAvailable(for domain: GoalDomain) async throws
+}
+
 struct UnavailableHealthDataClient: HealthDataClient {
     func recoverySnapshot() async throws -> RecoverySnapshot { throw FeatureUnavailable.healthData }
 }
@@ -32,4 +42,8 @@ struct UnavailableMealRecordStore: MealRecordStore {
 struct UnavailableSettingsStore: SettingsStore {
     func settings() async throws -> AppSettings { throw FeatureUnavailable.settings }
     func save(_ settings: AppSettings) async throws { throw FeatureUnavailable.settings }
+}
+
+struct UnavailableHealthIntegration: HealthIntegrationAvailability {
+    func confirmAvailable(for domain: GoalDomain) async throws { throw FeatureUnavailable.healthKitIntegration }
 }

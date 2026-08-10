@@ -15,6 +15,16 @@ final class DependencyBoundaryTests: XCTestCase {
         await assertThrows(FeatureUnavailable.settings) {
             _ = try await UnavailableSettingsStore().settings()
         }
+        await assertThrows(FeatureUnavailable.healthKitIntegration) {
+            try await UnavailableHealthIntegration().confirmAvailable(for: .activity)
+        }
+        await assertThrows(FeatureUnavailable.goalStore) {
+            try await UnavailableGoalStore().save(LifestyleGoal(
+                id: UUID(), domain: .activity, intent: .moveMore,
+                trackingMode: .qualitative, optionalTarget: nil,
+                source: .manual, status: .active, checkInCount: 0, resumeDate: nil
+            ))
+        }
     }
 
     #if SYNTHETIC_FIXTURES
@@ -36,6 +46,29 @@ final class DependencyBoundaryTests: XCTestCase {
         let firstValue = try await first.settings()
         let secondValue = try await second.settings()
         XCTAssertNotEqual(firstValue, secondValue)
+    }
+
+    func testGoalStoreSupportsDeterministicSaveUpdateAndRemove() async throws {
+        let store = InMemoryGoalStore(seed: [])
+        var goal = LifestyleGoal.syntheticActivity
+        try await store.save(goal)
+        let saved = try await store.goals()
+        XCTAssertEqual(saved, [goal])
+
+        goal.status = .paused
+        try await store.save(goal)
+        let paused = try await store.goals()
+        XCTAssertEqual(paused.first?.status, .paused)
+
+        try await store.remove(id: goal.id)
+        let removed = try await store.goals()
+        XCTAssertTrue(removed.isEmpty)
+    }
+
+    func testEveryDomainHasApprovedPlainLanguageIntents() {
+        for domain in GoalDomain.allCases {
+            XCTAssertGreaterThanOrEqual(GoalIntent.values(for: domain).count, 3)
+        }
     }
     #endif
 

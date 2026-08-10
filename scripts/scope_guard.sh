@@ -4,6 +4,11 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_dir"
 
+if ! command -v rg >/dev/null 2>&1; then
+  echo "AHC-7 scope guard: required tool 'rg' (ripgrep) is not installed or not on PATH." >&2
+  exit 127
+fi
+
 source_paths=(AIHealthCoach AIHealthCoachTests AIHealthCoachUITests Configurations AIHealthCoach.xcodeproj)
 
 forbidden_runtime='import[[:space:]]+(HealthKit|StoreKit|CloudKit|PhotosUI)|NSHealthShareUsageDescription|NSCameraUsageDescription|NSPhotoLibraryUsageDescription|URLSession|https?://|com\.apple\.developer\.healthkit|com\.apple\.developer\.icloud'
