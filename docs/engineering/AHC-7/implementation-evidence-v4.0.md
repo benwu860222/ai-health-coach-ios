@@ -25,3 +25,9 @@ Status: **IMPLEMENTATION COMPLETE — PENDING MAC VALIDATION**
 - Dynamic Type, VoiceOver, Reduce Motion, Light/Dark fidelity, localization reflow, and every UAT v2.0 scenario remain human/Mac verification work.
 
 No `gate:ready-for-local-testing`, QA, UAT, integration, merge, or release claim is made.
+
+## Xcode 26.3 configuration repair — 2026-08-10
+
+The first Mac attempt against `faad9a8088d58bd31c46896b4d340edffc7194bc` failed before tests ran. Xcode build settings conclusively showed `DEFINES_MODULE = NO` and `ENABLE_TESTABILITY = NO`, so the app module could not be imported by the existing `@testable import AIHealthCoach` test target.
+
+The repair enables module generation in the shared base configuration and enables testability only in Debug. Staging and Production Release do not enable testability. `scripts/scope_guard.sh` now locks these three invariants so CLI and Xcode GUI tests use the same checked-in settings without relying on a command-line override. Mac build and XCTest must be rerun against the repair commit before readiness changes.

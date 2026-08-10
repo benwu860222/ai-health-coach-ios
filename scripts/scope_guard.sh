@@ -11,6 +11,21 @@ fi
 
 source_paths=(AIHealthCoach AIHealthCoachTests AIHealthCoachUITests Configurations AIHealthCoach.xcodeproj)
 
+if ! grep -Fxq 'DEFINES_MODULE = YES' Configurations/Base.xcconfig; then
+  echo "AHC-7 config guard: app module generation must remain enabled." >&2
+  exit 1
+fi
+
+if ! grep -Fxq 'ENABLE_TESTABILITY = YES' Configurations/Debug.xcconfig; then
+  echo "AHC-7 config guard: Debug must remain testable for XCTest and Xcode GUI testing." >&2
+  exit 1
+fi
+
+if rg --fixed-strings 'ENABLE_TESTABILITY = YES' Configurations/Release.xcconfig Configurations/Staging.xcconfig; then
+  echo "AHC-7 config guard: testability must not be enabled for Staging or Production Release." >&2
+  exit 1
+fi
+
 forbidden_runtime='import[[:space:]]+(HealthKit|StoreKit|CloudKit|PhotosUI)|NSHealthShareUsageDescription|NSCameraUsageDescription|NSPhotoLibraryUsageDescription|URLSession|https?://|com\.apple\.developer\.healthkit|com\.apple\.developer\.icloud'
 if rg --line-number --ignore-case "$forbidden_runtime" "${source_paths[@]}" \
   --glob '*.swift' --glob '*.xcconfig' --glob 'project.pbxproj'; then
