@@ -1,0 +1,146 @@
+schema_version: 1
+feature:
+  issue: AHC-7
+  title: Synthetic-only Holistic Health and Personal Goals
+  linear_url: https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and
+  pull_request: https://github.com/benwu860222/ai-health-coach-ios/pull/1
+  status: todo
+  current_stage: ready-for-development
+  current_design_version: v0.4
+  current_candidate_commit: null
+  current_build_id: null
+
+artifacts:
+  product_discovery:
+    path: docs/product/AHC-7/discovery.md
+    version: v1.0
+    status: approved
+  product_specification:
+    path: docs/product/AHC-7/specification.md
+    version: v1.0
+    status: approved
+  acceptance_criteria:
+    path: docs/product/AHC-7/acceptance-criteria.md
+    version: v1.0
+    status: approved
+  decision_log:
+    path: docs/product/AHC-7/decision-log.md
+    version: v1.0
+    status: approved
+  personal_goals_proposal:
+    path: docs/product/AHC-7/personal-goals-proposal-v0.1.md
+    version: v0.1
+    status: approved
+    approval_record: docs/product/AHC-7/approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md
+  personal_goals_acceptance_criteria:
+    path: docs/product/AHC-7/personal-goals-acceptance-criteria-v0.1.md
+    version: v0.1
+    status: approved-product-baseline
+  product_requirements:
+    paths:
+      - docs/PRD.md
+      - docs/HEALTH_SAFETY_PRIVACY.md
+    status: draft
+  design_package:
+    path: docs/design/AHC-7/design-v0.1.md
+    version: v0.1
+    status: approved
+    approved_by: Ben Wu
+    approval_record: docs/design/AHC-7/approvals/design-v0.1-ben-wu-2026-08-09.md
+  user_flow:
+    path: docs/design/AHC-7/flow.md
+    version: v1.0
+    status: approved
+  wireframe:
+    path: docs/design/AHC-7/renders/wireframes-v0.1-archived-github.png
+    artifact_id: AHC-7-DESIGN-WIREFRAME-v0.1
+    sha256: 5c93c527c95b1ee8e6c64a0d7a1fb13da003aeeba39f8aa3853277ab17b0e126
+    status: approved
+  today_visual:
+    path: docs/design/AHC-7/renders/today-visual-v0.1-github.png
+    artifact_id: AHC-7-DESIGN-TODAY-v0.1
+    sha256: 1885c9b2cc2a08747ca060ac5d2e11ec6c35ee0620c9699b09d27b6026675ebc
+    status: approved
+  personal_goals_wireframe:
+    path: docs/design/AHC-7/personal-goals-wireframe-v0.2/README.md
+    version: v0.2
+    status: approved
+    approval_record: docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
+  high_fidelity_visual:
+    path: docs/design/AHC-7/high-fidelity-v0.4/handoff-status.md
+    version: v0.4
+    status: approved
+    engineering_ready: true
+    checksum_manifest: docs/design/AHC-7/high-fidelity-v0.4/screen-checksums.sha256
+    approval_record: docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
+  human_uat_guide:
+    path: docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
+    version: v2.0
+    status: draft-for-engineering-not-executed
+  engineering_evidence:
+    path: docs/engineering/AHC-7/implementation-evidence-v2.0.md
+    version: v2.0
+    status: in-review
+  engineering_plan:
+    path: docs/engineering/AHC-7/implementation-plan.md
+    version: v2.0
+    status: in-review
+  engineering_test_evidence:
+    path: docs/engineering/AHC-7/test-evidence/local-worktree-2026-08-09-01.md
+    local_reference: AHC-7-local-worktree-2026-08-09-01
+    result: partial-pass-linux-safe
+  rollback_plan:
+    path: docs/engineering/AHC-7/rollback-plan.md
+    version: v1.0
+    status: in-review
+  historical_engineering_evidence:
+    path: docs/engineering/AHC-7/implementation-evidence.md
+    candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
+    status: historical
+  qa_result:
+    path: docs/qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md
+    candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
+    result: pass
+    applicability: historical-pre-documentation-workflow
+  human_uat_result:
+    path: null
+    result: pending
+  release_package:
+    path: null
+    result: not-scheduled
+
+gates:
+  product_specified:
+    passed: true
+    evidence:
+      - docs/product/AHC-7/discovery.md
+      - docs/product/AHC-7/specification.md
+      - docs/product/AHC-7/acceptance-criteria.md
+      - docs/product/AHC-7/decision-log.md
+      - docs/product/AHC-7/personal-goals-proposal-v0.1.md
+      - docs/product/AHC-7/personal-goals-acceptance-criteria-v0.1.md
+      - docs/design/AHC-7/flow.md
+      - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
+  wireframe_approved:
+    passed: true
+    evidence:
+      - docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
+  visual_approved:
+    passed: true
+    evidence:
+      - docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
+      - docs/design/AHC-7/high-fidelity-v0.4/screen-checksums.sha256
+  ready_for_dev:
+    passed: true
+    evidence:
+      - docs/features/AHC-7/artifact-manifest.yaml
+      - docs/product/AHC-7/approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md
+      - docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
+      - docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
+      - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
+  ready_for_local_testing: { passed: false, evidence: [] }
+  ready_for_qa: { passed: false, evidence: [] }
+  qa_passed: { passed: false, evidence: [] }
+  ready_for_uat: { passed: false, evidence: [] }
+  uat_approved: { passed: false, evidence: [] }
+  release_approved: { passed: false, evidence: [] }

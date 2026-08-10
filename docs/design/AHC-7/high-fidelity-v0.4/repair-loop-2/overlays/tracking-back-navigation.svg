@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="853" height="1844" viewBox="0 0 853 1844">
+  <title>Tracking Mode back-navigation repair overlay</title>
+  <desc>Remove the duplicated left Step 3 label while preserving the back chevron and centered authoritative Step 3 of 5 indicator. The chevron retains back-navigation semantics without introducing generated Chinese text.</desc>
+  <rect x="82" y="137" width="220" height="74" rx="2" fill="#fbfaf8"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="853" height="1844" viewBox="0 0 853 1844">
+  <title>Deterministic language cleanup overlay specification</title>
+  <desc>Apply the relevant same-surface rectangle to remove the unapproved word “routine”. The authoritative remaining copy is「支持一致的作息與睡前放鬆」. No replacement English or approximate generated text.</desc>
+  <g id="light-choose-domains">
+    <rect x="354" y="1127" width="116" height="41" rx="4" fill="#f1f9f8"/>
+  </g>
+  <g id="dark-choose-domains">
+    <rect x="354" y="1129" width="117" height="42" rx="4" fill="#101b24"/>
+  </g>
+</svg>

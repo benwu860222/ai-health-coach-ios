@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="853" height="1844" viewBox="0 0 853 1844">
+  <title>Traditional Chinese time-format cleanup</title>
+  <desc>Remove the unlocalized “PM” suffix. The displayed fixture time remains the locale-neutral numeric “10:30”. Production uses the user’s system locale formatter.</desc>
+  <rect x="734" y="940" width="48" height="33" rx="3" fill="#ffffff"/>
+</svg>
