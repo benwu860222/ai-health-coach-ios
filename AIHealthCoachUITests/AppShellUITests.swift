@@ -11,6 +11,10 @@ final class AppShellUITests: XCTestCase {
         return app
     }
 
+    private func element(withIdentifier identifier: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
     func testFiveDestinationIAAndSettingsToolbar() {
         let app = launch()
         for tab in ["Today", "Activity", "Nutrition", "Sleep", "Goals"] {
@@ -19,7 +23,7 @@ final class AppShellUITests: XCTestCase {
         XCTAssertEqual(app.tabBars.buttons.count, 5)
         XCTAssertFalse(app.tabBars.buttons["Settings"].exists)
         app.buttons["Settings"].tap()
-        XCTAssertTrue(app.otherElements["settings-screen"].waitForExistence(timeout: 5))
+        XCTAssertTrue(element(withIdentifier: "settings-screen", in: app).waitForExistence(timeout: 5))
     }
 
     func testManualQualitativeGoalSetupAndManagement() {
@@ -34,7 +38,7 @@ final class AppShellUITests: XCTestCase {
         app.buttons["Continue"].tap()
         app.buttons["source-manual"].tap()
         app.buttons["Continue"].tap()
-        XCTAssertTrue(app.otherElements["goal-review"].exists)
+        XCTAssertTrue(element(withIdentifier: "goal-review", in: app).waitForExistence(timeout: 5))
         app.buttons["Save goal"].tap()
         XCTAssertTrue(app.buttons["goal-row-nutrition"].waitForExistence(timeout: 5))
         app.buttons["goal-row-nutrition"].tap()
@@ -63,13 +67,13 @@ final class AppShellUITests: XCTestCase {
         for tab in ["今日", "活動", "營養", "睡眠", "目標"] {
             XCTAssertTrue(app.tabBars.buttons[tab].waitForExistence(timeout: 5), "Missing zh-Hant tab: \(tab)")
         }
-        XCTAssertTrue(app.otherElements["wellness-boundary"].exists)
+        XCTAssertTrue(element(withIdentifier: "wellness-boundary", in: app).waitForExistence(timeout: 5))
     }
 
     func testNeutralEdgeFixturesAreAddressable() {
         for edge in ["healthAccessDenied", "unsupportedDevice", "staleData", "partialWeek", "travelTimeChange", "safetySupport"] {
             let app = launch(edge: edge)
-            XCTAssertTrue(app.otherElements["edge-state-\(edge)"].waitForExistence(timeout: 5))
+            XCTAssertTrue(element(withIdentifier: "edge-state-\(edge)", in: app).waitForExistence(timeout: 5))
             app.terminate()
         }
     }
