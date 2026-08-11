@@ -7,9 +7,9 @@ status: PRODUCT-COMPLETE / READY FOR ENGINEERING CANDIDATE LOCK / NOT EXECUTED
 version: v2.1
 created_at: 2026-08-11
 updated_at: 2026-08-11
-candidate_commit: null
+candidate_commit: 83f46e9a401ea68f5145146ad78aed3a9388b09f
 design_version: high-fidelity-v0.5
-build_id: null
+build_id: AHC-7-83f46e9-Xcode26.3-iPhone17Pro-iOS26.3.1-20260811-165103-PDT
 data_classification: sensitive-health-and-goal-data-proposed
 contains_personal_data: false
 approver: null
@@ -33,15 +33,15 @@ related_artifacts:
 ## Exact-candidate lock — Engineering must complete before testing
 
 ```text
-Candidate commit SHA: __________________________________________
-Branch or local candidate reference: ___________________________
-Build ID: ______________________________________________________
-Xcode scheme / configuration: _________________________________
-macOS / Xcode version: _________________________________________
-Simulator or device / OS / architecture: ______________________
-Fixture mode and selector mapping: _____________________________
-Automated evidence path (records locked guide checksum): ______
-Lock completed by / date / timezone: ___________________________
+Candidate commit SHA: 83f46e9a401ea68f5145146ad78aed3a9388b09f
+Branch or local candidate reference: codex/ahc-7-v0.5-navigation-settings
+Build ID: AHC-7-83f46e9-Xcode26.3-iPhone17Pro-iOS26.3.1-20260811-165103-PDT
+Xcode scheme / configuration: AIHealthCoach / Release build + Debug test
+macOS / Xcode version: macOS 15.6.1 (24G90) / Xcode 26.3 (17C529)
+Simulator or device / OS / architecture: iPhone 17 Pro Simulator / iOS 26.3.1 / arm64
+Fixture mode and selector mapping: SYNTHETIC_FIXTURES; -AHCEdgeState none|empty|loading|error|offline|denied|stale|conflicting
+Automated evidence path (records locked guide checksum): docs/engineering/AHC-7/test-evidence/exact-candidate-83f46e9-mac-2026-08-11.md
+Lock completed by / date / timezone: Coding Engineer / 2026-08-11 16:54:24 PDT (UTC-07:00)
 ```
 
 Do not begin attested UAT unless every field identifies the same immutable candidate and Engineering has announced `gate:ready-for-local-testing` with full required checks passing. Any app, test, configuration, project, or script change requires a new candidate, a complete validation rerun, and a new lock. Documentation-only changes must be explicitly identified and must not alter this guide's test meaning.
