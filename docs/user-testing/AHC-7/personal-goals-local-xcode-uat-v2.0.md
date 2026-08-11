@@ -3,13 +3,13 @@ artifact_id: AHC-7-PERSONAL-GOALS-LOCAL-XCODE-UAT-v2.0
 issue: AHC-7
 artifact_type: human-local-xcode-uat-guide
 owner_role: product-manager
-status: DRAFT FOR ENGINEERING / NOT EXECUTED
+status: READY FOR HUMAN EXECUTION / NOT EXECUTED
 version: v2.0
 created_at: 2026-08-09
-updated_at: 2026-08-09
-candidate_commit: null
+updated_at: 2026-08-10
+candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
 design_version: v0.4
-build_id: null
+build_id: AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT
 data_classification: sensitive-health-and-goal-data-proposed
 contains_personal_data: false
 approver: null
@@ -21,21 +21,22 @@ related_artifacts:
   - docs/design/AHC-7/personal-goals-wireframe-v0.2/README.md
   - docs/design/AHC-7/high-fidelity-v0.4/handoff-status.md
   - docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
+  - docs/engineering/AHC-7/test-evidence/exact-candidate-7cbd091-mac-2026-08-10.md
 ---
 
 # AHC-7 — Personal Goals & Five-Destination IA — Local Xcode User Testing Guide v2.0
 
-> **DRAFT FOR ENGINEERING / NOT EXECUTED.** This is a planned human test guide for the future exact Engineering candidate. It is not a UAT result, tester attestation, implementation claim, or approval gate.
+> **READY FOR HUMAN EXECUTION / NOT EXECUTED.** Engineering locked this guide to the exact candidate and local build below. It is not a UAT result or tester attestation; only Ben Wu or his explicitly designated human tester may record PASS or FAIL.
 
 ## Metadata to lock before testing
 
 - Approved design: High-Fidelity v0.4, approved by Ben Wu on 2026-08-09
-- Candidate commit SHA: **TBD — must be filled by Coding Engineer**
-- Xcode scheme/configuration: **TBD**
-- Local build ID: **TBD**
-- macOS / Xcode version: **TBD**
-- Simulator or physical device / OS: **TBD**
-- Feature flags / fixture mode: **TBD**
+- Candidate commit SHA: `7cbd0915d77450f4778c2c00a972f2f4adb273b8`
+- Xcode scheme/configuration: `AIHealthCoach` / Debug for Local UAT; Release was separately validated fail-closed
+- Local build ID: `AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT`
+- macOS / Xcode version: macOS 15.6.1 / Xcode 26.3 (`17C529`)
+- Simulator or physical device / OS: iPhone 17 Pro Simulator / iOS 26.3.1 (`23D8133`), arm64
+- Feature flags / fixture mode: deterministic synthetic defaults; edge states selected with launch arguments `-AHCEdgeState <fixture>`
 - Product Owner: Ben Wu
 - Human tester: **BLANK — Ben Wu or a human explicitly designated by Ben**
 - Test date and timezone: **BLANK**
@@ -66,12 +67,12 @@ Verify that the approved Personal Goals experience works locally in Xcode across
 ## Preconditions
 
 1. Coding Engineer has announced `Ready for Local Testing` and linked the exact candidate commit, build instructions, automated-test evidence, and this guide version.
-2. Repository is checked out at the recorded candidate SHA with no unreviewed local changes.
-3. Open the documented Xcode project/workspace; select the recorded app scheme and **Debug/local-UAT** configuration.
+2. Use the local handoff commit containing this locked guide. Confirm that its only differences after candidate `7cbd0915d77450f4778c2c00a972f2f4adb273b8` are documentation; there must be no unreviewed application, test, configuration, project, or script changes and the working tree must be clean.
+3. Open `AIHealthCoach.xcodeproj`; select scheme `AIHealthCoach` and the Debug configuration.
 4. Install the documented iOS Simulator runtime and select the named iPhone simulator. Record physical-device use separately.
 5. Reset app content/state before first-run scenarios. Use synthetic fixtures or intentionally non-sensitive manual entries only.
 6. Never place real names, diagnoses, Apple IDs, meal photos, or raw personal health values in screenshots, logs, GitHub, Linear, or this guide.
-7. Prepare test states for Apple Health available/denied/revoked, unsupported device, stale/conflicting data, partial week, travel/time change, and neutral safety escalation. Engineering must document how each state is selected without modifying Production data.
+7. AHC-7 intentionally has no HealthKit import, entitlement, approved data types, or system permission prompt. Use the app's synthetic unavailable/manual path and Xcode's Scheme > Run > Arguments to pass `-AHCEdgeState` followed by one fixture value: `healthAccessDenied`, `unsupportedDevice`, `staleData`, `partialWeek`, `travelTimeChange`, or `safetySupport`. Remove the arguments to return to the default synthetic state.
 8. Keep approved v0.4 render folders and `screen-inventory.md` available side-by-side for visual comparison.
 
 ## Expected navigation baseline
@@ -152,35 +153,35 @@ Expected:
 
 Evidence: before/after screenshots without real health values.
 
-### UAT2-05 — Contextual Apple Health authorization
+### UAT2-05 — Contextual Apple Health unavailable boundary
 
 1. Select a goal/data source that can use Apple Health.
-2. Inspect the contextual explanation before the system prompt.
-3. Continue to the system authorization UI.
-4. Deny access and return to the app.
+2. Inspect the contextual explanation.
+3. Select the Apple Health source option.
+4. Verify the app-owned unavailable alert, then choose **Use manual check-ins**.
 
 Expected:
 
-- The explanation names the goal purpose and requested data category in plain language.
-- No permission is requested before the contextual user action.
-- Denial returns to a neutral state offering manual tracking, edit source, skip, or pause.
-- The goal is never marked failed because access was denied.
+- The explanation identifies Apple Health as optional and offers a manual path.
+- No HealthKit system permission prompt appears because AHC-7 has no approved data types or HealthKit integration.
+- The unavailable alert returns to manual tracking without a crash, fabricated value, or coercive retry.
+- The goal is never marked failed because Apple Health is unavailable.
 
-Evidence: app-owned explanation and denied fallback. Do not capture Apple ID or unrelated system data.
+Evidence: app-owned explanation, unavailable alert, and selected manual fallback.
 
-### UAT2-06 — Revoked Apple Health permission
+### UAT2-06 — Synthetic denied/revoked state
 
-1. Begin with a goal using an approved Apple Health source.
-2. Revoke access in system Settings using Engineering's documented test setup.
-3. Reopen the goal and Today.
+1. In Xcode Scheme > Run > Arguments, add `-AHCEdgeState` and `healthAccessDenied` as separate arguments.
+2. Launch the app and inspect Today and the relevant goal/source boundary.
+3. Remove the launch arguments and relaunch to confirm recovery to the default synthetic state.
 
 Expected:
 
-- The app handles revocation without crash, fabricated values, or repeated coercive prompts.
+- The synthetic denied/revoked fixture appears without any real HealthKit access, system prompt, crash, fabricated value, or repeated coercive prompt.
 - State reads **Needs data / 需要資料** or approved neutral equivalent.
-- Manual tracking, edit source, pause, and system Settings guidance remain available.
+- Manual tracking, edit source, and pause remain available where designed.
 
-Evidence: redacted fallback screenshots and state-transition recording.
+Evidence: fixture identifier, fallback screenshots, and recovery-state recording.
 
 ### UAT2-07 — Review, save, and check-in
 

@@ -7,9 +7,9 @@ status: in-review
 version: v1.0
 created_at: 2026-08-10
 updated_at: 2026-08-10
-candidate_commit: null
+candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
 design_version: v0.4
-build_id: null
+build_id: AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT
 data_classification: synthetic-only
 contains_personal_data: false
 approver: null
@@ -23,31 +23,29 @@ related_artifacts:
 
 # AI Health Coach — Current Delivery Status
 
-- Last updated: 2026-08-10 22:30 PDT (UTC-07:00)
-- Current phase: **ENGINEERING_REPAIR**
-- Status: **BLOCKED — DECISION REQUIRED**
-- Action owner: **Ben Wu — separately authorize the local Engineering candidate commit containing only the repaired UI test and its evidence**
-- Active role/subagent: **Primary Software Delivery Orchestrator — setup complete; Engineering candidate lock awaits authority**
+- Last updated: 2026-08-10 22:40 PDT (UTC-07:00)
+- Current phase: **LOCAL_UAT**
+- Status: **ACTION_REQUIRED — READY_FOR_LOCAL_UAT**
+- Action owner: **Ben Wu — manually execute the locked Local Xcode UAT v2.0 guide against the exact candidate/build**
+- Active role/subagent: **Primary Software Delivery Orchestrator — Engineering validation complete; awaiting human UAT**
 - Feature: **AHC-7 — Synthetic-only Holistic Health and Personal Goals / Five-Destination IA**
 - Approved product specification: [`docs/product/AHC-7/specification.md`](../product/AHC-7/specification.md) v1.0, with [`personal-goals-proposal-v0.1.md`](../product/AHC-7/personal-goals-proposal-v0.1.md) and [`personal-goals-acceptance-criteria-v0.1.md`](../product/AHC-7/personal-goals-acceptance-criteria-v0.1.md); Product approval is recorded in [`approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md`](../product/AHC-7/approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md).
 - Approved wireframe: [`docs/design/AHC-7/personal-goals-wireframe-v0.2/README.md`](../design/AHC-7/personal-goals-wireframe-v0.2/README.md) v0.2; Ben Wu approval is recorded in the package's [`approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md`](../design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md).
 - Approved UI/UX design: [`docs/design/AHC-7/high-fidelity-v0.4/`](../design/AHC-7/high-fidelity-v0.4/) v0.4; final Ben Wu approval is recorded in [`approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md`](../design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md).
 - Branch: `ahc-7-v0.4-local-implementation`
-- Candidate commit: **NOT FIXED**. The current `HEAD` is the approved local setup-only commit (final SHA resolved by the amend that records this status); the passing Engineering repair remains uncommitted and is based on application/test baseline `70ae15980ed11c35d3836866bdc791f719465d79` plus setup documentation/configuration.
-- Working tree: **DIRTY — ENGINEERING REPAIR ONLY** after the setup commit: `AIHealthCoachUITests/AppShellUITests.swift` and `docs/engineering/AHC-7/test-evidence/ui-query-repair-mac-2026-08-10.md`. Neither file is staged.
-- Engineering implementation: **REPAIR COMPLETE IN WORKTREE — CANDIDATE LOCK BLOCKED**. The minimal repair changes only XCTest lookup mechanics: exact accessibility identifiers are now queried across native element types instead of being incorrectly restricted to `.otherElements`. No app/UI/design behavior changed. See [`ui-query-repair-mac-2026-08-10.md`](../engineering/AHC-7/test-evidence/ui-query-repair-mac-2026-08-10.md).
-- Build status: **PASS for the repaired worktree; exact committed candidate verification pending**. On macOS 15.6.1 with Xcode 26.3 (17C529), the complete `scripts/check.sh` flow passed its scope guard, clean Release build, and Debug test build on iPhone 17 Pro / iOS 26.3.1.
-- Unit test status: **PASS — 6/6** for the repaired worktree.
-- UI test status: **PASS — 5/5** for the repaired worktree. The four formerly failing exact-identifier assertions now pass without removing, skipping, or weakening required coverage.
-- Local UAT status: **NOT_READY**. Automated Engineering validation is green, but no immutable candidate commit exists and no post-commit exact-candidate rerun has occurred. No human UAT execution or approval exists.
+- Candidate commit: `7cbd0915d77450f4778c2c00a972f2f4adb273b8` — **FIXED AND EXACT-CANDIDATE VALIDATED**.
+- Working tree: **CLEAN at exact-candidate validation start and completion**. The following handoff update changes documentation only; any app, test, configuration, project, or script change invalidates this candidate and requires a complete rerun.
+- Engineering implementation: **CODE COMPLETE**. The minimal repair changes only XCTest lookup mechanics: exact accessibility identifiers are queried across native element types instead of being incorrectly restricted to `.otherElements`. No app/UI/design behavior changed. See [`exact-candidate-7cbd091-mac-2026-08-10.md`](../engineering/AHC-7/test-evidence/exact-candidate-7cbd091-mac-2026-08-10.md).
+- Build status: **PASS**. Complete `scripts/check.sh` passed the scope guard, clean Release build, and Debug test build on macOS 15.6.1 / Xcode 26.3 (`17C529`) with iPhone 17 Pro / iOS 26.3.1.
+- Unit test status: **PASS — 6/6; 0 failed**.
+- UI test status: **PASS — 5/5; 0 failed**.
+- Local UAT status: **READY / NOT EXECUTED**. The exact candidate, build/runtime, complete automated evidence, and candidate-locked UAT guide exist. Ben Wu or his explicitly designated human tester must execute and attest the guide.
 - GitHub integration status: **PUSH NOT_AUTHORIZED; MERGE NOT_AUTHORIZED**. The current branch has no `origin` upstream and the candidate is only present in the local repository/local bundle tracking ref. No GitHub integration action was performed for this handoff.
-- QA status: **NOT_READY / NOT_RUN for candidate `70ae159`**. The artifact manifest preserves the older candidate SHA and its formerly recorded QA path, but the referenced local QA artifact is missing and is explicitly marked unverified. It is not applicable to this candidate and does not establish the current QA gate.
+- QA status: **NOT_READY / NOT_RUN for candidate `7cbd091`**. Independent QA starts only after exact-candidate human UAT approval and authorized GitHub integration.
 - Release status: **NOT_AUTHORIZED**. Production deployment, App Store submission, rollout, and release approval have not occurred.
-- Blockers:
-  1. The repaired worktree cannot be locked into an immutable local candidate until the separate Engineering repair/evidence files receive their own local candidate commit and exact-HEAD rerun.
-  2. The UAT guide metadata cannot be locked to a candidate SHA until that candidate exists and the complete suite passes again on the exact `HEAD`.
-- Next action: **Ben Wu separately authorizes the local Engineering candidate commit** containing only `AIHealthCoachUITests/AppShellUITests.swift` and `docs/engineering/AHC-7/test-evidence/ui-query-repair-mac-2026-08-10.md`. The Coding Engineer then fixes the candidate SHA, reruns the complete `scripts/check.sh` flow on the exact `HEAD`, and locks the UAT guide. No GitHub push is requested or authorized.
-- Required UAT guide: [`docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md) v2.0 — exists, but remains **DRAFT FOR ENGINEERING / NOT EXECUTED** and is not yet locked to the candidate/build.
+- Blockers: **No unresolved Engineering blocker. Human Local UAT is the active required gate.**
+- Next action: **Ben Wu opens the local project in Xcode and executes every required scenario in the locked v2.0 guide.** Record PASS, FAIL, or BLOCKED against candidate `7cbd0915d77450f4778c2c00a972f2f4adb273b8` and the named Build ID. A FAIL routes automatically back to Coding Engineer repair. No GitHub push is requested or authorized.
+- Required UAT guide: [`docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md) v2.0 — **LOCKED TO CANDIDATE / READY FOR HUMAN EXECUTION / NOT EXECUTED**.
 - Safety gates:
   - Fitness and lifestyle guidance only; no diagnosis or treatment.
   - Conservative, fail-closed behavior remains required for missing, stale, contradictory, anomalous, or unavailable health signals.
@@ -60,15 +58,15 @@ related_artifacts:
 ## Local validation evidence
 
 - Validation command: `AHC_SIMULATOR_DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' bash scripts/check.sh`
-- Repaired-worktree command completion: exit code `0`; `** TEST SUCCEEDED **`.
+- Exact-candidate command completion: exit code `0`; `** TEST SUCCEEDED **`.
 - Release build: **PASS** — clean Release build completed for `generic/platform=iOS Simulator`.
 - Debug build: **PASS** — clean Debug test build completed for iPhone 17 Pro / iOS 26.3.1 and launched both XCTest targets.
 - Unit Tests: **PASS — 6 passed, 0 failed**.
 - UI Tests: **PASS — 5 passed, 0 failed**.
 - Combined automated tests: **11 passed, 0 failed, 11 executed**.
-- First true error: **none in the repaired-worktree run**.
-- XCTest result bundle: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.10_16-35-52--0700.xcresult`
-- Candidate limitation: these passing results apply to baseline `70ae159...` plus the uncommitted repair. They do not yet establish an immutable exact-candidate gate.
+- First true error: **none**.
+- XCTest result bundle: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.10_22-37-39--0700.xcresult`
+- `xcresulttool` summary: `Passed`; 11 total, 11 passed, 0 failed, 0 skipped, 0 expected failures.
 - A preceding attempt used `OS=26.3` and stopped before tests because the installed simulator runtime is `26.3.1`; that destination-resolution error is not counted as code or test evidence.
 
 ## Delivery-system setup
