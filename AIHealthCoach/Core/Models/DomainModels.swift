@@ -86,19 +86,20 @@ struct LifestyleGoal: Identifiable, Equatable, Codable, Sendable {
 }
 
 enum GoalEdgeState: String, CaseIterable, Identifiable, Sendable {
-    case none, healthAccessDenied, unsupportedDevice, staleData, partialWeek, travelTimeChange, safetySupport
+    case none, empty, loading, error, offline, denied, stale, conflicting
     var id: String { rawValue }
     var titleKey: String { "edge.\(rawValue).title" }
     var bodyKey: String { "edge.\(rawValue).body" }
     var symbol: String {
         switch self {
         case .none: "checkmark.circle"
-        case .healthAccessDenied: "heart.slash"
-        case .unsupportedDevice: "iphone.slash"
-        case .staleData: "clock.badge.exclamationmark"
-        case .partialWeek: "calendar.badge.clock"
-        case .travelTimeChange: "globe.americas"
-        case .safetySupport: "cross.case"
+        case .empty: "target"
+        case .loading: "arrow.triangle.2.circlepath"
+        case .error: "exclamationmark.circle"
+        case .offline: "wifi.slash"
+        case .denied: "heart.slash"
+        case .stale: "clock.badge.exclamationmark"
+        case .conflicting: "arrow.triangle.branch"
         }
     }
 }

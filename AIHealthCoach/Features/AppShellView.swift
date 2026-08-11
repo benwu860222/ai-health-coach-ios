@@ -1,8 +1,31 @@
 import SwiftUI
 
+enum AppDestination: String, CaseIterable, Identifiable, Hashable {
+    case today, activity, goals, nutrition, sleep
+
+    var id: String { rawValue }
+    var titleKey: String { "nav.\(rawValue)" }
+    var symbol: String {
+        switch self {
+        case .today: "sun.max"
+        case .activity: "figure.run"
+        case .goals: "target"
+        case .nutrition: "fork.knife"
+        case .sleep: "moon.zzz"
+        }
+    }
+}
+
 struct AppShellView: View {
     let dependencies: AppDependencies
     @StateObject private var goals: GoalsViewModel
+    @State private var selection: AppDestination = .today
+    @State private var settingsOrigin: AppDestination?
+    @State private var todayPath = NavigationPath()
+    @State private var activityPath = NavigationPath()
+    @State private var goalsPath = NavigationPath()
+    @State private var nutritionPath = NavigationPath()
+    @State private var sleepPath = NavigationPath()
 
     init(dependencies: AppDependencies) {
         self.dependencies = dependencies
@@ -10,24 +33,49 @@ struct AppShellView: View {
     }
 
     var body: some View {
-        TabView {
-            NavigationStack { TodayView(dependencies: dependencies, goals: goals) }
-                .tabItem { Label("nav.today", systemImage: "sun.max") }
+        TabView(selection: $selection) {
+            NavigationStack(path: $todayPath) {
+                TodayView(dependencies: dependencies, goals: goals) { presentSettings(from: .today) }
+            }
+                .tabItem { Label("nav.today", systemImage: AppDestination.today.symbol) }
                 .accessibilityIdentifier("tab-today")
-            NavigationStack { DomainHomeView(domain: .activity, goals: goals) }
-                .tabItem { Label("nav.activity", systemImage: "figure.walk") }
+                .tag(AppDestination.today)
+            NavigationStack(path: $activityPath) {
+                DomainHomeView(domain: .activity, goals: goals) { presentSettings(from: .activity) }
+            }
+                .tabItem { Label("nav.activity", systemImage: AppDestination.activity.symbol) }
                 .accessibilityIdentifier("tab-activity")
-            NavigationStack { DomainHomeView(domain: .nutrition, goals: goals) }
-                .tabItem { Label("nav.nutrition", systemImage: "leaf") }
-                .accessibilityIdentifier("tab-nutrition")
-            NavigationStack { DomainHomeView(domain: .sleep, goals: goals) }
-                .tabItem { Label("nav.sleep", systemImage: "moon.stars") }
-                .accessibilityIdentifier("tab-sleep")
-            NavigationStack { GoalsHomeView(goals: goals, healthIntegration: dependencies.healthIntegration) }
-                .tabItem { Label("nav.goals", systemImage: "target") }
+                .tag(AppDestination.activity)
+            NavigationStack(path: $goalsPath) {
+                GoalsHomeView(goals: goals, healthIntegration: dependencies.healthIntegration) { presentSettings(from: .goals) }
+            }
+                .tabItem { Label("nav.goals", systemImage: AppDestination.goals.symbol) }
                 .accessibilityIdentifier("tab-goals")
+                .tag(AppDestination.goals)
+            NavigationStack(path: $nutritionPath) {
+                DomainHomeView(domain: .nutrition, goals: goals) { presentSettings(from: .nutrition) }
+            }
+                .tabItem { Label("nav.nutrition", systemImage: AppDestination.nutrition.symbol) }
+                .accessibilityIdentifier("tab-nutrition")
+                .tag(AppDestination.nutrition)
+            NavigationStack(path: $sleepPath) {
+                DomainHomeView(domain: .sleep, goals: goals) { presentSettings(from: .sleep) }
+            }
+                .tabItem { Label("nav.sleep", systemImage: AppDestination.sleep.symbol) }
+                .accessibilityIdentifier("tab-sleep")
+                .tag(AppDestination.sleep)
+        }
+        .sheet(item: $settingsOrigin) { origin in
+            NavigationStack {
+                SettingsView(goals: goals, origin: origin)
+            }
         }
         .task { await goals.load() }
+    }
+
+    private func presentSettings(from origin: AppDestination) {
+        selection = origin
+        settingsOrigin = origin
     }
 }
 
@@ -117,6 +165,9 @@ private struct EdgeStateCard: View {
             WellnessCard {
                 Label(LocalizedStringKey(state.titleKey), systemImage: state.symbol).font(.headline)
                 Text(LocalizedStringKey(state.bodyKey)).foregroundStyle(.secondary)
+                if state == .loading {
+                    ProgressView().accessibilityLabel(Text("loading"))
+                }
                 Label("edge.manual.available", systemImage: "hand.tap")
                     .font(.callout.weight(.semibold))
             }
@@ -144,20 +195,23 @@ struct TodayView: View {
     let dependencies: AppDependencies
     @ObservedObject var goals: GoalsViewModel
     @StateObject private var model = TodayViewModel()
+    let openSettings: () -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 SyntheticBanner()
                 EdgeStateCard(state: fixtureEdgeState())
-                switch model.state {
-                case .loading: ProgressView().frame(maxWidth: .infinity).accessibilityLabel("loading")
-                case let .available(snapshot, recommendation):
-                    RecoveryCard(snapshot: snapshot)
-                    GoalSummaryCard(goals: goals.values)
-                    if let recommendation { GuidanceCard(recommendation: recommendation) }
-                case .unavailable:
-                    ContentUnavailableView("unavailable.today", systemImage: "hourglass", description: Text("unavailable.description"))
+                if fixtureEdgeState() == .none {
+                    switch model.state {
+                    case .loading: ProgressView().frame(maxWidth: .infinity).accessibilityLabel("loading")
+                    case let .available(snapshot, recommendation):
+                        RecoveryCard(snapshot: snapshot)
+                        GoalSummaryCard(goals: goals.values)
+                        if let recommendation { GuidanceCard(recommendation: recommendation) }
+                    case .unavailable:
+                        ContentUnavailableView("unavailable.today", systemImage: "hourglass", description: Text("unavailable.description"))
+                    }
                 }
                 WellnessFooter()
             }.padding()
@@ -166,8 +220,7 @@ struct TodayView: View {
         .navigationTitle("nav.today")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink { SettingsView(goals: goals) } label: { Label("nav.settings", systemImage: "gearshape") }
-                    .accessibilityIdentifier("settings-toolbar-button")
+                SettingsToolbarButton(origin: .today, action: openSettings)
             }
         }
         .task { await model.load(dependencies: dependencies) }
@@ -229,6 +282,7 @@ private struct GuidanceCard: View {
 struct DomainHomeView: View {
     let domain: GoalDomain
     @ObservedObject var goals: GoalsViewModel
+    let openSettings: () -> Void
 
     private var goal: LifestyleGoal? { goals.values.first { $0.domain == domain } }
     var body: some View {
@@ -255,12 +309,26 @@ struct DomainHomeView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(LocalizedStringKey(domain.titleKey))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarButton(origin: destination, action: openSettings)
+            }
+        }
+    }
+
+    private var destination: AppDestination {
+        switch domain {
+        case .activity: .activity
+        case .nutrition: .nutrition
+        case .sleep: .sleep
+        }
     }
 }
 
 struct GoalsHomeView: View {
     @ObservedObject var goals: GoalsViewModel
     let healthIntegration: any HealthIntegrationAvailability
+    let openSettings: () -> Void
     @State private var showingSetup = false
     @State private var selectedGoal: LifestyleGoal?
 
@@ -287,6 +355,11 @@ struct GoalsHomeView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("nav.goals")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarButton(origin: .goals, action: openSettings)
+            }
+        }
         .sheet(isPresented: $showingSetup) {
             NavigationStack { GoalSetupFlowView(goals: goals, healthIntegration: healthIntegration) }
         }
@@ -578,8 +651,24 @@ private struct PauseGoalView: View {
     }
 }
 
+private struct SettingsToolbarButton: View {
+    let origin: AppDestination
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "gearshape")
+        }
+        .accessibilityLabel(Text("nav.settings"))
+        .accessibilityHint(Text("settings.open.hint"))
+        .accessibilityIdentifier("settings-toolbar-button-\(origin.rawValue)")
+    }
+}
+
 struct SettingsView: View {
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject var goals: GoalsViewModel
+    let origin: AppDestination
     @State private var showingDelete = false
     var body: some View {
         List {
@@ -597,8 +686,21 @@ struct SettingsView: View {
                 Label("settings.noNetwork", systemImage: "network.slash")
             }
             Section("settings.about") { Text("wellness.disclaimer") }
+            Text("settings.systemBehavior")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .listRowBackground(Color.clear)
         }
         .navigationTitle("nav.settings")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("action.done") { dismiss() }
+                    .accessibilityHint(Text("settings.done.hint.\(origin.rawValue)"))
+                    .accessibilityIdentifier("settings-done-button")
+            }
+        }
         .accessibilityIdentifier("settings-screen")
         .alert("settings.deleteGoals.title", isPresented: $showingDelete) {
             Button("settings.deleteGoals.confirm", role: .destructive) {

@@ -4,11 +4,11 @@ feature:
   title: Synthetic-only Holistic Health and Personal Goals
   linear_url: https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and
   pull_request: https://github.com/benwu860222/ai-health-coach-ios/pull/1
-  status: in-progress
-  current_stage: ready-for-local-uat
-  current_design_version: v0.4
-  current_candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
-  current_build_id: AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT
+  status: in-review
+  current_stage: engineering-in-progress
+  current_design_version: high-fidelity-v0.5
+  current_candidate_commit: null
+  current_build_id: null
 
 artifacts:
   local_first_delivery_workflow:
@@ -48,6 +48,15 @@ artifacts:
     path: docs/product/AHC-7/personal-goals-acceptance-criteria-v0.1.md
     version: v0.1
     status: approved-product-baseline
+  navigation_settings_product_delta:
+    path: docs/product/AHC-7/navigation-settings-delta-v0.2.md
+    version: v0.2
+    status: final-product-direction-recorded
+    approval_record: docs/product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md
+  navigation_tab_order_decision:
+    path: docs/product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md
+    version: v1.0
+    status: recorded
   product_requirements:
     paths:
       - docs/PRD.md
@@ -78,6 +87,15 @@ artifacts:
     version: v0.2
     status: approved
     approval_record: docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
+  navigation_settings_wireframe:
+    path: docs/design/AHC-7/navigation-settings-wireframe-v0.3/README.md
+    version: v0.3
+    status: approved
+    approval_record: docs/design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md
+    png_render: docs/design/AHC-7/navigation-settings-wireframe-v0.3/01-global-settings-navigation-v0.3.png
+    png_sha256: a7b59cd4734bdb5a7d953a9c3b2e2b88b7d1dbaa8f26b7097fc85c1e69bcc05e
+    svg_source: docs/design/AHC-7/navigation-settings-wireframe-v0.3/01-global-settings-navigation-v0.3.svg
+    svg_sha256: 0f5a079db407d5c32b08d90aad7b459d4ee4ca70ad3ee0c749b0c947d28293fc
   high_fidelity_visual:
     path: docs/design/AHC-7/high-fidelity-v0.4/handoff-status.md
     version: v0.4
@@ -85,10 +103,29 @@ artifacts:
     engineering_ready: true
     checksum_manifest: docs/design/AHC-7/high-fidelity-v0.4/screen-checksums.sha256
     approval_record: docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
+  navigation_settings_high_fidelity_visual:
+    path: docs/design/AHC-7/high-fidelity-v0.5/handoff-status.md
+    version: v0.5
+    status: approved
+    engineering_ready: true
+    approval_record: docs/design/AHC-7/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md
+    screen_inventory: docs/design/AHC-7/high-fidelity-v0.5/screen-inventory.md
+    validation_report: docs/design/AHC-7/high-fidelity-v0.5/validation-report.md
+    checksum_manifest: docs/design/AHC-7/high-fidelity-v0.5/screen-checksums.sha256
+    package_checksum_manifest: docs/design/AHC-7/high-fidelity-v0.5/package-checksums.sha256
   human_uat_guide:
+    path: docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md
+    version: v2.1
+    status: product-complete-ready-for-engineering-candidate-lock-not-executed
+    sha256: 411b42d93b9fe51f3bac0c6461e44c84a8641f1ee8cd2691547cdab9345864f8
+  historical_human_uat_guide:
     path: docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
     version: v2.0
-    status: ready-for-human-execution-not-executed
+    status: historical-superseded-for-revised-navigation-not-approved
+  first_round_uat_feedback:
+    path: docs/user-testing/AHC-7/results/first-round-feedback-7cbd091-ben-wu-2026-08-11.md
+    candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
+    status: partial-feedback-not-uat-approval
   engineering_evidence:
     path: docs/engineering/AHC-7/implementation-evidence-v4.0.md
     version: v4.0
@@ -106,6 +143,7 @@ artifacts:
     candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
     build_id: AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT
     result: pass-11-of-11
+    applicability: historical-superseded-navigation-only
   rollback_plan:
     path: docs/engineering/AHC-7/rollback-plan-v4.0.md
     version: v4.0
@@ -140,15 +178,21 @@ gates:
       - docs/product/AHC-7/personal-goals-acceptance-criteria-v0.1.md
       - docs/design/AHC-7/flow.md
       - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
+      - docs/product/AHC-7/navigation-settings-delta-v0.2.md
+      - docs/product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md
   wireframe_approved:
     passed: true
     evidence:
       - docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
+      - docs/design/AHC-7/navigation-settings-wireframe-v0.3/README.md
+      - docs/design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md
   visual_approved:
     passed: true
     evidence:
       - docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
       - docs/design/AHC-7/high-fidelity-v0.4/screen-checksums.sha256
+      - docs/design/AHC-7/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md
+      - docs/design/AHC-7/high-fidelity-v0.5/screen-checksums.sha256
   ready_for_dev:
     passed: true
     evidence:
@@ -157,15 +201,19 @@ gates:
       - docs/design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md
       - docs/design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md
       - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
+      - docs/product/AHC-7/navigation-settings-delta-v0.2.md
+      - docs/design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md
+      - docs/design/AHC-7/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md
+      - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md
   ready_for_local_testing:
-    passed: true
+    passed: false
     evidence:
       - docs/engineering/AHC-7/test-evidence/exact-candidate-7cbd091-mac-2026-08-10.md
       - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md
   ready_for_qa: { passed: false, evidence: [] }
   qa_passed: { passed: false, evidence: [] }
   ready_for_uat:
-    passed: true
+    passed: false
     scope: local-xcode-simulator-uat-only
     evidence:
       - docs/engineering/AHC-7/test-evidence/exact-candidate-7cbd091-mac-2026-08-10.md

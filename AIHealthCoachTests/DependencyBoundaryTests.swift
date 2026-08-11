@@ -2,6 +2,18 @@ import XCTest
 @testable import AIHealthCoach
 
 final class DependencyBoundaryTests: XCTestCase {
+    func testApprovedDestinationOrderAndSymbols() {
+        XCTAssertEqual(AppDestination.allCases, [.today, .activity, .goals, .nutrition, .sleep])
+        XCTAssertEqual(AppDestination.allCases.map(\.symbol), ["sun.max", "figure.run", "target", "fork.knife", "moon.zzz"])
+    }
+
+    func testApprovedEdgeStateSelectorsAreStable() {
+        XCTAssertEqual(
+            GoalEdgeState.allCases.map(\.rawValue),
+            ["none", "empty", "loading", "error", "offline", "denied", "stale", "conflicting"]
+        )
+    }
+
     func testUnavailableAdaptersFailClosedWithTypedErrors() async {
         await assertThrows(FeatureUnavailable.healthData) {
             _ = try await UnavailableHealthDataClient().recoverySnapshot()

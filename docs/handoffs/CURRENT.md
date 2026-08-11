@@ -6,10 +6,10 @@ owner_role: primary-orchestrator
 status: in-review
 version: v1.0
 created_at: 2026-08-10
-updated_at: 2026-08-10
-candidate_commit: 7cbd0915d77450f4778c2c00a972f2f4adb273b8
-design_version: v0.4
-build_id: AHC-7-7cbd091-Xcode26.3-iPhone17Pro-iOS26.3.1-20260810-223739-PDT
+updated_at: 2026-08-11
+candidate_commit: null
+design_version: high-fidelity-v0.5
+build_id: null
 data_classification: synthetic-only
 contains_personal_data: false
 approver: null
@@ -23,29 +23,31 @@ related_artifacts:
 
 # AI Health Coach — Current Delivery Status
 
-- Last updated: 2026-08-10 22:40 PDT (UTC-07:00)
-- Current phase: **LOCAL_UAT**
-- Status: **ACTION_REQUIRED — READY_FOR_LOCAL_UAT**
-- Action owner: **Ben Wu — manually execute the locked Local Xcode UAT v2.0 guide against the exact candidate/build**
-- Active role/subagent: **Primary Software Delivery Orchestrator — Engineering validation complete; awaiting human UAT**
+- Last updated: 2026-08-11 09:18 PDT (UTC-07:00)
+- Current phase: **ENGINEERING_IN_PROGRESS**
+- Status: **IN PROGRESS — NO ACTION REQUIRED**
+- Action owner: **Coding Engineer — implement only approved Product delta v0.2, wireframe v0.3, and high-fidelity v0.5; update tests and run complete validation**
+- Active role/subagent: **Coding Engineer — starting implementation after all Product, wireframe, visual, and UAT-guide prerequisites passed**
 - Feature: **AHC-7 — Synthetic-only Holistic Health and Personal Goals / Five-Destination IA**
-- Approved product specification: [`docs/product/AHC-7/specification.md`](../product/AHC-7/specification.md) v1.0, with [`personal-goals-proposal-v0.1.md`](../product/AHC-7/personal-goals-proposal-v0.1.md) and [`personal-goals-acceptance-criteria-v0.1.md`](../product/AHC-7/personal-goals-acceptance-criteria-v0.1.md); Product approval is recorded in [`approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md`](../product/AHC-7/approvals/personal-goals-proposal-v0.1-ben-wu-2026-08-09.md).
-- Approved wireframe: [`docs/design/AHC-7/personal-goals-wireframe-v0.2/README.md`](../design/AHC-7/personal-goals-wireframe-v0.2/README.md) v0.2; Ben Wu approval is recorded in the package's [`approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md`](../design/AHC-7/personal-goals-wireframe-v0.2/approvals/personal-goals-wireframe-v0.2-ben-wu-2026-08-09.md).
-- Approved UI/UX design: [`docs/design/AHC-7/high-fidelity-v0.4/`](../design/AHC-7/high-fidelity-v0.4/) v0.4; final Ben Wu approval is recorded in [`approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md`](../design/AHC-7/high-fidelity-v0.4/approvals/final-high-fidelity-approval-ben-wu-2026-08-09.md).
-- Branch: `ahc-7-v0.4-local-implementation`
-- Candidate commit: `7cbd0915d77450f4778c2c00a972f2f4adb273b8` — **FIXED AND EXACT-CANDIDATE VALIDATED**.
-- Working tree: **CLEAN at exact-candidate validation start and completion**. The following handoff update changes documentation only; any app, test, configuration, project, or script change invalidates this candidate and requires a complete rerun.
-- Engineering implementation: **CODE COMPLETE**. The minimal repair changes only XCTest lookup mechanics: exact accessibility identifiers are queried across native element types instead of being incorrectly restricted to `.otherElements`. No app/UI/design behavior changed. See [`exact-candidate-7cbd091-mac-2026-08-10.md`](../engineering/AHC-7/test-evidence/exact-candidate-7cbd091-mac-2026-08-10.md).
-- Build status: **PASS**. Complete `scripts/check.sh` passed the scope guard, clean Release build, and Debug test build on macOS 15.6.1 / Xcode 26.3 (`17C529`) with iPhone 17 Pro / iOS 26.3.1.
-- Unit test status: **PASS — 6/6; 0 failed**.
-- UI test status: **PASS — 5/5; 0 failed**.
-- Local UAT status: **READY / NOT EXECUTED**. The exact candidate, build/runtime, complete automated evidence, and candidate-locked UAT guide exist. Ben Wu or his explicitly designated human tester must execute and attest the guide.
+- Approved product specification: Revised Product direction is recorded in [`navigation-settings-delta-v0.2.md`](../product/AHC-7/navigation-settings-delta-v0.2.md), with Ben Wu's exact order decision in [`navigation-tab-order-decision-ben-wu-2026-08-11.md`](../product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md): `Today / Activity / Goals / Nutrition / Sleep`.
+- Approved wireframe: [`navigation-settings-wireframe-v0.3/README.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/README.md) v0.3. Ben Wu's exact approval is archived in [`approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md).
+- Approved UI/UX design: [`high-fidelity-v0.5/`](../design/AHC-7/high-fidelity-v0.5/) v0.5 — 80-render package integrity PASS. Ben Wu's exact approval is archived in [`approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md`](../design/AHC-7/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md).
+- Branch: `codex/ahc-7-v0.5-navigation-settings`
+- Candidate commit: **NOT FIXED for the revised navigation**. Historical candidate `7cbd0915d77450f4778c2c00a972f2f4adb273b8` remains exact-candidate validated only for the superseded v0.4 navigation.
+- Working tree: **DIRTY — PRODUCT/DESIGN/HANDOFF DOCUMENTATION ONLY** while the decision record and wireframe review package are archived. No app or test code is being changed before renewed wireframe and visual approvals.
+- Engineering implementation: **IN PROGRESS for revised scope**. Implementation is restricted to the approved v0.5 navigation, global Settings access/return behavior, localization, appearance, accessibility, and required test coverage.
+- Build status: **HISTORICAL PASS for candidate `7cbd091`; NOT RUN for revised scope**.
+- Unit test status: **HISTORICAL PASS — 6/6 for `7cbd091`; revised candidate pending**.
+- UI test status: **HISTORICAL PASS — 5/5 for `7cbd091`; navigation coverage must be revised and rerun**.
+- Local UAT status: **PARTIAL FEEDBACK RECORDED / NOT APPROVED**. Ben supplied first-round feedback but did not provide a completed scenario record or PASS attestation.
 - GitHub integration status: **PUSH NOT_AUTHORIZED; MERGE NOT_AUTHORIZED**. The current branch has no `origin` upstream and the candidate is only present in the local repository/local bundle tracking ref. No GitHub integration action was performed for this handoff.
-- QA status: **NOT_READY / NOT_RUN for candidate `7cbd091`**. Independent QA starts only after exact-candidate human UAT approval and authorized GitHub integration.
+- QA status: **NOT_READY / NOT_RUN**. Revised Product, Design, Engineering, and human UAT gates are incomplete.
 - Release status: **NOT_AUTHORIZED**. Production deployment, App Store submission, rollout, and release approval have not occurred.
-- Blockers: **No unresolved Engineering blocker. Human Local UAT is the active required gate.**
-- Next action: **Ben Wu opens the local project in Xcode and executes every required scenario in the locked v2.0 guide.** Record PASS, FAIL, or BLOCKED against candidate `7cbd0915d77450f4778c2c00a972f2f4adb273b8` and the named Build ID. A FAIL routes automatically back to Coding Engineer repair. No GitHub push is requested or authorized.
-- Required UAT guide: [`docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.0.md) v2.0 — **LOCKED TO CANDIDATE / READY FOR HUMAN EXECUTION / NOT EXECUTED**.
+- Blockers:
+  1. No revised Engineering candidate or complete automated validation exists yet.
+  2. Local UAT remains blocked until Engineering fixes a candidate commit and locks guide v2.1 to the exact build/evidence.
+- Next action: **Coding Engineer implements the approved delta, adds the required automated coverage, and runs the complete `scripts/check.sh`.** Build/test failures route automatically back to Engineering repair.
+- Required UAT guide: [`personal-goals-local-xcode-uat-v2.1.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md) v2.1 — **PRODUCT COMPLETE / READY FOR ENGINEERING CANDIDATE LOCK / NOT EXECUTED**. Candidate/build fields intentionally remain blank until exact-candidate validation.
 - Safety gates:
   - Fitness and lifestyle guidance only; no diagnosis or treatment.
   - Conservative, fail-closed behavior remains required for missing, stale, contradictory, anomalous, or unavailable health signals.
