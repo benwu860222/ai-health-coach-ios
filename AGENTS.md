@@ -10,6 +10,10 @@ The Linear project `AI Health Coach iOS` in team `AI Health Coach` (`AHC`) is th
 
 Use `$software-delivery-dispatcher` for backlog, feature, bug, QA, release, and scheduled-delivery work.
 
+The parent Desktop Codex Project task is the Primary Software Delivery Orchestrator and the only agent that reports consolidated status or requests decisions from Ben Wu. It routes the project-scoped agents in `.codex/agents/`, keeps dependent delivery phases sequential, and follows [`docs/workflow/LOCAL_FIRST_DELIVERY.md`](docs/workflow/LOCAL_FIRST_DELIVERY.md). Agents return results to the Orchestrator; Ben must never be asked to relay messages between agents.
+
+Read [`docs/handoffs/CURRENT.md`](docs/handoffs/CURRENT.md) before delivery work. It is the sole current-status entry point and must be updated on every phase, exact-candidate, evidence, blocker, action-owner, or authorization change. Owner-specific folders hold historical evidence; a conversation or label is never gate evidence.
+
 Route new feature work sequentially:
 
 1. `product_manager` defines scope, non-goals, metrics, risks, acceptance criteria, a versioned feature-specific User Testing Guide, user flows, information architecture, and annotated low-fidelity wireframes.
@@ -20,6 +24,10 @@ Route new feature work sequentially:
 6. Ben, or a human tester explicitly designated by Ben, manually executes the guide using local Xcode and the appropriate iOS, watchOS, or other Apple-platform simulator/device. Local UAT PASS or FAIL must reference the exact candidate.
 7. Only after local UAT approval may the candidate be pushed as a GitHub integration candidate. CI and `qa_engineer` then independently verify the exact pushed commit.
 8. Release automation acts only after every required gate passes on the exact release candidate.
+
+Build or automated-test failure automatically routes to `coding_engineer` for first-real-failure diagnosis, the smallest defensible repair, and the complete required rerun. Human UAT failure also returns to Engineering. QA failure may make two unattended Engineering-to-QA repair loops; the third QA failure requires Ben's decision.
+
+The local-first phase order, evidence gates, invalidation rules, environment boundaries, and required user-facing status banners are defined in `docs/workflow/LOCAL_FIRST_DELIVERY.md`. GitHub integration begins only after exact-candidate Local UAT approval. Before that approval, push is not authorized. Merge and Production remain unauthorized until exact-candidate QA and Release gates pass.
 
 Use Linear labels:
 

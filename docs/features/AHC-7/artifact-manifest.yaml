@@ -11,6 +11,18 @@ feature:
   current_build_id: null
 
 artifacts:
+  local_first_delivery_workflow:
+    path: docs/workflow/LOCAL_FIRST_DELIVERY.md
+    version: v1.0
+    status: draft-pending-ben-wu-setup-approval
+  current_delivery_status:
+    path: docs/handoffs/CURRENT.md
+    version: v1.0
+    status: current-in-review
+  delivery_handoff_index:
+    path: docs/handoffs/README.md
+    version: v1.0
+    status: draft-pending-ben-wu-setup-approval
   product_discovery:
     path: docs/product/AHC-7/discovery.md
     version: v1.0
@@ -94,14 +106,16 @@ artifacts:
     version: v4.0
     status: ready-for-local-candidate
   historical_engineering_evidence:
-    path: docs/engineering/AHC-7/implementation-evidence.md
+    path: null
+    recorded_path: docs/engineering/AHC-7/implementation-evidence.md
     candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
-    status: historical
+    status: historical-reference-missing-local-artifact
   qa_result:
-    path: docs/qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md
+    path: null
+    recorded_path: docs/qa/AHC-7/results/71faa98e5a1189c2f9560612b2d07ed856ea4e8e-run-1.md
     candidate_commit: 71faa98e5a1189c2f9560612b2d07ed856ea4e8e
-    result: pass
-    applicability: historical-pre-documentation-workflow
+    result: unverified-missing-local-artifact
+    applicability: historical-pre-documentation-workflow-not-gate-evidence
   human_uat_result:
     path: null
     result: pending
