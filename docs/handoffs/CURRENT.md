@@ -23,11 +23,11 @@ related_artifacts:
 
 # AI Health Coach — Current Delivery Status
 
-- Last updated: 2026-08-11 18:25 PDT (UTC-07:00)
-- Current phase: **GITHUB_INTEGRATION**
+- Last updated: 2026-08-11 18:31 PDT (UTC-07:00)
+- Current phase: **QA_IN_PROGRESS**
 - Status: **IN PROGRESS — NO ACTION REQUIRED**
-- Action owner: **Primary Software Delivery Orchestrator — archive UAT PASS, push the authorized integration branch, then start independent QA**
-- Active role/subagent: **Primary Software Delivery Orchestrator — Ben Wu UAT PASS recorded for exact candidate `83f46e9`**
+- Action owner: **QA Engineer — independently verify the exact pushed integration commit and its UAT-approved app/test candidate**
+- Active role/subagent: **QA Engineer — starting exact pushed-candidate verification**
 - Feature: **AHC-7 — Synthetic-only Holistic Health and Personal Goals / Five-Destination IA**
 - Approved product specification: Revised Product direction is recorded in [`navigation-settings-delta-v0.2.md`](../product/AHC-7/navigation-settings-delta-v0.2.md), with Ben Wu's exact order decision in [`navigation-tab-order-decision-ben-wu-2026-08-11.md`](../product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md): `Today / Activity / Goals / Nutrition / Sleep`.
 - Approved wireframe: [`navigation-settings-wireframe-v0.3/README.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/README.md) v0.3. Ben Wu's exact approval is archived in [`approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md).
@@ -40,12 +40,12 @@ related_artifacts:
 - Unit test status: **PASS — 8/8; 0 failed**.
 - UI test status: **PASS — 7/7; 0 failed**.
 - Local UAT status: **PASS / APPROVED** by Ben Wu against exact candidate `83f46e9`, Build ID, and locked guide v2.1. Evidence: [`local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md`](../user-testing/AHC-7/results/local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md).
-- GitHub integration status: **PUSH AUTHORIZED / IN PROGRESS; MERGE NOT_AUTHORIZED**. Authorization is limited to the exact UAT-approved candidate and its documentation-only evidence commits.
-- QA status: **PENDING GITHUB PUSH / NOT RUN**. Independent QA will verify exact pushed candidate `83f46e9` after integration completes.
+- GitHub integration status: **PUSHED / VERIFIED; MERGE NOT_AUTHORIZED**. Remote branch `codex/ahc-7-v0.5-navigation-settings` points to integration commit `1fe31e744ea81c6300cbc6e21a7d887dcfd92195`, which contains exact UAT-approved app/test candidate `83f46e9` plus documentation-only evidence commits.
+- QA status: **IN PROGRESS**. Independent QA is verifying pushed integration commit `1fe31e7` and app/test candidate `83f46e9`.
 - Release status: **NOT_AUTHORIZED**. Production deployment, App Store submission, rollout, and release approval have not occurred.
 - Blockers:
-- **No GitHub integration blocker.** Merge and deployment remain blocked on independent QA PASS and later Release approval.
-- Next action: **The Orchestrator pushes the authorized branch and starts QA Engineer against exact pushed candidate `83f46e9`.** Ben does not need to relay anything between roles.
+- **No active integration blocker.** Merge and deployment remain blocked on independent QA PASS and later Release approval.
+- Next action: **QA Engineer verifies the exact pushed branch, reruns required checks, and archives QA evidence.** Failures route automatically to Engineering repair; Ben does not need to relay anything between roles.
 - Required UAT guide: [`personal-goals-local-xcode-uat-v2.1.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md) v2.1 — **LOCKED TO CANDIDATE / READY FOR HUMAN EXECUTION / NOT EXECUTED**. Locked-guide SHA-256: `c5db560c8efe343d3b85e5c1642b7975c201122145f0d9a1c507561beff6d929`.
 - Safety gates:
   - Fitness and lifestyle guidance only; no diagnosis or treatment.

@@ -5,10 +5,12 @@ feature:
   linear_url: https://linear.app/benwu-workspace/issue/AHC-7/coding-engineer-scaffold-swiftui-architecture-synthetic-fixtures-and
   pull_request: https://github.com/benwu860222/ai-health-coach-ios/pull/1
   status: in-review
-  current_stage: github-integration
+  current_stage: qa-in-progress
   current_design_version: high-fidelity-v0.5
   current_candidate_commit: 83f46e9a401ea68f5145146ad78aed3a9388b09f
   current_build_id: AHC-7-83f46e9-Xcode26.3-iPhone17Pro-iOS26.3.1-20260811-165103-PDT
+  github_integration_branch: codex/ahc-7-v0.5-navigation-settings
+  github_integration_commit: 1fe31e744ea81c6300cbc6e21a7d887dcfd92195
 
 artifacts:
   local_first_delivery_workflow:
@@ -214,7 +216,11 @@ gates:
     evidence:
       - docs/engineering/AHC-7/test-evidence/exact-candidate-83f46e9-mac-2026-08-11.md
       - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md
-  ready_for_qa: { passed: false, evidence: [] }
+  ready_for_qa:
+    passed: true
+    evidence:
+      - docs/user-testing/AHC-7/results/local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md
+      - docs/engineering/AHC-7/test-evidence/exact-candidate-83f46e9-mac-2026-08-11.md
   qa_passed: { passed: false, evidence: [] }
   ready_for_uat:
     passed: true
