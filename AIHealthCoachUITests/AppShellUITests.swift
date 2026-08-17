@@ -3,11 +3,12 @@ import XCTest
 final class AppShellUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    private func launch(language: String = "en", locale: String = "en_US", appearance: String? = nil, edge: String? = nil) -> XCUIApplication {
+    private func launch(language: String = "en", locale: String = "en_US", appearance: String? = nil, edge: String? = nil, todayFixture: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         if let appearance { app.launchArguments += ["-AppleInterfaceStyle", appearance] }
         if let edge { app.launchArguments += ["-AHCEdgeState", edge] }
+        if let todayFixture { app.launchArguments += ["-AHCTodayFixture", todayFixture] }
         app.launch()
         return app
     }
@@ -116,5 +117,56 @@ final class AppShellUITests: XCTestCase {
         let settings = element(withIdentifier: "settings-toolbar-button-today", in: app)
         settings.tap()
         XCTAssertTrue(element(withIdentifier: "settings-screen", in: app).waitForExistence(timeout: 5))
+    }
+
+    func testTodayDirectionCHierarchyHasOnePlanAndExplicitSignalSemantics() {
+        let app = launch(todayFixture: "morning-default")
+        XCTAssertTrue(element(withIdentifier: "today-status", in: app).waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts.matching(identifier: "TODAY'S ONE PLAN").count, 1)
+        let status = element(withIdentifier: "today-status", in: app)
+        XCTAssertTrue(status.label.localizedCaseInsensitiveContains("sufficiency"))
+        XCTAssertTrue(status.label.localizedCaseInsensitiveContains("freshness"))
+        XCTAssertTrue(status.label.localizedCaseInsensitiveContains("contributing"))
+        XCTAssertTrue(element(withIdentifier: "today-checkin", in: app).exists)
+    }
+
+    func testTodayCheckInWhyAndCompletionWorkflows() {
+        let app = launch(todayFixture: "morning-default")
+        element(withIdentifier: "today-checkin", in: app).tap()
+        XCTAssertTrue(element(withIdentifier: "today-checkin-sheet", in: app).waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        app.buttons["Why this plan"].tap()
+        XCTAssertTrue(element(withIdentifier: "why-plan-sheet", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(element(withIdentifier: "why-confidence", in: app).label.localizedCaseInsensitiveContains("not medical accuracy"))
+        app.buttons["Done"].tap()
+        app.buttons["Mark done"].tap()
+        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 5))
+    }
+
+    func testTodayConservativeAndFailClosedFixturesAreAddressable() {
+        for fixture in ["stale", "contradictory", "anomalous", "user-device-conflict", "offline-cached", "production-ambiguous"] {
+            let app = launch(todayFixture: fixture)
+            let state = element(withIdentifier: "today-limited-\(fixture)", in: app)
+            XCTAssertTrue(state.waitForExistence(timeout: 5), "Missing Today fixture: \(fixture)")
+            XCTAssertFalse(state.label.isEmpty)
+            XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9]{1,3}$")).firstMatch.exists)
+            if fixture == "stale" {
+                app.buttons["Adjust"].tap()
+                XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
+                app.buttons["Cancel"].tap()
+            }
+            app.terminate()
+        }
+    }
+
+    func testTodayTraditionalChineseDarkNutritionAndAccessibilityReflow() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW", "-AppleInterfaceStyle", "Dark", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL", "-AHCTodayFixture", "nutrition-expanded"]
+        app.launch()
+        XCTAssertTrue(element(withIdentifier: "nutrition-sheet", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["營養回報"].exists)
+        app.swipeUp()
+        app.swipeUp()
+        XCTAssertTrue(element(withIdentifier: "nutrition-not-today", in: app).waitForExistence(timeout: 5))
     }
 }

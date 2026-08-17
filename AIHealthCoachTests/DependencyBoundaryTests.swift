@@ -14,6 +14,34 @@ final class DependencyBoundaryTests: XCTestCase {
         )
     }
 
+    func testTodayDashboardHasEveryApprovedDeterministicFixture() {
+        XCTAssertEqual(TodayFixture.allCases.count, 32)
+        XCTAssertEqual(
+            TodayFixture.allCases.map(\.rawValue),
+            ["morning-default", "daytime-progress", "evening-completed", "evening-not-completed",
+             "why-sufficient", "why-partial", "checkin-unset", "checkin-selected", "checkin-saved", "checkin-edited",
+             "context-adjustment", "conservative-override", "baseline-building", "insufficient-missing", "stale",
+             "contradictory", "anomalous", "user-device-conflict", "offline-cached", "loading-prior-safe", "error",
+             "ai-disabled", "kill-switch", "health-unavailable", "access-review", "no-priorities",
+             "more-than-three-priorities", "production-ambiguous", "dst-timezone", "nutrition-collapsed",
+             "nutrition-expanded", "nutrition-saved"]
+        )
+    }
+
+    func testTodayConservativeStateClassificationFailsClosed() {
+        let limited = TodayFixture.allCases.filter(\.isLimited)
+        XCTAssertEqual(limited.count, 14)
+        let requiredConservative: [TodayFixture] = [.stale, .contradictory, .anomalous, .userDeviceConflict, .productionAmbiguous]
+        XCTAssertTrue(requiredConservative.allSatisfy(\.isLimited))
+        XCTAssertFalse(TodayFixture.morningDefault.isLimited)
+    }
+
+    func testCheckInChoicesAreCompleteAndConservativeValuesRemainAddressable() {
+        XCTAssertEqual(CheckInEnergy.allCases.map(\.rawValue), ["notSet", "low", "okay", "high"])
+        XCTAssertEqual(CheckInSoreness.allCases.map(\.rawValue), ["notSet", "none", "some", "aLot"])
+        XCTAssertEqual(CheckInStress.allCases.map(\.rawValue), ["notSet", "low", "medium", "high"])
+    }
+
     func testUnavailableAdaptersFailClosedWithTypedErrors() async {
         await assertThrows(FeatureUnavailable.healthData) {
             _ = try await UnavailableHealthDataClient().recoverySnapshot()

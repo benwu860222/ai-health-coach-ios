@@ -14,6 +14,55 @@ enum DataSufficiency: String, Sendable {
     case sufficient
 }
 
+enum TodayFixture: String, CaseIterable, Identifiable, Sendable {
+    case morningDefault = "morning-default"
+    case daytimeProgress = "daytime-progress"
+    case eveningCompleted = "evening-completed"
+    case eveningNotCompleted = "evening-not-completed"
+    case whySufficient = "why-sufficient"
+    case whyPartial = "why-partial"
+    case checkinUnset = "checkin-unset"
+    case checkinSelected = "checkin-selected"
+    case checkinSaved = "checkin-saved"
+    case checkinEdited = "checkin-edited"
+    case contextAdjustment = "context-adjustment"
+    case conservativeOverride = "conservative-override"
+    case baselineBuilding = "baseline-building"
+    case insufficientMissing = "insufficient-missing"
+    case stale
+    case contradictory
+    case anomalous
+    case userDeviceConflict = "user-device-conflict"
+    case offlineCached = "offline-cached"
+    case loadingPriorSafe = "loading-prior-safe"
+    case error
+    case aiDisabled = "ai-disabled"
+    case killSwitch = "kill-switch"
+    case healthUnavailable = "health-unavailable"
+    case accessReview = "access-review"
+    case noPriorities = "no-priorities"
+    case moreThanThree = "more-than-three-priorities"
+    case productionAmbiguous = "production-ambiguous"
+    case dstTimezone = "dst-timezone"
+    case nutritionCollapsed = "nutrition-collapsed"
+    case nutritionExpanded = "nutrition-expanded"
+    case nutritionSaved = "nutrition-saved"
+
+    var id: String { rawValue }
+    var isLimited: Bool {
+        switch self {
+        case .baselineBuilding, .insufficientMissing, .stale, .contradictory, .anomalous,
+             .userDeviceConflict, .offlineCached, .loadingPriorSafe, .error, .aiDisabled,
+             .killSwitch, .healthUnavailable, .productionAmbiguous, .dstTimezone: true
+        default: false
+        }
+    }
+}
+
+enum CheckInEnergy: String, CaseIterable, Identifiable { case notSet, low, okay, high; var id: String { rawValue } }
+enum CheckInSoreness: String, CaseIterable, Identifiable { case notSet, none, some, aLot; var id: String { rawValue } }
+enum CheckInStress: String, CaseIterable, Identifiable { case notSet, low, medium, high; var id: String { rawValue } }
+
 struct RecoverySnapshot: Equatable, Sendable, Identifiable {
     let id: UUID
     let score: Int
