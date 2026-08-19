@@ -140,7 +140,7 @@ final class AppShellUITests: XCTestCase {
         XCTAssertTrue(element(withIdentifier: "why-confidence", in: app).label.localizedCaseInsensitiveContains("not medical accuracy"))
         app.buttons["Done"].tap()
         app.buttons["Mark done"].tap()
-        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Undo completion"].waitForExistence(timeout: 5))
     }
 
     func testTodayConservativeAndFailClosedFixturesAreAddressable() {
@@ -151,7 +151,7 @@ final class AppShellUITests: XCTestCase {
             XCTAssertFalse(state.label.isEmpty)
             XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9]{1,3}$")).firstMatch.exists)
             if fixture == "stale" {
-                app.buttons["Adjust"].tap()
+                app.buttons["Update today's context"].tap()
                 XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
                 app.buttons["Cancel"].tap()
             }
@@ -168,5 +168,77 @@ final class AppShellUITests: XCTestCase {
         app.swipeUp()
         app.swipeUp()
         XCTAssertTrue(element(withIdentifier: "nutrition-not-today", in: app).waitForExistence(timeout: 5))
+    }
+
+    func testTodayCheckInUsesAtomicNativeMenuRows() {
+        let app = launch(todayFixture: "morning-default")
+        element(withIdentifier: "today-checkin", in: app).tap()
+        let energy = element(withIdentifier: "checkin-menu-energy", in: app)
+        let soreness = element(withIdentifier: "checkin-menu-soreness", in: app)
+        let stress = element(withIdentifier: "checkin-menu-stress", in: app)
+        XCTAssertTrue(energy.waitForExistence(timeout: 5))
+        XCTAssertTrue(soreness.exists)
+        XCTAssertTrue(stress.exists)
+        XCTAssertTrue(energy.label.localizedCaseInsensitiveContains("Not set"))
+
+        energy.tap()
+        app.buttons["Low"].tap()
+        XCTAssertTrue(energy.label.localizedCaseInsensitiveContains("Low"))
+        app.buttons["Cancel"].tap()
+
+        element(withIdentifier: "today-checkin", in: app).tap()
+        let reopenedEnergy = element(withIdentifier: "checkin-menu-energy", in: app)
+        XCTAssertTrue(reopenedEnergy.label.localizedCaseInsensitiveContains("Not set"), "Dismissal must discard staged values")
+        reopenedEnergy.tap()
+        app.buttons["Low"].tap()
+        element(withIdentifier: "checkin-save", in: app).tap()
+
+        element(withIdentifier: "today-checkin", in: app).tap()
+        XCTAssertTrue(element(withIdentifier: "checkin-menu-energy", in: app).label.localizedCaseInsensitiveContains("Low"), "Save must commit the staged values")
+    }
+
+    func testTodayContextIsPurposeFirstFixedChoiceAndNeverShowsAdjust() {
+        let app = launch(todayFixture: "morning-default")
+        XCTAssertFalse(app.buttons["Adjust"].exists)
+        app.buttons["Update today's context"].tap()
+        XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
+        let purpose = "Tell us about circumstances affecting today's activity. Your selection may keep or reduce today's plan intensity; it can never increase it."
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", purpose)).firstMatch.exists)
+        let identifiers = ["travel", "plannedRest", "feelingUnwell", "painInjury", "unusualFatigue", "noAdditional"]
+        for identifier in identifiers {
+            XCTAssertTrue(element(withIdentifier: "context-option-\(identifier)", in: app).exists)
+        }
+        XCTAssertFalse(app.textFields.firstMatch.exists)
+        XCTAssertFalse(app.textViews.firstMatch.exists)
+        element(withIdentifier: "context-option-painInjury", in: app).tap()
+        app.swipeUp()
+        app.buttons["Apply"].tap()
+        XCTAssertTrue(element(withIdentifier: "conservative-override-sheet", in: app).waitForExistence(timeout: 5))
+    }
+
+    func testTodayGoalsTerminologyAndNavigation() {
+        let app = launch(todayFixture: "no-goals")
+        XCTAssertTrue(app.staticTexts["Your Goals"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No Goals yet"].exists)
+        while !element(withIdentifier: "today-review-goals", in: app).isHittable { app.swipeUp() }
+        element(withIdentifier: "today-review-goals", in: app).tap()
+        XCTAssertTrue(app.tabBars.buttons["Goals"].isSelected)
+    }
+
+    func testTodayVisibleOutputNeverLeaksInternalLocalizationKeysInBothLocales() {
+        for (language, locale) in [("en", "en_US"), ("zh-Hant", "zh_TW")] {
+            for fixture in ["morning-default", "stale", "production-ambiguous", "no-goals"] {
+                let app = launch(language: language, locale: locale, todayFixture: fixture)
+                XCTAssertTrue(element(withIdentifier: "settings-toolbar-button-today", in: app).waitForExistence(timeout: 5))
+                for element in app.descendants(matching: .any).allElementsBoundByIndex where !element.label.isEmpty {
+                    let leaked = element.label.range(
+                        of: #"\b(?:today|nav|fixture)\.[A-Za-z0-9_-]+"#,
+                        options: [.regularExpression, .caseInsensitive]
+                    ) != nil
+                    XCTAssertFalse(leaked, "Internal key leaked: \(element.label)")
+                }
+                app.terminate()
+            }
+        }
     }
 }

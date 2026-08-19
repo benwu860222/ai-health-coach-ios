@@ -101,6 +101,7 @@
 "action.ok" = "OK";
 "action.save" = "Save";
 "action.done" = "Done";
+"action.apply" = "Apply";
 "health.unavailable.title" = "Apple Health is not enabled";
 "health.unavailable.body" = "This approved prototype does not request HealthKit permission or read health data. Continue with manual check-ins.";
 "health.useManual" = "Use manual check-ins";
@@ -160,6 +161,8 @@
 "today.checkin.energy" = "Energy";
 "today.checkin.soreness" = "Soreness";
 "today.checkin.stress" = "Stress";
+"today.checkin.optional.accessibility" = "optional";
+"today.checkin.menu.hint" = "Shows menu";
 "today.checkin.value.notSet" = "Not set";
 "today.checkin.value.low" = "Low";
 "today.checkin.value.okay" = "Okay";
@@ -182,8 +185,8 @@
 "today.plan.completed.detail" = "No harder replacement is added today.";
 "today.plan.reason" = "Why: sleep is near usual; soreness is Some.";
 "today.plan.done" = "Mark done";
-"today.plan.undo" = "Undo";
-"today.plan.adjust" = "Adjust";
+"today.plan.undo" = "Undo completion";
+"today.plan.context" = "Update today's context";
 "today.plan.why" = "Why this plan";
 "today.plan.conservative" = "CONSERVATIVE PLAN";
 "today.plan.talktest" = "Use the talk test and adjust to how you feel.";
@@ -197,10 +200,11 @@
 "today.observation.overnight" = "Overnight signals";
 "today.observation.overnight.detail" = "Mixed · 6:55 AM · Available";
 "today.observation.overnight.accessibility" = "Overnight signals observation. Mixed versus your personal baseline. Available synthetic preview. Freshness: 6:55 AM. Contributes conservatively. Opens Activity.";
-"today.priorities" = "Your priorities";
-"today.priorities.none" = "No priorities yet · Choose one when useful (optional)";
-"today.priorities.more" = "+2 more in your chosen order";
-"today.priorities.review" = "Review priorities";
+"today.goals.title" = "Your Goals";
+"today.goals.none" = "No Goals yet";
+"today.goals.more" = "+2 more Goals";
+"today.goals.review" = "Review Goals";
+"today.goals.choose" = "Choose a Goal";
 "today.nutrition.title" = "Optional nutrition check-in";
 "today.nutrition.collapsed" = "Behavior only · Open when useful";
 "today.nutrition.saved" = "Saved · Edit";
@@ -235,14 +239,16 @@
 "today.why.observation.detail" = "Signals are close to usual; soreness is Some.";
 "today.why.recommendation" = "RECOMMENDATION";
 "today.why.method" = "Experimental fitness heuristic · not clinically validated · no AHC-11 numeric score is calculated";
-"today.context.title" = "Adjust today's plan";
-"today.context.privacy" = "Choose context · No symptom details or free text are collected";
+"today.context.title" = "Update today's context";
+"today.context.purpose" = "Tell us about circumstances affecting today's activity. Your selection may keep or reduce today's plan intensity; it can never increase it.";
+"today.context.privacy" = "Optional. Choose one. No symptom details or free text are collected.";
+"today.context.selected" = "Selected";
 "today.context.travel" = "Travel";
 "today.context.plannedRest" = "Planned rest";
 "today.context.feelingUnwell" = "Feeling unwell";
 "today.context.painInjury" = "Pain or injury";
 "today.context.unusualFatigue" = "Unusual fatigue";
-"today.context.other" = "Other / no reason";
+"today.context.noAdditional" = "No additional context";
 "today.override.navigation" = "Plan adjusted";
 "today.override.label" = "CONSERVATIVE OVERRIDE";
 "today.override.title" = "Choose rest or gentle mobility";
@@ -258,6 +264,10 @@
 "today.availableInformation" = "Available information";
 "today.available.cached" = "Sleep · cached · originally 7:10 AM\nActivity/load · cached through yesterday\nManual check-in · available offline";
 "today.available.limited" = "Sleep · recent or unavailable\nActivity/load · around usual or unavailable\nOvernight signals · excluded or unavailable";
+"today.limited.generic.label" = "LIMITED INFORMATION";
+"today.limited.generic.title" = "Today's status isn't available";
+"today.limited.generic.detail" = "Recent inputs are unavailable · Low confidence";
+"today.limited.generic.plan" = "Choose comfortable activity or rest";
 
 "today.limited.baseline-building.label" = "BUILDING BASELINE";
 "today.limited.baseline-building.title" = "Not enough information yet";

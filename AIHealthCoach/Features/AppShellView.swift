@@ -188,6 +188,7 @@ struct TodayView: View {
     @State private var energy: CheckInEnergy = .notSet
     @State private var soreness: CheckInSoreness = .notSet
     @State private var stress: CheckInStress = .notSet
+    @State private var selectedContext: ContextChoice?
     @State private var selectedNutrition: Set<String> = []
 
     private var fixture: TodayFixture {
@@ -208,7 +209,16 @@ struct TodayView: View {
                 SyntheticBanner()
                 EdgeStateCard(state: fixtureEdgeState())
                 daypartHeader
-                if fixture.isLimited { LimitedTodayRoot(fixture: fixture, openCheckIn: { sheet = .checkIn }, openAdjust: { sheet = .adjust }, openWhy: { sheet = .why }) }
+                if fixture.isLimited {
+                    LimitedTodayRoot(
+                        fixture: fixture,
+                        completed: completed,
+                        openCheckIn: { sheet = .checkIn },
+                        markDone: { completed.toggle() },
+                        openContext: { sheet = .adjust },
+                        openWhy: { sheet = .why }
+                    )
+                }
                 else { availableRoot }
                 WellnessFooter()
             }.padding()
@@ -226,7 +236,12 @@ struct TodayView: View {
                 case .checkIn:
                     CheckInSheet(energy: $energy, soreness: $soreness, stress: $stress, saved: $checkInSaved)
                 case .why: WhyPlanSheet(partial: fixture == .whyPartial || fixture.isLimited)
-                case .adjust: ContextSheet(onChoose: { choice in if choice.isConservative { completed = false }; sheet = choice.isConservative ? .override : nil })
+                case .adjust:
+                    ContextSheet(committed: selectedContext) { choice in
+                        selectedContext = choice == .noAdditional ? nil : choice
+                        if choice.isConservative { completed = false }
+                        sheet = choice.isConservative ? .override : nil
+                    }
                 case .override: ConservativeOverrideSheet()
                 case .access: AccessReviewSheet(openCheckIn: { sheet = .checkIn })
                 case .nutrition: NutritionSheet(selected: $selectedNutrition)
@@ -263,7 +278,7 @@ struct TodayView: View {
         }.buttonStyle(.plain).accessibilityIdentifier("today-checkin")
         PlanCard(completed: completed || fixture == .eveningCompleted, evening: fixture == .eveningNotCompleted, markDone: { completed.toggle() }, adjust: { sheet = .adjust }, why: { sheet = .why })
         observations
-        priorities
+        goalsCard
         Button { sheet = .nutrition } label: {
             TodayCard {
                 Label("today.nutrition.title", systemImage: "fork.knife").font(.headline)
@@ -289,15 +304,17 @@ struct TodayView: View {
         }
     }
 
-    private var priorities: some View {
+    private var goalsCard: some View {
         TodayCard {
-            Label("today.priorities", systemImage: "target").font(.headline)
-            if fixture == .noPriorities || goals.values.isEmpty { Text("today.priorities.none").foregroundStyle(.secondary) }
+            Label("today.goals.title", systemImage: "target").font(.headline)
+            if fixture == .noGoals || goals.values.isEmpty { Text("today.goals.none").foregroundStyle(.secondary) }
             else {
                 ForEach(goals.values.prefix(3)) { Text(LocalizedStringKey($0.intent.titleKey)) }
-                if fixture == .moreThanThree { Text("today.priorities.more").font(.caption.weight(.semibold)) }
+                if fixture == .moreThanThreeGoals { Text("today.goals.more").font(.caption.weight(.semibold)) }
             }
-            Button("today.priorities.review") { openDomain(.goals) }.frame(minHeight: 44)
+            Button("today.goals.review") { openDomain(.goals) }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("today-review-goals")
         }
     }
 
@@ -322,6 +339,21 @@ struct TodayView: View {
 }
 
 private enum TodaySheet: String, Identifiable { case checkIn, why, adjust, override, access, nutrition; var id: String { rawValue } }
+
+enum TodayLocalization {
+    static func value(_ key: String, bundle: Bundle = .main) -> String? {
+        let localized = bundle.localizedString(forKey: key, value: nil, table: nil)
+        guard localized != key, !containsInternalIdentifier(localized) else { return nil }
+        return localized
+    }
+
+    static func containsInternalIdentifier(_ value: String) -> Bool {
+        value.range(
+            of: #"\b(?:today|nav|fixture)\.[A-Za-z0-9_-]+"#,
+            options: [.regularExpression, .caseInsensitive]
+        ) != nil
+    }
+}
 
 private enum Observation: String, CaseIterable, Identifiable {
     case sleep, activity, overnight
@@ -382,42 +414,65 @@ private struct PlanCard: View {
                 .font(.system(.title3, design: .rounded).weight(.semibold)).accessibilityAddTraits(.isHeader)
             Text(completed ? "today.plan.completed.detail" : "today.plan.bounds").foregroundStyle(.secondary)
             Text("today.plan.reason").font(.subheadline).foregroundStyle(.secondary)
-            ViewThatFits(in: .horizontal) {
-                HStack { actions }
-                VStack(alignment: .leading) { actions }
-            }
+            PlanActionGroup(completed: completed, markDone: markDone, updateContext: adjust, why: why)
         }.accessibilityIdentifier("today-one-plan")
     }
-    @ViewBuilder private var actions: some View {
-        Button(completed ? "today.plan.undo" : "today.plan.done", action: markDone).buttonStyle(.borderedProminent).tint(TodayPalette.teal).controlSize(.large)
-        Button("today.plan.adjust", action: adjust).buttonStyle(.bordered).controlSize(.large)
-        Button("today.plan.why", action: why).controlSize(.large)
+}
+
+private struct PlanActionGroup: View {
+    let completed: Bool
+    let markDone: () -> Void
+    let updateContext: () -> Void
+    let why: () -> Void
+
+    var body: some View {
+        VStack(spacing: 6) {
+            actionButton(completed ? "today.plan.undo" : "today.plan.done", symbol: completed ? "arrow.uturn.backward" : "checkmark", action: markDone)
+                .buttonStyle(.borderedProminent)
+                .tint(TodayPalette.teal)
+                .accessibilityIdentifier("today-plan-completion")
+            if TodayLocalization.value("today.plan.context") != nil {
+                actionButton("today.plan.context", symbol: "slider.horizontal.3", action: updateContext)
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("today-plan-context")
+            }
+            actionButton("today.plan.why", symbol: "questionmark.circle", action: why)
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("today-plan-why")
+        }
+        .controlSize(.large)
+    }
+
+    private func actionButton(_ title: LocalizedStringKey, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: symbol)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
     }
 }
 
 private struct LimitedTodayRoot: View {
     let fixture: TodayFixture
+    let completed: Bool
     let openCheckIn: () -> Void
-    let openAdjust: () -> Void
+    let markDone: () -> Void
+    let openContext: () -> Void
     let openWhy: () -> Void
     var body: some View {
         TodayCard {
-            Label(LocalizedStringKey("today.limited.\(fixture.rawValue).label"), systemImage: symbol).font(.caption.weight(.semibold)).foregroundStyle(TodayPalette.caution)
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).title")).font(.system(.title3, design: .rounded).bold()).accessibilityAddTraits(.isHeader)
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).detail")).foregroundStyle(.secondary)
+            Label(limitedCopy("label"), systemImage: symbol).font(.caption.weight(.semibold)).foregroundStyle(TodayPalette.caution)
+            Text(limitedCopy("title")).font(.system(.title3, design: .rounded).bold()).accessibilityAddTraits(.isHeader)
+            Text(limitedCopy("detail")).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).label")) + Text(". ") +
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).title")) + Text(". ") +
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).detail"))
-        )
+        .accessibilityLabel("\(limitedCopy("label")). \(limitedCopy("title")). \(limitedCopy("detail"))")
         .accessibilityIdentifier("today-limited-\(fixture.rawValue)")
         TodayCard {
             Label("today.plan.conservative", systemImage: "shield.lefthalf.filled").font(.caption.weight(.semibold)).foregroundStyle(TodayPalette.teal)
-            Text(LocalizedStringKey("today.limited.\(fixture.rawValue).plan")).font(.system(.title3, design: .rounded).bold())
+            Text(limitedCopy("plan")).font(.system(.title3, design: .rounded).bold())
             Text("today.plan.talktest").foregroundStyle(.secondary)
-            HStack { Button("today.plan.adjust", action: openAdjust).buttonStyle(.bordered); Button("today.plan.why", action: openWhy) }
+            PlanActionGroup(completed: completed, markDone: markDone, updateContext: openContext, why: openWhy)
         }
         TodayCard {
             Text("today.availableInformation").font(.headline)
@@ -436,6 +491,11 @@ private struct LimitedTodayRoot: View {
         default: "shield.lefthalf.filled"
         }
     }
+    private func limitedCopy(_ suffix: String) -> String {
+        TodayLocalization.value("today.limited.\(fixture.rawValue).\(suffix)")
+            ?? TodayLocalization.value("today.limited.generic.\(suffix)")
+            ?? ""
+    }
 }
 
 private struct CheckInSheet: View {
@@ -444,16 +504,43 @@ private struct CheckInSheet: View {
     @Binding var soreness: CheckInSoreness
     @Binding var stress: CheckInStress
     @Binding var saved: Bool
+    @State private var stagedEnergy: CheckInEnergy
+    @State private var stagedSoreness: CheckInSoreness
+    @State private var stagedStress: CheckInStress
+
+    init(energy: Binding<CheckInEnergy>, soreness: Binding<CheckInSoreness>, stress: Binding<CheckInStress>, saved: Binding<Bool>) {
+        _energy = energy
+        _soreness = soreness
+        _stress = stress
+        _saved = saved
+        _stagedEnergy = State(initialValue: energy.wrappedValue)
+        _stagedSoreness = State(initialValue: soreness.wrappedValue)
+        _stagedStress = State(initialValue: stress.wrappedValue)
+    }
+
     var body: some View {
         Form {
             Section { Text("today.checkin.optional").foregroundStyle(.secondary) }
-            picker("today.checkin.energy", selection: $energy, values: CheckInEnergy.allCases)
-            picker("today.checkin.soreness", selection: $soreness, values: CheckInSoreness.allCases)
-            picker("today.checkin.stress", selection: $stress, values: CheckInStress.allCases)
+            Section {
+                menuRow("today.checkin.energy", identifier: "energy", selection: $stagedEnergy, values: CheckInEnergy.allCases)
+                menuRow("today.checkin.soreness", identifier: "soreness", selection: $stagedSoreness, values: CheckInSoreness.allCases)
+                menuRow("today.checkin.stress", identifier: "stress", selection: $stagedStress, values: CheckInStress.allCases)
+            }
             Section { Label(saved ? "today.checkin.saved.detail" : "today.checkin.conservative", systemImage: saved ? "checkmark.circle.fill" : "shield.lefthalf.filled") }
             Section {
-                Button(saved ? "action.done" : "action.save") { saved = true; if saved { dismiss() } }.frame(maxWidth: .infinity, minHeight: 44).buttonStyle(.borderedProminent).tint(TodayPalette.teal)
-                Button(saved ? "today.checkin.edit" : "today.checkin.skip") { if saved { saved = false } else { dismiss() } }.frame(maxWidth: .infinity, minHeight: 44)
+                Button("action.save") {
+                    energy = stagedEnergy
+                    soreness = stagedSoreness
+                    stress = stagedStress
+                    saved = true
+                    dismiss()
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.borderedProminent)
+                .tint(TodayPalette.teal)
+                .accessibilityIdentifier("checkin-save")
+                Button("today.checkin.skip") { dismiss() }
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
         }
         .navigationTitle("today.checkin.sheet.title")
@@ -461,11 +548,40 @@ private struct CheckInSheet: View {
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("action.cancel") { dismiss() } } }
         .accessibilityIdentifier("today-checkin-sheet")
     }
-    private func picker<T: RawRepresentable & Identifiable & Hashable>(_ title: LocalizedStringKey, selection: Binding<T>, values: [T]) -> some View where T.RawValue == String {
-        Section(title) {
-            Picker(title, selection: selection) {
-                ForEach(values) { Text(LocalizedStringKey("today.checkin.value.\($0.rawValue)")).tag($0) }
-            }.pickerStyle(.inline)
+    @ViewBuilder private func menuRow<T: RawRepresentable & Identifiable & Hashable>(
+        _ titleKey: String,
+        identifier: String,
+        selection: Binding<T>,
+        values: [T]
+    ) -> some View where T.RawValue == String {
+        let valueKey = "today.checkin.value.\(selection.wrappedValue.rawValue)"
+        if let title = TodayLocalization.value(titleKey), let selectedValue = TodayLocalization.value(valueKey) {
+            Menu {
+                ForEach(values) { value in
+                    let optionKey = "today.checkin.value.\(value.rawValue)"
+                    if let option = TodayLocalization.value(optionKey) {
+                        Button {
+                            selection.wrappedValue = value
+                        } label: {
+                            if value == selection.wrappedValue { Label(option, systemImage: "checkmark") }
+                            else { Text(option) }
+                        }
+                        .accessibilityIdentifier("checkin-\(identifier)-\(value.rawValue)")
+                    }
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Text(title).font(.body.weight(.semibold))
+                    Spacer(minLength: 12)
+                    Text(selectedValue).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.up.chevron.down").foregroundStyle(.secondary).accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel("\(title), \(selectedValue), \(TodayLocalization.value("today.checkin.optional.accessibility") ?? "")")
+            .accessibilityHint(Text("today.checkin.menu.hint"))
+            .accessibilityIdentifier("checkin-menu-\(identifier)")
         }
     }
 }
@@ -513,23 +629,60 @@ private struct WhyPlanSheet: View {
     }
 }
 
-private enum ContextChoice: String, CaseIterable, Identifiable {
-    case travel, plannedRest, feelingUnwell, painInjury, unusualFatigue, other
+enum ContextChoice: String, CaseIterable, Identifiable {
+    case travel, plannedRest, feelingUnwell, painInjury, unusualFatigue, noAdditional
     var id: String { rawValue }
-    var isConservative: Bool { self != .other }
+    var isConservative: Bool { self != .noAdditional }
+    var localizationKey: String { "today.context.\(rawValue)" }
     var symbol: String {
-        switch self { case .travel: "airplane"; case .plannedRest: "bed.double"; case .feelingUnwell: "cross.case"; case .painInjury: "figure.walk"; case .unusualFatigue: "battery.25"; case .other: "ellipsis.circle" }
+        switch self { case .travel: "airplane"; case .plannedRest: "bed.double"; case .feelingUnwell: "cross.case"; case .painInjury: "figure.walk"; case .unusualFatigue: "battery.25"; case .noAdditional: "nosign" }
     }
 }
 
 private struct ContextSheet: View {
     @Environment(\.dismiss) private var dismiss
-    let onChoose: (ContextChoice) -> Void
+    let committed: ContextChoice?
+    let onApply: (ContextChoice) -> Void
+    @State private var staged: ContextChoice?
+
+    init(committed: ContextChoice?, onApply: @escaping (ContextChoice) -> Void) {
+        self.committed = committed
+        self.onApply = onApply
+        _staged = State(initialValue: committed)
+    }
+
     var body: some View {
         List {
-            Section { Text("today.context.privacy").foregroundStyle(.secondary) }
-            ForEach(ContextChoice.allCases) { choice in
-                Button { onChoose(choice) } label: { Label(LocalizedStringKey("today.context.\(choice.rawValue)"), systemImage: choice.symbol).frame(minHeight: 44) }
+            Section {
+                Text("today.context.purpose")
+                Text("today.context.privacy").foregroundStyle(.secondary)
+            }
+            Section {
+                ForEach(ContextChoice.allCases) { choice in
+                    if let label = TodayLocalization.value(choice.localizationKey) {
+                        Button { staged = choice } label: {
+                            HStack {
+                                Label(label, systemImage: choice.symbol)
+                                Spacer()
+                                if staged == choice { Image(systemName: "checkmark").accessibilityLabel(Text("today.context.selected")) }
+                            }
+                            .frame(minHeight: 44)
+                        }
+                        .accessibilityAddTraits(staged == choice ? .isSelected : [])
+                        .accessibilityIdentifier("context-option-\(choice.rawValue)")
+                    }
+                }
+            }
+            Section {
+                Button("action.apply") {
+                    guard let staged else { return }
+                    onApply(staged)
+                }
+                .disabled(staged == nil)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.borderedProminent)
+                .tint(TodayPalette.teal)
+                .accessibilityIdentifier("context-apply")
             }
         }.navigationTitle("today.context.title").toolbar { ToolbarItem(placement: .cancellationAction) { Button("action.cancel") { dismiss() } } }
         .accessibilityIdentifier("context-sheet")

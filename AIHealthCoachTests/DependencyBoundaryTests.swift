@@ -22,8 +22,8 @@ final class DependencyBoundaryTests: XCTestCase {
              "why-sufficient", "why-partial", "checkin-unset", "checkin-selected", "checkin-saved", "checkin-edited",
              "context-adjustment", "conservative-override", "baseline-building", "insufficient-missing", "stale",
              "contradictory", "anomalous", "user-device-conflict", "offline-cached", "loading-prior-safe", "error",
-             "ai-disabled", "kill-switch", "health-unavailable", "access-review", "no-priorities",
-             "more-than-three-priorities", "production-ambiguous", "dst-timezone", "nutrition-collapsed",
+             "ai-disabled", "kill-switch", "health-unavailable", "access-review", "no-goals",
+             "more-than-three-goals", "production-ambiguous", "dst-timezone", "nutrition-collapsed",
              "nutrition-expanded", "nutrition-saved"]
         )
     }
@@ -40,6 +40,53 @@ final class DependencyBoundaryTests: XCTestCase {
         XCTAssertEqual(CheckInEnergy.allCases.map(\.rawValue), ["notSet", "low", "okay", "high"])
         XCTAssertEqual(CheckInSoreness.allCases.map(\.rawValue), ["notSet", "none", "some", "aLot"])
         XCTAssertEqual(CheckInStress.allCases.map(\.rawValue), ["notSet", "low", "medium", "high"])
+    }
+
+    func testContextChoicesAreFixedAndNeverEscalate() {
+        XCTAssertEqual(
+            ContextChoice.allCases.map(\.rawValue),
+            ["travel", "plannedRest", "feelingUnwell", "painInjury", "unusualFatigue", "noAdditional"]
+        )
+        XCTAssertTrue(ContextChoice.allCases.filter { $0 != .noAdditional }.allSatisfy(\.isConservative))
+        XCTAssertFalse(ContextChoice.noAdditional.isConservative)
+    }
+
+    func testTodayLocalizationTablesHaveParityAndNoInternalKeyValues() throws {
+        let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let english = try localizationTable(at: repository.appendingPathComponent("AIHealthCoach/Resources/en.lproj/Localizable.strings"))
+        let traditionalChinese = try localizationTable(at: repository.appendingPathComponent("AIHealthCoach/Resources/zh-Hant.lproj/Localizable.strings"))
+
+        XCTAssertEqual(Set(english.keys), Set(traditionalChinese.keys))
+        for table in [english, traditionalChinese] {
+            for (key, value) in table where key.hasPrefix("today.") {
+                XCTAssertFalse(TodayLocalization.containsInternalIdentifier(value), "Leaked internal identifier for \(key): \(value)")
+            }
+            let energyKeys: [String] = CheckInEnergy.allCases.map { "today.checkin.value.\($0.rawValue)" }
+            let sorenessKeys: [String] = CheckInSoreness.allCases.map { "today.checkin.value.\($0.rawValue)" }
+            let stressKeys: [String] = CheckInStress.allCases.map { "today.checkin.value.\($0.rawValue)" }
+            let contextKeys: [String] = ContextChoice.allCases.map(\.localizationKey)
+            let limitedKeys: [String] = TodayFixture.allCases.filter(\.isLimited).flatMap { fixture in
+                ["label", "title", "detail", "plan"].map { "today.limited.\(fixture.rawValue).\($0)" }
+            }
+            let revisedKeys: [String] = [
+                "today.plan.context", "today.context.purpose", "today.context.privacy",
+                "today.goals.title", "today.goals.none", "today.goals.more", "today.goals.review", "today.goals.choose"
+            ]
+            let required = energyKeys + sorenessKeys + stressKeys + contextKeys + limitedKeys + revisedKeys
+            XCTAssertTrue(required.allSatisfy { table[$0]?.isEmpty == false }, "Missing required Today localization")
+        }
+    }
+
+    private func localizationTable(at url: URL) throws -> [String: String] {
+        let content = try String(contentsOf: url, encoding: .utf8)
+        var result: [String: String] = [:]
+        let expression = try NSRegularExpression(pattern: #"^\"([^\"]+)\"\s*=\s*\"(.*)\";$"#, options: [.anchorsMatchLines])
+        let range = NSRange(content.startIndex..<content.endIndex, in: content)
+        for match in expression.matches(in: content, range: range) {
+            guard let keyRange = Range(match.range(at: 1), in: content), let valueRange = Range(match.range(at: 2), in: content) else { continue }
+            result[String(content[keyRange])] = String(content[valueRange])
+        }
+        return result
     }
 
     func testUnavailableAdaptersFailClosedWithTypedErrors() async {
