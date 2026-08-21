@@ -3,12 +3,13 @@ import XCTest
 final class AppShellUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    private func launch(language: String = "en", locale: String = "en_US", appearance: String? = nil, edge: String? = nil, todayFixture: String? = nil) -> XCUIApplication {
+    private func launch(language: String = "en", locale: String = "en_US", appearance: String? = nil, edge: String? = nil, todayFixture: String? = nil, extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         if let appearance { app.launchArguments += ["-AppleInterfaceStyle", appearance] }
         if let edge { app.launchArguments += ["-AHCEdgeState", edge] }
         if let todayFixture { app.launchArguments += ["-AHCTodayFixture", todayFixture] }
+        app.launchArguments += extraArguments
         app.launch()
         return app
     }
@@ -44,7 +45,7 @@ final class AppShellUITests: XCTestCase {
             settings.tap()
             XCTAssertTrue(element(withIdentifier: "settings-screen", in: app).waitForExistence(timeout: 5))
             XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
-            app.buttons["Done"].tap()
+            element(withIdentifier: "settings-done-button", in: app).tap()
             XCTAssertTrue(app.tabBars.buttons[label].waitForExistence(timeout: 5))
             XCTAssertTrue(app.tabBars.buttons[label].isSelected, "Settings changed origin \(label)")
         }
@@ -138,9 +139,9 @@ final class AppShellUITests: XCTestCase {
         app.buttons["Why this plan"].tap()
         XCTAssertTrue(element(withIdentifier: "why-plan-sheet", in: app).waitForExistence(timeout: 5))
         XCTAssertTrue(element(withIdentifier: "why-confidence", in: app).label.localizedCaseInsensitiveContains("not medical accuracy"))
+        app.navigationBars.buttons["Done"].tap()
         app.buttons["Done"].tap()
-        app.buttons["Mark done"].tap()
-        XCTAssertTrue(app.buttons["Undo completion"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 5))
     }
 
     func testTodayConservativeAndFailClosedFixturesAreAddressable() {
@@ -151,7 +152,7 @@ final class AppShellUITests: XCTestCase {
             XCTAssertFalse(state.label.isEmpty)
             XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9]{1,3}$")).firstMatch.exists)
             if fixture == "stale" {
-                app.buttons["Update today's context"].tap()
+                app.buttons["Adapt plan"].tap()
                 XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
                 app.buttons["Cancel"].tap()
             }
@@ -200,9 +201,9 @@ final class AppShellUITests: XCTestCase {
     func testTodayContextIsPurposeFirstFixedChoiceAndNeverShowsAdjust() {
         let app = launch(todayFixture: "morning-default")
         XCTAssertFalse(app.buttons["Adjust"].exists)
-        app.buttons["Update today's context"].tap()
+        app.buttons["Adapt plan"].tap()
         XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
-        let purpose = "Tell us about circumstances affecting today's activity. Your selection may keep or reduce today's plan intensity; it can never increase it."
+        let purpose = "Choose a circumstance affecting today's activity. It may keep or reduce today's plan intensity; it can never increase it."
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", purpose)).firstMatch.exists)
         let identifiers = ["travel", "plannedRest", "feelingUnwell", "painInjury", "unusualFatigue", "noAdditional"]
         for identifier in identifiers {
@@ -220,9 +221,80 @@ final class AppShellUITests: XCTestCase {
         let app = launch(todayFixture: "no-goals")
         XCTAssertTrue(app.staticTexts["Your Goals"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["No Goals yet"].exists)
-        while !element(withIdentifier: "today-review-goals", in: app).isHittable { app.swipeUp() }
-        element(withIdentifier: "today-review-goals", in: app).tap()
+        while !element(withIdentifier: "today-choose-goal", in: app).isHittable { app.swipeUp() }
+        element(withIdentifier: "today-choose-goal", in: app).tap()
         XCTAssertTrue(app.tabBars.buttons["Goals"].isSelected)
+    }
+
+    func testTodayPlanActionsAreCompactHorizontalAndReflowAtAX5() {
+        let app = launch(todayFixture: "morning-default", extraArguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"])
+        let done = element(withIdentifier: "today-plan-completion", in: app)
+        let adapt = element(withIdentifier: "today-plan-context", in: app)
+        let why = element(withIdentifier: "today-plan-why", in: app)
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertTrue(adapt.exists)
+        XCTAssertTrue(why.exists)
+        XCTAssertEqual(done.frame.midY, adapt.frame.midY, accuracy: 2)
+        XCTAssertEqual(adapt.frame.midY, why.frame.midY, accuracy: 2)
+        XCTAssertEqual(done.frame.width, adapt.frame.width, accuracy: 2)
+        XCTAssertGreaterThanOrEqual(done.frame.height, 44)
+        XCTAssertEqual(why.label, "Why this plan")
+        app.terminate()
+
+        let axApp = launch(todayFixture: "morning-default", extraArguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let axDone = element(withIdentifier: "today-plan-completion", in: axApp)
+        let axAdapt = element(withIdentifier: "today-plan-context", in: axApp)
+        let axWhy = element(withIdentifier: "today-plan-why", in: axApp)
+        XCTAssertTrue(axDone.waitForExistence(timeout: 5))
+        XCTAssertLessThan(axDone.frame.maxY, axAdapt.frame.minY)
+        XCTAssertLessThan(axAdapt.frame.maxY, axWhy.frame.minY)
+        XCTAssertEqual(axDone.frame.width, axAdapt.frame.width, accuracy: 2)
+    }
+
+    func testTodayObservationRowsExposeAndOpenExactDestinations() {
+        let app = launch(todayFixture: "morning-default")
+        let sleep = element(withIdentifier: "observation-sleep", in: app)
+        while !sleep.isHittable { app.swipeUp() }
+        XCTAssertTrue(sleep.label.localizedCaseInsensitiveContains("opens Sleep"))
+        sleep.tap()
+        XCTAssertTrue(app.tabBars.buttons["Sleep"].isSelected)
+        app.tabBars.buttons["Today"].tap()
+        let overnight = element(withIdentifier: "observation-overnight", in: app)
+        while !overnight.isHittable { app.swipeUp() }
+        XCTAssertTrue(overnight.label.localizedCaseInsensitiveContains("opens Activity"))
+        overnight.tap()
+        XCTAssertTrue(app.tabBars.buttons["Activity"].isSelected)
+    }
+
+    func testTodayObservationUnavailableRouteStaysOnToday() {
+        let app = launch(todayFixture: "morning-default", extraArguments: ["-AHCObservationRoutesUnavailable"])
+        let sleep = element(withIdentifier: "observation-sleep", in: app)
+        while !sleep.isHittable { app.swipeUp() }
+        sleep.tap()
+        XCTAssertTrue(app.alerts["Destination unavailable"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+    }
+
+    func testTodayGoalsAreDistinctRowsAndOverflowRoutesToGoalsRoot() {
+        let app = launch(todayFixture: "more-than-three-goals")
+        while !element(withIdentifier: "today-goal-0", in: app).isHittable { app.swipeUp() }
+        XCTAssertTrue(element(withIdentifier: "today-goal-0", in: app).exists)
+        XCTAssertTrue(element(withIdentifier: "today-goal-1", in: app).exists)
+        XCTAssertTrue(element(withIdentifier: "today-goal-2", in: app).exists)
+        XCTAssertTrue(element(withIdentifier: "today-more-goals", in: app).exists)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", ".*%.*")).firstMatch.exists)
+        element(withIdentifier: "today-more-goals", in: app).tap()
+        XCTAssertTrue(app.tabBars.buttons["Goals"].isSelected)
+    }
+
+    func testWhySignalsExposeUsedAndNotUsedSemantics() {
+        let app = launch(todayFixture: "why-partial")
+        let used = element(withIdentifier: "why-signal-sleep-used", in: app)
+        let unavailable = element(withIdentifier: "why-signal-activity-not-used", in: app)
+        XCTAssertTrue(used.waitForExistence(timeout: 5))
+        XCTAssertTrue(used.label.localizedCaseInsensitiveContains("used for this plan"))
+        XCTAssertTrue(unavailable.label.localizedCaseInsensitiveContains("not used for this plan"))
+        XCTAssertFalse(used.label.localizedCaseInsensitiveContains("included"))
     }
 
     func testTodayVisibleOutputNeverLeaksInternalLocalizationKeysInBothLocales() {

@@ -190,6 +190,7 @@ struct TodayView: View {
     @State private var stress: CheckInStress = .notSet
     @State private var selectedContext: ContextChoice?
     @State private var selectedNutrition: Set<String> = []
+    @State private var observationRouteFailure = false
 
     private var fixture: TodayFixture {
         #if SYNTHETIC_FIXTURES
@@ -248,6 +249,11 @@ struct TodayView: View {
                 }
             }
         }
+        .alert("today.observation.routeUnavailable.title", isPresented: $observationRouteFailure) {
+            Button("action.done", role: .cancel) {}
+        } message: {
+            Text("today.observation.routeUnavailable.detail")
+        }
         .onAppear { configureFixture() }
     }
 
@@ -290,11 +296,27 @@ struct TodayView: View {
     private var observations: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("today.observations").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-            ForEach(Observation.allCases) { observation in
-                Button { openDomain(observation.destination) } label: {
+            ForEach(TodayObservation.allCases) { observation in
+                Button { open(observation) } label: {
                     TodayCard {
-                        Label(LocalizedStringKey(observation.titleKey), systemImage: observation.symbol).font(.headline)
-                        Text(LocalizedStringKey(observation.detailKey)).foregroundStyle(observation == .overnight ? TodayPalette.caution : .secondary)
+                        HStack(alignment: .center, spacing: 12) {
+                            Image(systemName: observation.symbol)
+                                .font(.title3)
+                                .foregroundStyle(observation == .overnight ? TodayPalette.caution : TodayPalette.teal)
+                                .frame(width: 28)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(LocalizedStringKey(observation.titleKey)).font(.headline)
+                                Text(LocalizedStringKey(observation.detailKey)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 8)
+                            VStack(alignment: .trailing, spacing: 3) {
+                                Image(systemName: observation.destination.symbol).accessibilityHidden(true)
+                                Text(LocalizedStringKey(observation.destination.titleKey)).font(.caption.weight(.semibold))
+                            }
+                            .foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+                        }
                     }
                 }
                 .buttonStyle(.plain)
@@ -307,14 +329,71 @@ struct TodayView: View {
     private var goalsCard: some View {
         TodayCard {
             Label("today.goals.title", systemImage: "target").font(.headline)
-            if fixture == .noGoals || goals.values.isEmpty { Text("today.goals.none").foregroundStyle(.secondary) }
-            else {
-                ForEach(goals.values.prefix(3)) { Text(LocalizedStringKey($0.intent.titleKey)) }
-                if fixture == .moreThanThreeGoals { Text("today.goals.more").font(.caption.weight(.semibold)) }
+            if displayedGoals.isEmpty {
+                Text("today.goals.none").foregroundStyle(.secondary)
+                goalRootButton("today.goals.choose", identifier: "today-choose-goal")
+            } else {
+                ForEach(Array(displayedGoals.prefix(3).enumerated()), id: \.element.id) { index, goal in
+                    Button { openDomain(.goals) } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: goal.domain.symbol).foregroundStyle(TodayPalette.teal).frame(width: 24).accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(LocalizedStringKey(goal.intent.titleKey)).font(.body.weight(.semibold))
+                                Text(LocalizedStringKey(goal.domain.titleKey)).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+                        }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(goalAccessibilityLabel(goal))
+                    .accessibilityHint(Text("today.goals.opens.hint"))
+                    .accessibilityIdentifier("today-goal-\(index)")
+                }
+                if displayedGoals.count > 3 {
+                    goalRootButton("today.goals.more", identifier: "today-more-goals")
+                        .accessibilityLabel(Text(String(format: TodayLocalization.value("today.goals.more.accessibility") ?? "%d", displayedGoals.count - 3)))
+                }
             }
-            Button("today.goals.review") { openDomain(.goals) }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("today-review-goals")
+        }
+    }
+
+    private var displayedGoals: [LifestyleGoal] {
+        if fixture == .noGoals { return [] }
+        if fixture == .moreThanThreeGoals { return TodayGoalFixtures.five }
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-AHCTodayGoalCount"), arguments.indices.contains(index + 1),
+           let count = Int(arguments[index + 1]) {
+            return Array(TodayGoalFixtures.five.prefix(max(0, min(count, 5))))
+        }
+        return goals.values
+    }
+
+    private func goalAccessibilityLabel(_ goal: LifestyleGoal) -> String {
+        let name = TodayLocalization.value(goal.intent.titleKey) ?? ""
+        let category = TodayLocalization.value(goal.domain.titleKey) ?? ""
+        let opens = TodayLocalization.value("today.goals.opens.accessibility") ?? ""
+        return "\(name), \(category), \(opens)"
+    }
+
+    private func goalRootButton(_ title: LocalizedStringKey, identifier: String) -> some View {
+        Button { openDomain(.goals) } label: {
+            HStack {
+                Text(title).font(.body.weight(.semibold))
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).accessibilityHidden(true)
+            }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("today.goals.opens.hint"))
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func open(_ observation: TodayObservation) {
+        if ProcessInfo.processInfo.arguments.contains("-AHCObservationRoutesUnavailable") {
+            observationRouteFailure = true
+        } else {
+            openDomain(observation.destination)
         }
     }
 
@@ -355,7 +434,7 @@ enum TodayLocalization {
     }
 }
 
-private enum Observation: String, CaseIterable, Identifiable {
+enum TodayObservation: String, CaseIterable, Identifiable {
     case sleep, activity, overnight
     var id: String { rawValue }
     var titleKey: String { "today.observation.\(rawValue)" }
@@ -365,11 +444,33 @@ private enum Observation: String, CaseIterable, Identifiable {
     var destination: AppDestination { self == .sleep ? .sleep : .activity }
 }
 
+private enum TodayGoalFixtures {
+    private static func goal(_ id: String, _ intent: GoalIntent) -> LifestyleGoal {
+        LifestyleGoal(
+            id: UUID(uuidString: id)!, domain: intent.domain, intent: intent,
+            trackingMode: .qualitative, optionalTarget: nil, source: .manual,
+            status: .active, checkInCount: 0, resumeDate: nil
+        )
+    }
+
+    static let five: [LifestyleGoal] = [
+        goal("12000000-0000-0000-0000-000000000001", .moveMore),
+        goal("12000000-0000-0000-0000-000000000002", .balancedMeals),
+        goal("12000000-0000-0000-0000-000000000003", .consistentSchedule),
+        goal("12000000-0000-0000-0000-000000000004", .recoverBetter),
+        goal("12000000-0000-0000-0000-000000000005", .windDown)
+    ]
+}
+
 private enum TodayPalette {
     static let background = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 7/255, green: 22/255, blue: 28/255, alpha: 1) : UIColor(red: 247/255, green: 250/255, blue: 248/255, alpha: 1) })
     static let surface = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 18/255, green: 37/255, blue: 43/255, alpha: 1) : .white })
     static let teal = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 69/255, green: 214/255, blue: 192/255, alpha: 1) : UIColor(red: 11/255, green: 120/255, blue: 107/255, alpha: 1) })
+    static let primaryActionForeground = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 7/255, green: 22/255, blue: 28/255, alpha: 1) : .white })
     static let blue = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 116/255, green: 195/255, blue: 223/255, alpha: 1) : UIColor(red: 34/255, green: 113/255, blue: 139/255, alpha: 1) })
+    static let elevated = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 21/255, green: 53/255, blue: 49/255, alpha: 1) : UIColor(red: 237/255, green: 248/255, blue: 245/255, alpha: 1) })
+    static let adaptSurface = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 24/255, green: 63/255, blue: 80/255, alpha: 1) : UIColor(red: 221/255, green: 239/255, blue: 244/255, alpha: 1) })
+    static let border = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 53/255, green: 80/255, blue: 88/255, alpha: 1) : UIColor(red: 212/255, green: 225/255, blue: 222/255, alpha: 1) })
     static let caution = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 208/255, blue: 106/255, alpha: 1) : UIColor(red: 144/255, green: 96/255, blue: 0, alpha: 1) })
 }
 
@@ -420,34 +521,150 @@ private struct PlanCard: View {
 }
 
 private struct PlanActionGroup: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let completed: Bool
     let markDone: () -> Void
     let updateContext: () -> Void
     let why: () -> Void
 
     var body: some View {
-        VStack(spacing: 6) {
-            actionButton(completed ? "today.plan.undo" : "today.plan.done", symbol: completed ? "arrow.uturn.backward" : "checkmark", action: markDone)
-                .buttonStyle(.borderedProminent)
-                .tint(TodayPalette.teal)
-                .accessibilityIdentifier("today-plan-completion")
+        PlanActionLayout(forceVertical: dynamicTypeSize.isAccessibilitySize || !localizedTitlesFitApprovedControl) {
+            completionButton
             if TodayLocalization.value("today.plan.context") != nil {
-                actionButton("today.plan.context", symbol: "slider.horizontal.3", action: updateContext)
-                    .buttonStyle(.bordered)
+                actionButton("today.plan.context", symbol: "arrow.triangle.2.circlepath", action: updateContext)
+                    .buttonStyle(PlanActionButtonStyle(role: .adapt))
+                    .frame(maxWidth: .infinity)
+                    .accessibilityLabel(Text("today.plan.context.accessibility"))
+                    .accessibilityHint(Text("today.plan.context.hint"))
                     .accessibilityIdentifier("today-plan-context")
             }
-            actionButton("today.plan.why", symbol: "questionmark.circle", action: why)
-                .buttonStyle(.bordered)
+            actionButton("today.plan.why", symbol: "info.circle", action: why)
+                .buttonStyle(PlanActionButtonStyle(role: .neutral))
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(Text("today.plan.why.accessibility"))
+                .accessibilityHint(Text("today.plan.why.hint"))
                 .accessibilityIdentifier("today-plan-why")
         }
-        .controlSize(.large)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var localizedTitlesFitApprovedControl: Bool {
+        let keys = [completed ? "today.plan.undo" : "today.plan.done", "today.plan.context", "today.plan.why"]
+        // Accessibility categories are handled above; measure the approved standard callout token here.
+        let font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        return keys.allSatisfy { key in
+            guard let value = TodayLocalization.value(key) else { return false }
+            let textWidth = (value as NSString).size(withAttributes: [.font: font]).width
+            return textWidth + 20 <= 120
+        }
+    }
+
+    @ViewBuilder private var completionButton: some View {
+        if completed {
+            actionButton("today.plan.undo", symbol: "arrow.uturn.backward", action: markDone)
+                .buttonStyle(PlanActionButtonStyle(role: .neutral))
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(Text("today.plan.undo.accessibility"))
+                .accessibilityHint(Text("today.plan.undo.hint"))
+                .accessibilityIdentifier("today-plan-completion")
+        } else {
+            actionButton("today.plan.done", symbol: "checkmark.circle.fill", action: markDone)
+                .buttonStyle(PlanActionButtonStyle(role: .primary))
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(Text("today.plan.done.accessibility"))
+                .accessibilityHint(Text("today.plan.done.hint"))
+                .accessibilityIdentifier("today-plan-completion")
+        }
     }
 
     private func actionButton(_ title: LocalizedStringKey, symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .font(.callout.weight(.semibold))
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
+        }
+    }
+}
+
+private struct PlanActionButtonStyle: ButtonStyle {
+    enum Role { case primary, adapt, neutral }
+    let role: Role
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .foregroundStyle(foreground)
+            .background(background.opacity(configuration.isPressed ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(border, lineWidth: role == .primary ? 0 : 1))
+    }
+
+    private var foreground: Color {
+        switch role {
+        case .primary: TodayPalette.primaryActionForeground
+        case .adapt: TodayPalette.blue
+        case .neutral: .primary
+        }
+    }
+
+    private var background: Color {
+        switch role {
+        case .primary: TodayPalette.teal
+        case .adapt: TodayPalette.adaptSurface
+        case .neutral: TodayPalette.surface
+        }
+    }
+
+    private var border: Color {
+        switch role {
+        case .primary: .clear
+        case .adapt: TodayPalette.blue
+        case .neutral: TodayPalette.border
+        }
+    }
+}
+
+private struct PlanActionLayout: Layout {
+    let forceVertical: Bool
+    private let horizontalSpacing: CGFloat = 8
+    private let verticalSpacing: CGFloat = 6
+    private let minimumHorizontalWidth: CGFloat = 300
+
+    private func metrics(_ proposal: ProposedViewSize, subviews: Subviews) -> (vertical: Bool, sizes: [CGSize], width: CGFloat) {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let available = proposal.width ?? minimumHorizontalWidth
+        let needsVertical = forceVertical || available < minimumHorizontalWidth
+        return (needsVertical, sizes, available)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let result = metrics(proposal, subviews: subviews)
+        if result.vertical {
+            let height = result.sizes.reduce(CGFloat.zero) { $0 + max(44, $1.height) } + verticalSpacing * CGFloat(max(0, subviews.count - 1))
+            return CGSize(width: result.width, height: height)
+        }
+        return CGSize(width: result.width, height: max(44, result.sizes.map(\.height).max() ?? 44))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = metrics(ProposedViewSize(width: bounds.width, height: bounds.height), subviews: subviews)
+        if result.vertical {
+            var y = bounds.minY
+            for (index, subview) in subviews.enumerated() {
+                let height = max(44, result.sizes[index].height)
+                subview.place(at: CGPoint(x: bounds.minX, y: y), proposal: ProposedViewSize(width: bounds.width, height: height))
+                y += height + verticalSpacing
+            }
+        } else {
+            let width = (bounds.width - horizontalSpacing * CGFloat(max(0, subviews.count - 1))) / CGFloat(max(1, subviews.count))
+            for (index, subview) in subviews.enumerated() {
+                subview.place(
+                    at: CGPoint(x: bounds.minX + CGFloat(index) * (width + horizontalSpacing), y: bounds.minY),
+                    proposal: ProposedViewSize(width: width, height: bounds.height)
+                )
+            }
         }
     }
 }
@@ -598,12 +815,20 @@ private struct WhyPlanSheet: View {
                     Text("today.confidence.definition").foregroundStyle(.secondary)
                 }.accessibilityElement(children: .combine).accessibilityIdentifier("why-confidence")
                 Text("today.why.used").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                TodayCard {
-                    contributor("today.why.sleep", detail: "today.why.sleep.freshness", excluded: false)
-                    contributor(partial ? "today.why.activity.unavailable" : "today.why.activity", detail: "today.why.activity.freshness", excluded: partial)
-                    contributor(partial ? "today.why.overnight.excluded" : "today.why.overnight", detail: "today.why.overnight.freshness", excluded: partial)
-                    contributor("today.why.checkin", detail: "today.why.checkin.freshness", excluded: false)
-                }
+                contributor("today.why.sleep", detail: "today.why.sleep.freshness", state: .used, identifier: "sleep")
+                contributor(
+                    partial ? "today.why.activity.unavailable" : "today.why.activity",
+                    detail: "today.why.activity.freshness",
+                    state: partial ? .notUsed : .used,
+                    identifier: "activity"
+                )
+                contributor(
+                    partial ? "today.why.overnight.excluded" : "today.why.overnight",
+                    detail: "today.why.overnight.freshness",
+                    state: partial ? .caution : .used,
+                    identifier: "overnight"
+                )
+                contributor("today.why.checkin", detail: "today.why.checkin.freshness", state: .used, identifier: "checkin")
                 Text("today.why.missing").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 TodayCard { Text(partial ? "today.why.missing.partial" : "today.why.missing.none") }
                 Text("today.why.follows").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
@@ -621,11 +846,45 @@ private struct WhyPlanSheet: View {
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("action.done") { dismiss() } } }
         .accessibilityIdentifier("why-plan-sheet")
     }
-    private func contributor(_ title: LocalizedStringKey, detail: LocalizedStringKey, excluded: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Label(title, systemImage: excluded ? "minus.circle" : "checkmark.circle").font(.headline).foregroundStyle(excluded ? TodayPalette.caution : .primary)
-            Text(detail).font(.caption).foregroundStyle(.secondary)
-        }.accessibilityElement(children: .combine)
+    private enum ContributorState { case used, notUsed, caution }
+
+    private func contributor(_ titleKey: String, detail: String, state: ContributorState, identifier: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: contributorSymbol(state))
+                .font(.title3)
+                .foregroundStyle(state == .used ? TodayPalette.teal : state == .caution ? TodayPalette.caution : .secondary)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(LocalizedStringKey(titleKey)).font(.headline)
+                Text(LocalizedStringKey(detail)).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+        .background(state == .used ? TodayPalette.elevated : TodayPalette.surface, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(state == .used ? TodayPalette.teal : state == .caution ? TodayPalette.caution : TodayPalette.border, lineWidth: 1)
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(contributorAccessibilityLabel(titleKey, detailKey: detail, state: state))
+        .accessibilityIdentifier("why-signal-\(identifier)-\(state == .used ? "used" : "not-used")")
+    }
+
+    private func contributorSymbol(_ state: ContributorState) -> String {
+        switch state {
+        case .used: "checkmark.circle.fill"
+        case .notUsed: "minus.circle"
+        case .caution: "clock.badge.exclamationmark"
+        }
+    }
+
+    private func contributorAccessibilityLabel(_ titleKey: String, detailKey: String, state: ContributorState) -> String {
+        let title = TodayLocalization.value(titleKey) ?? ""
+        let detail = TodayLocalization.value(detailKey) ?? ""
+        let stateKey = state == .used ? "today.why.signal.used.accessibility" : "today.why.signal.notUsed.accessibility"
+        return "\(title). \(detail). \(TodayLocalization.value(stateKey) ?? "")"
     }
 }
 

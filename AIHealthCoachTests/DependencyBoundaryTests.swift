@@ -51,6 +51,12 @@ final class DependencyBoundaryTests: XCTestCase {
         XCTAssertFalse(ContextChoice.noAdditional.isConservative)
     }
 
+    func testTodayObservationDestinationsAreExactAndStable() {
+        XCTAssertEqual(TodayObservation.allCases.map(\.rawValue), ["sleep", "activity", "overnight"])
+        XCTAssertEqual(TodayObservation.allCases.map(\.destination), [.sleep, .activity, .activity])
+        XCTAssertEqual(TodayObservation.allCases.map(\.symbol), ["bed.double", "figure.walk.motion", "waveform.path.ecg"])
+    }
+
     func testTodayLocalizationTablesHaveParityAndNoInternalKeyValues() throws {
         let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let english = try localizationTable(at: repository.appendingPathComponent("AIHealthCoach/Resources/en.lproj/Localizable.strings"))
@@ -69,8 +75,13 @@ final class DependencyBoundaryTests: XCTestCase {
                 ["label", "title", "detail", "plan"].map { "today.limited.\(fixture.rawValue).\($0)" }
             }
             let revisedKeys: [String] = [
-                "today.plan.context", "today.context.purpose", "today.context.privacy",
-                "today.goals.title", "today.goals.none", "today.goals.more", "today.goals.review", "today.goals.choose"
+                "today.plan.done", "today.plan.undo", "today.plan.context", "today.plan.why",
+                "today.plan.done.accessibility", "today.plan.context.accessibility", "today.plan.why.accessibility",
+                "today.context.title", "today.context.purpose", "today.context.privacy",
+                "today.observation.routeUnavailable.title", "today.observation.routeUnavailable.detail",
+                "today.goals.title", "today.goals.none", "today.goals.more", "today.goals.choose",
+                "today.goals.opens.accessibility", "today.goals.more.accessibility",
+                "today.why.signal.used.accessibility", "today.why.signal.notUsed.accessibility"
             ]
             let required = energyKeys + sorenessKeys + stressKeys + contextKeys + limitedKeys + revisedKeys
             XCTAssertTrue(required.allSatisfy { table[$0]?.isEmpty == false }, "Missing required Today localization")
