@@ -54,7 +54,25 @@ final class DependencyBoundaryTests: XCTestCase {
     func testTodayObservationDestinationsAreExactAndStable() {
         XCTAssertEqual(TodayObservation.allCases.map(\.rawValue), ["sleep", "activity", "overnight"])
         XCTAssertEqual(TodayObservation.allCases.map(\.destination), [.sleep, .activity, .activity])
-        XCTAssertEqual(TodayObservation.allCases.map(\.symbol), ["bed.double", "figure.walk.motion", "waveform.path.ecg"])
+        XCTAssertEqual(TodayObservation.allCases.map(\.symbol), ["bed.double", "figure.walk.motion", "circle.lefthalf.filled"])
+    }
+
+    func testTodayPersonalBaselineFixturesAreCategoricalAndFailClosed() {
+        XCTAssertEqual(TodayBaselineCategory.allCases.map(\.rawValue), ["below", "usual", "above"])
+        XCTAssertEqual(
+            TodayObservationFixture.allCases.map(\.rawValue),
+            ["usual", "sleep-below", "activity-above", "missing", "stale-excluded", "unavailable"]
+        )
+        XCTAssertEqual(TodayObservationFixture.usual.state(for: .sleep), .category(.usual))
+        XCTAssertEqual(TodayObservationFixture.sleepBelow.state(for: .sleep), .category(.below))
+        XCTAssertEqual(TodayObservationFixture.activityAbove.state(for: .activity), .category(.above))
+        XCTAssertNil(TodayObservationFixture.missing.state(for: .sleep).selectedCategory)
+        XCTAssertNil(TodayObservationFixture.staleExcluded.state(for: .activity).selectedCategory)
+        XCTAssertNil(TodayObservationFixture.unavailable.state(for: .sleep).selectedCategory)
+        for fixture in TodayObservationFixture.allCases {
+            XCTAssertEqual(fixture.state(for: .overnight), .mixed)
+            XCTAssertNil(fixture.state(for: .overnight).selectedCategory)
+        }
     }
 
     func testTodayLocalizationTablesHaveParityAndNoInternalKeyValues() throws {
@@ -79,6 +97,16 @@ final class DependencyBoundaryTests: XCTestCase {
                 "today.plan.done.accessibility", "today.plan.context.accessibility", "today.plan.why.accessibility",
                 "today.context.title", "today.context.purpose", "today.context.privacy",
                 "today.observation.routeUnavailable.title", "today.observation.routeUnavailable.detail",
+                "today.observations.subtitle", "today.observations.baseline.note",
+                "today.observation.baseline.below", "today.observation.baseline.usual", "today.observation.baseline.above",
+                "today.observation.sleep.usual.detail", "today.observation.sleep.below.detail",
+                "today.observation.activity.usual.detail", "today.observation.activity.above.detail",
+                "today.observation.state.missing.detail", "today.observation.state.staleExcluded.detail",
+                "today.observation.state.unavailable.detail", "today.observation.state.mixed.detail",
+                "today.observation.sleep.usual.accessibility", "today.observation.sleep.below.accessibility",
+                "today.observation.sleep.missing.accessibility", "today.observation.sleep.unavailable.accessibility",
+                "today.observation.activity.usual.accessibility", "today.observation.activity.above.accessibility",
+                "today.observation.activity.staleExcluded.accessibility", "today.observation.overnight.mixed.accessibility",
                 "today.goals.title", "today.goals.none", "today.goals.more", "today.goals.choose",
                 "today.goals.opens.accessibility", "today.goals.more.accessibility",
                 "today.why.signal.used.accessibility", "today.why.signal.notUsed.accessibility"

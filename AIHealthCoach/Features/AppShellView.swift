@@ -296,34 +296,55 @@ struct TodayView: View {
     private var observations: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("today.observations").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text("today.observations.subtitle").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             ForEach(TodayObservation.allCases) { observation in
+                let state = observationFixture.state(for: observation)
                 Button { open(observation) } label: {
                     TodayCard {
-                        HStack(alignment: .center, spacing: 12) {
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Image(systemName: observation.symbol)
                                 .font(.title3)
                                 .foregroundStyle(observation == .overnight ? TodayPalette.caution : TodayPalette.teal)
                                 .frame(width: 28)
                                 .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(LocalizedStringKey(observation.titleKey)).font(.headline)
-                                Text(LocalizedStringKey(observation.detailKey)).font(.subheadline).foregroundStyle(.secondary)
-                            }
+                            Text(LocalizedStringKey(observation.titleKey)).font(.headline)
                             Spacer(minLength: 8)
-                            VStack(alignment: .trailing, spacing: 3) {
-                                Image(systemName: observation.destination.symbol).accessibilityHidden(true)
+                            HStack(spacing: 5) {
+                                Image(systemName: observation.destination.symbol)
                                 Text(LocalizedStringKey(observation.destination.titleKey)).font(.caption.weight(.semibold))
                             }
                             .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
                             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+                        }
+                        Text(LocalizedStringKey(state.detailKey(for: observation)))
+                            .font(.subheadline.weight(state.isConservative ? .semibold : .regular))
+                            .foregroundStyle(state.isConservative ? TodayPalette.caution : .secondary)
+                        if observation != .overnight {
+                            PersonalBaselineStrip(state: state)
                         }
                     }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text(LocalizedStringKey(observation.accessibilityKey)))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(LocalizedStringKey(state.accessibilityKey(for: observation))))
+                .accessibilityHint(Text(LocalizedStringKey(observation.destinationHintKey)))
                 .accessibilityIdentifier("observation-\(observation.rawValue)")
             }
+            Text("today.observations.baseline.note").font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+    private var observationFixture: TodayObservationFixture {
+        #if SYNTHETIC_FIXTURES
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-AHCObservationFixture"), arguments.indices.contains(index + 1) {
+            return TodayObservationFixture(rawValue: arguments[index + 1]) ?? .usual
+        }
+        return .usual
+        #else
+        return .unavailable
+        #endif
     }
 
     private var goalsCard: some View {
@@ -438,10 +459,142 @@ enum TodayObservation: String, CaseIterable, Identifiable {
     case sleep, activity, overnight
     var id: String { rawValue }
     var titleKey: String { "today.observation.\(rawValue)" }
-    var detailKey: String { "today.observation.\(rawValue).detail" }
-    var accessibilityKey: String { "today.observation.\(rawValue).accessibility" }
-    var symbol: String { self == .sleep ? "bed.double" : self == .activity ? "figure.walk.motion" : "waveform.path.ecg" }
+    var destinationHintKey: String { "today.observation.\(rawValue).hint" }
+    var symbol: String { self == .sleep ? "bed.double" : self == .activity ? "figure.walk.motion" : "circle.lefthalf.filled" }
     var destination: AppDestination { self == .sleep ? .sleep : .activity }
+}
+
+enum TodayBaselineCategory: String, CaseIterable, Identifiable {
+    case below, usual, above
+    var id: String { rawValue }
+    var titleKey: String { "today.observation.baseline.\(rawValue)" }
+}
+
+enum TodayObservationState: Equatable {
+    case category(TodayBaselineCategory)
+    case missing
+    case staleExcluded
+    case unavailable
+    case mixed
+
+    var selectedCategory: TodayBaselineCategory? {
+        guard case let .category(category) = self else { return nil }
+        return category
+    }
+
+    var isConservative: Bool {
+        switch self {
+        case .missing, .staleExcluded, .unavailable, .mixed: true
+        case .category: false
+        }
+    }
+
+    func detailKey(for observation: TodayObservation) -> String {
+        switch self {
+        case .category(.below): "today.observation.\(observation.rawValue).below.detail"
+        case .category(.usual): "today.observation.\(observation.rawValue).usual.detail"
+        case .category(.above): "today.observation.\(observation.rawValue).above.detail"
+        case .missing: "today.observation.state.missing.detail"
+        case .staleExcluded: "today.observation.state.staleExcluded.detail"
+        case .unavailable: "today.observation.state.unavailable.detail"
+        case .mixed: "today.observation.state.mixed.detail"
+        }
+    }
+
+    func accessibilityKey(for observation: TodayObservation) -> String {
+        "today.observation.\(observation.rawValue).\(accessibilitySuffix).accessibility"
+    }
+
+    private var accessibilitySuffix: String {
+        switch self {
+        case .category(.below): "below"
+        case .category(.usual): "usual"
+        case .category(.above): "above"
+        case .missing: "missing"
+        case .staleExcluded: "staleExcluded"
+        case .unavailable: "unavailable"
+        case .mixed: "mixed"
+        }
+    }
+}
+
+enum TodayObservationFixture: String, CaseIterable {
+    case usual
+    case sleepBelow = "sleep-below"
+    case activityAbove = "activity-above"
+    case missing
+    case staleExcluded = "stale-excluded"
+    case unavailable
+
+    func state(for observation: TodayObservation) -> TodayObservationState {
+        if observation == .overnight { return .mixed }
+        switch (self, observation) {
+        case (.sleepBelow, .sleep): return TodayObservationState.category(.below)
+        case (.activityAbove, .activity): return TodayObservationState.category(.above)
+        case (.missing, .sleep): return TodayObservationState.missing
+        case (.staleExcluded, .activity): return TodayObservationState.staleExcluded
+        case (.unavailable, .sleep): return TodayObservationState.unavailable
+        default: return TodayObservationState.category(.usual)
+        }
+    }
+}
+
+private struct PersonalBaselineStrip: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorSchemeContrast) private var contrast
+    let state: TodayObservationState
+
+    var body: some View {
+        Group {
+            if let selected = state.selectedCategory {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: 6) { slots(selected: selected) }
+                } else {
+                    HStack(spacing: 8) { slots(selected: selected) }
+                }
+            } else {
+                Label(LocalizedStringKey(emptyStateKey), systemImage: "exclamationmark.triangle")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(TodayPalette.caution)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .background(TodayPalette.surface, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(TodayPalette.caution, lineWidth: contrast == .increased ? 2 : 1))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityHidden(true)
+    }
+
+    private var emptyStateKey: String {
+        switch state {
+        case .missing: "today.observation.state.missing.empty"
+        case .staleExcluded: "today.observation.state.staleExcluded.empty"
+        case .unavailable: "today.observation.state.unavailable.empty"
+        default: "today.observation.state.noMarker.empty"
+        }
+    }
+
+    @ViewBuilder private func slots(selected: TodayBaselineCategory) -> some View {
+        ForEach(TodayBaselineCategory.allCases) { category in
+            let isSelected = category == selected
+            HStack(spacing: 6) {
+                Image(systemName: isSelected ? "diamond.fill" : "diamond")
+                    .font(.caption2.weight(.bold))
+                Text(LocalizedStringKey(category.titleKey))
+                    .font(.caption.weight(isSelected ? .bold : .semibold))
+                    .multilineTextAlignment(.center)
+            }
+            .foregroundStyle(isSelected ? TodayPalette.teal : .secondary)
+            .frame(maxWidth: .infinity, minHeight: 38)
+            .padding(.horizontal, 6)
+            .background(isSelected ? TodayPalette.elevated : TodayPalette.surface, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(isSelected ? TodayPalette.teal : TodayPalette.border, lineWidth: contrast == .increased || isSelected ? 2 : 1)
+            )
+        }
+    }
 }
 
 private enum TodayGoalFixtures {

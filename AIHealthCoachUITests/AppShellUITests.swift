@@ -253,17 +253,78 @@ final class AppShellUITests: XCTestCase {
 
     func testTodayObservationRowsExposeAndOpenExactDestinations() {
         let app = launch(todayFixture: "morning-default")
+        element(withIdentifier: "today-plan-completion", in: app).tap()
         let sleep = element(withIdentifier: "observation-sleep", in: app)
         while !sleep.isHittable { app.swipeUp() }
         XCTAssertTrue(sleep.label.localizedCaseInsensitiveContains("opens Sleep"))
         sleep.tap()
         XCTAssertTrue(app.tabBars.buttons["Sleep"].isSelected)
         app.tabBars.buttons["Today"].tap()
+        XCTAssertTrue(app.buttons["Undo"].exists, "Today in-session completion state must survive route return")
+        let activity = element(withIdentifier: "observation-activity", in: app)
+        while !activity.isHittable { app.swipeUp() }
+        XCTAssertTrue(activity.label.localizedCaseInsensitiveContains("opens Activity"))
+        activity.tap()
+        XCTAssertTrue(app.tabBars.buttons["Activity"].isSelected)
+        app.tabBars.buttons["Today"].tap()
         let overnight = element(withIdentifier: "observation-overnight", in: app)
         while !overnight.isHittable { app.swipeUp() }
         XCTAssertTrue(overnight.label.localizedCaseInsensitiveContains("opens Activity"))
+        XCTAssertTrue(overnight.label.localizedCaseInsensitiveContains("not placed on the baseline strip"))
         overnight.tap()
         XCTAssertTrue(app.tabBars.buttons["Activity"].isSelected)
+    }
+
+    func testTodayPersonalBaselineCategoriesHaveOneSelectedStateInBothLocales() {
+        for (language, locale, usual, noDistance) in [
+            ("en", "en_US", "Usual range", "no numeric distance"),
+            ("zh-Hant", "zh_TW", "平常範圍", "不代表數字距離")
+        ] {
+            let app = launch(language: language, locale: locale, todayFixture: "morning-default", extraArguments: ["-AHCObservationFixture", "usual"])
+            let sleep = element(withIdentifier: "observation-sleep", in: app)
+            while !sleep.isHittable { app.swipeUp() }
+            let activity = element(withIdentifier: "observation-activity", in: app)
+            XCTAssertTrue(sleep.label.localizedCaseInsensitiveContains(usual))
+            XCTAssertTrue(sleep.label.localizedCaseInsensitiveContains(noDistance))
+            XCTAssertTrue(activity.label.localizedCaseInsensitiveContains(usual))
+            XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "observation-sleep").count, 1)
+            XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "observation-activity").count, 1)
+            app.terminate()
+        }
+    }
+
+    func testTodayPersonalBaselineVariantsAndNoMarkerStatesFailClosed() {
+        for (fixture, rowIdentifier, expected) in [
+            ("sleep-below", "observation-sleep", "Below usual"),
+            ("activity-above", "observation-activity", "Above usual"),
+            ("missing", "observation-sleep", "no current marker"),
+            ("stale-excluded", "observation-activity", "no current marker"),
+            ("unavailable", "observation-sleep", "no current marker")
+        ] {
+            let app = launch(todayFixture: "morning-default", extraArguments: ["-AHCObservationFixture", fixture])
+            let row = element(withIdentifier: rowIdentifier, in: app)
+            while !row.isHittable { app.swipeUp() }
+            XCTAssertTrue(row.label.localizedCaseInsensitiveContains(expected), "Unexpected \(fixture) semantics: \(row.label)")
+            if expected == "no current marker" {
+                XCTAssertFalse(row.label.localizedCaseInsensitiveContains("selected"))
+            }
+            let overnight = element(withIdentifier: "observation-overnight", in: app)
+            XCTAssertTrue(overnight.label.localizedCaseInsensitiveContains("not placed on the baseline strip"))
+            app.terminate()
+        }
+    }
+
+    func testTodayPersonalBaselineAX5PreservesRowTargetAndCategoricalMeaning() {
+        let app = launch(
+            language: "zh-Hant", locale: "zh_TW", todayFixture: "morning-default",
+            extraArguments: ["-AHCObservationFixture", "sleep-below", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        )
+        let sleep = element(withIdentifier: "observation-sleep", in: app)
+        while !sleep.isHittable { app.swipeUp() }
+        XCTAssertGreaterThanOrEqual(sleep.frame.height, 44)
+        XCTAssertTrue(sleep.label.contains("低於平常"))
+        XCTAssertTrue(sleep.label.contains("三個等同類別"))
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "observation-sleep").count, 1)
     }
 
     func testTodayObservationUnavailableRouteStaysOnToday() {
