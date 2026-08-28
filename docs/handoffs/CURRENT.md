@@ -3,7 +3,7 @@ artifact_id: AHC-current-delivery-status-v1.1
 issue: AHC-12
 artifact_type: current-delivery-status
 owner_role: primary-orchestrator
-status: github-publication-in-progress
+status: github-provider-authorization-required
 version: v1.1
 created_at: 2026-08-10
 updated_at: 2026-08-25
@@ -71,9 +71,9 @@ related_artifacts:
 
 - Last updated: 2026-08-28 (PDT, UTC-07:00)
 - Current phase: **GITHUB_INTEGRATION**
-- Status: **IN PROGRESS — NO ACTION REQUIRED**
-- Action owner: **Coding Engineer — publish the authorized branch, verify the provider-advertised SHA, archive integration evidence, and route the exact pushed commit to QA**
-- Active role/subagent: **Coding Engineer — GitHub publication and provider verification**
+- Status: **ACTION REQUIRED — GITHUB PROVIDER AUTHORIZATION REQUIRED**
+- Action owner: **Ben Wu — directly approve the external GitHub export in the managed approval context after its privacy/trust risk notice**
+- Active role/subagent: **Product Owner — provider-recognized external publication authorization**
 - Feature: **AHC-12 — Today Dashboard and Recommendations v0.6**. This Product phase reorganizes the Today information hierarchy using synthetic/fail-closed data only. AHC-11 remains the dependency for any future explainable numeric recovery-score algorithm.
 - Approved product specification: **v0.6–v0.8 BASELINE PLUS APPROVED v0.9 CONCEPT A AMENDMENT** — [`today-dashboard-product-amendment-v0.9.md`](../product/AHC-12/today-dashboard-product-amendment-v0.9.md), [`today-dashboard-acceptance-criteria-amendment-v0.9.md`](../product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.9.md), and [`today-dashboard-decision-record-v0.9.md`](../product/AHC-12/today-dashboard-decision-record-v0.9.md), bounded by Ben Wu's exact v0.9 wireframe approval.
 - Approved wireframe: **APPROVED BY BEN WU — 2026-08-24** — complete eight-frame [`today-dashboard-wireframe-v0.9`](../design/AHC-12/today-dashboard-wireframe-v0.9/README.md); exact approval is archived in [`today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md`](../design/AHC-12/today-dashboard-wireframe-v0.9/approvals/today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md). SVG `ab7901c1…`, PNG `a6188521…`.
@@ -86,14 +86,14 @@ related_artifacts:
 - Unit test status: **PASS — 15 passed, 0 failed**.
 - UI test status: **PASS — 23 passed, 0 failed**.
 - Local UAT status: **PASS / APPROVED BY BEN WU — 2026-08-28** for exact candidate `2bca17f`, Build ID `AHC-12-local-2bca17f-debug-release`, and locked guide v0.9. Exact human evidence: [`local-uat-v0.9-2bca17f-ben-wu-2026-08-28.md`](../user-testing/AHC-12/results/local-uat-v0.9-2bca17f-ben-wu-2026-08-28.md). No additional scenario notes or defects were supplied.
-- GitHub integration status: **AUTHORIZED BY BEN WU (“yes, lets push”) / PUBLICATION IN PROGRESS**. Target: `https://github.com/benwu860222/ai-health-coach-ios.git`, branch `codex/ahc-12-today-dashboard-v0.6`, local integration commit `7ccaf684baa93cf579e0182374b8b9720c8b343a`. Provider-advertised SHA verification is pending.
+- GitHub integration status: **NOT PUSHED — MANAGED APPROVAL REJECTED**. Ben Wu's relayed words “yes, lets push” were recorded in local docs-only commit `1e4626b7f5d81a25b265b74ba07bf3472b9289e8`, but the managed reviewer treats relayed transcript evidence as untrusted and requires direct approval after the external repository privacy/trust risk notice. No remote mutation occurred. Target remains `https://github.com/benwu860222/ai-health-coach-ios.git`, branch `codex/ahc-12-today-dashboard-v0.6`.
 - QA status: **NOT STARTED FOR AHC-12**. AHC-12 cannot enter QA before exact-candidate Local UAT approval and authorized GitHub publication. Historical AHC-7 QA remains FAIL — run 2.
 - Release status: **NOT_AUTHORIZED**. Merge, TestFlight, App Store submission, rollout, and Production deployment have not been approved.
 - Blockers:
-  - **No active publication blocker. Provider-advertised SHA verification and evidence archival are pending.**
+  - **The managed approval reviewer rejected the external GitHub export because repository privacy/trust is not established and relayed authorization is insufficient. Direct Ben Wu approval in the approval context is required; retry or workaround is prohibited.**
   - Historical AHC-7 `QA-CI-001` remains unresolved for that integration; it does not invalidate the new local AHC-12 candidate but must be addressed before any exact pushed candidate can pass QA.
   - The current authorized runtime remains synthetic-only; real HealthKit and AI recommendation processing require their own approved dependencies and gates.
-- Next action: **Coding Engineer pushes branch `codex/ahc-12-today-dashboard-v0.6`, verifies the advertised remote SHA and candidate ancestry/content identity, archives remote evidence, and routes the exact pushed commit to independent QA.**
+- Next action: **After provider-recognized direct authorization, Coding Engineer pushes branch `codex/ahc-12-today-dashboard-v0.6`, verifies the advertised remote SHA and candidate ancestry/content identity, archives remote evidence, and routes the exact pushed commit to independent QA.**
 - Required UAT guide: [`today-dashboard-uat-draft-v0.9.md`](../user-testing/AHC-12/today-dashboard-uat-draft-v0.9.md) — **LOCKED / EXECUTED / PASS RECORDED SEPARATELY**. SHA-256 `ce126182861333e7a937554eea8762b9750ee97f8c82ed86ebd8749db8bde9b0`.
 - Safety gates:
   - Fitness and lifestyle guidance only; no diagnosis, treatment, illness prediction, or medical certainty.
