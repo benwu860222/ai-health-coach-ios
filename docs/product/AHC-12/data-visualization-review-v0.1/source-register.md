@@ -1,0 +1,36 @@
+# Source register — accessed 2026-08-21
+
+All external sources were accessed on 2026-08-21. Apple sources are authoritative platform/product references; research findings inform hypotheses and UAT, not medical validity.
+
+| Source | Authority/type | Review implication |
+|---|---|---|
+| [Apple HIG — Charts](https://developer.apple.com/design/human-interface-guidelines/charts) | Apple platform guidance | Choose marks for the task/data; bars suit categorical comparison or cumulative totals, lines show change over time, points show individual values; add context/takeaway; avoid color-only meaning; provide full chart accessibility. |
+| [Apple HIG — Charting data](https://developer.apple.com/design/human-interface-guidelines/charting-data) | Apple platform guidance | Not every dataset needs a chart; use lists/tables when merely providing data; keep charts focused, simple, consistent, and progressively disclosed. |
+| [Apple HIG — Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility/) | Apple platform guidance | Support larger text and multiple perception modes; never use color alone. |
+| [AXChartDescriptor](https://developer.apple.com/documentation/accessibility/axchartdescriptor) and [SwiftUI accessibilityChartDescriptor](https://developer.apple.com/documentation/swiftui/view/accessibilitychartdescriptor(_:)) | Apple API documentation | A real chart needs title, summary, axes, series, and accessible data semantics, not a single image description. |
+| [Apple — Representing chart data as an audio graph](https://developer.apple.com/documentation/accessibility/representing-chart-data-as-an-audio-graph) | Apple API documentation | Provide semantic axes/points and a key-takeaway summary for VoiceOver Audio Graphs. |
+| [WWDC22 — Design an effective chart](https://developer.apple.com/videos/play/wwdc2022/110340/) | Apple design guidance | Define the user question first, use realistic/missing data, summarize the takeaway, expose touch and assistive interaction, and test chart marks/axes/descriptions. |
+| [WWDC22 — Design app experiences with charts](https://developer.apple.com/videos/play/wwdc2022/110342/) | Apple design guidance | Charts are useful for history, changing quantities, and comparison; design a coherent chart system rather than decorative one-offs. |
+| [WWDC21 — Bring accessibility to charts](https://developer.apple.com/videos/play/wwdc2021/10122/) | Apple accessibility guidance | Design nonvisual access, summaries, navigation, and Audio Graphs alongside the visual chart. |
+| [Apple HealthKit — Executing statistics collection queries](https://developer.apple.com/documentation/healthkit/executing-statistics-collection-queries) | Apple API documentation | Time-series aggregation must match quantity semantics: sums for cumulative quantities; average/min/max for discrete quantities; intervals and anchor dates must be deliberate. |
+| [Apple HealthKit — Authorizing access](https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data) | Apple API/privacy documentation | Absence can reflect missing, denied/unavailable, or time-limited access; never infer denial or older-history absence. |
+| [Apple HealthKit — Protecting user privacy](https://developer.apple.com/documentation/healthkit/protecting-user-privacy) | Apple API/privacy documentation | Minimize requested types, explain purpose, protect local health data, and do not use it for advertising. |
+| [Apple HIG — HealthKit](https://developer.apple.com/design/human-interface-guidelines/healthkit) | Apple platform/privacy guidance | Ask contextually, use the system authorization surface, and clearly explain use; this review authorizes no request. |
+| [Apple Support — Use the Health app](https://support.apple.com/en-us/104997) | Official product pattern | Health uses highlights/trends as entry points to more detail; a compact preview should have a clear takeaway and coherent destination. |
+| [Apple Consumer Health Personal Data Privacy Policy](https://www.apple.com/legal/privacy/consumer-health-personal-data/en-ww/) | Official Apple privacy policy | Data minimization, on-device processing, transparency/control, and security are relevant architecture principles. |
+| [Apple Health & Fitness Apps Privacy Overview, September 2025](https://www.apple.com/la/privacy/docs/Health_Fitness_Apps_Privacy_September_2025.pdf) | Official Apple privacy overview | Health/fitness data is highly sensitive; users need understandable purpose, permission control, and privacy transparency. |
+| [A Systematic Review of Patient-Facing Visualizations of Personal Health Data](https://pmc.ncbi.nlm.nih.gov/articles/PMC6785326/) | Peer-reviewed systematic review | Contextual explanation and personalized reference ranges can improve objective comprehension; evidence is heterogeneous, so validate with target users. |
+| [Improving the design of patient-generated health data visualizations: design considerations from a Fitbit sleep study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10797273/) | Peer-reviewed primary qualitative study | Sleep visualizations need end-user comprehensibility, meaningful context, and actionable interpretation; attractive raw data alone is insufficient. |
+| [Visualizing Uncertainty to Promote Clinicians’ Understanding of Measurement Error](https://pubmed.ncbi.nlm.nih.gov/36726201/) | Peer-reviewed primary study | Familiar uncertainty graphics such as error bars can still be misunderstood; explanatory text and comprehension testing are required. |
+| [Communicating population health statistics through graphs: randomized controlled trial](https://pubmed.ncbi.nlm.nih.gov/17178006/) | Peer-reviewed primary experiment | Graph format and explanatory framing affect nonexpert comprehension; select encodings through task-based testing, not convention alone. |
+| [Do You See What I See? A Qualitative Study Eliciting High-Level Visualization Comprehension](https://arxiv.org/abs/2402.15605) | Primary visualization study/preprint | Stated chart objective may differ from what people actually infer; chart type alone does not guarantee comprehension. |
+
+## Repository/issue evidence reviewed
+
+- Root `AGENTS.md`; `docs/workflow/LOCAL_FIRST_DELIVERY.md`; `docs/handoffs/CURRENT.md`.
+- Linear AHC-12 full current issue and AHC-11 dependency on 2026-08-21. Both are Backlog in Linear; AHC-11 requires defined inputs/baselines/weights/missing/confidence and deterministic examples before a recovery score.
+- Complete AHC-12 Product v0.6 and amendments v0.7/v0.8; acceptance criteria and decision records; approved wireframes v0.6–v0.8 and approval records.
+- Approved high-fidelity v0.4 package documentation, screen inventory/research/interaction/accessibility/handoff/validation, review feedback, and representative renders.
+- Exact candidate `5749a31` Engineering evidence and candidate-locked UAT v0.8; historical UAT feedback used only to understand current visible hierarchy.
+- Implemented `AIHealthCoach/Features/AppShellView.swift`, `AIHealthCoach/Core/Models/DomainModels.swift`, and English/Traditional Chinese localizations.
+- No AHC-12 feature manifest exists under `docs/features`; the only current feature manifest is AHC-7 and was not modified.

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 3000 3000">
+  <defs>
+    <style>
+      .board{fill:#eef2f3}.phone{fill:#f8faf9;stroke:#24343a;stroke-width:4}.darkphone{fill:#10252b;stroke:#b8c7ca;stroke-width:4}.card{fill:#fff;stroke:#c5d0d3;stroke-width:2}.darkcard{fill:#183239;stroke:#799095;stroke-width:3}.title{font:700 48px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#142329}.sub{font:500 25px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#52636a}.frame{font:700 29px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#142329}.h{font:700 25px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#142329}.body{font:500 21px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#25363c}.meta{font:500 17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#5b6b71}.tiny{font:600 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#405159}.white{fill:#f3f9f8}.teal{fill:#0b786b}.tealText{fill:#0b665c}.blueText{fill:#28677d}.slot{fill:#f2f5f5;stroke:#8c9ba0;stroke-width:2}.selected{fill:#e5f4f0;stroke:#0b786b;stroke-width:4}.empty{fill:#fafbfb;stroke:#89989d;stroke-width:2;stroke-dasharray:8 6}.caution{fill:#fff7e4;stroke:#946400;stroke-width:3}.darkslot{fill:#213b42;stroke:#b6c5c8;stroke-width:3}.darkselected{fill:#1f4b45;stroke:#6ce0cc;stroke-width:5}.dest{fill:#edf4f5;stroke:#819399;stroke-width:2}.line{stroke:#9aabb0;stroke-width:3}.arrow{stroke:#22718b;stroke-width:5;fill:none}.note{fill:#fff8e5;stroke:#9b6c00;stroke-width:2}.safe{fill:#eaf5ef;stroke:#317a58;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="board" width="3000" height="3000"/>
+  <text x="80" y="70" class="title">AHC-12 Today Dashboard · Low-Fidelity Wireframe v0.9 · Concept A Only</text>
+  <text x="80" y="112" class="sub">Qualitative personal-baseline categories · synthetic/fail-closed · Product structure, not visual design</text>
+
+  <!-- 1 default -->
+  <g transform="translate(80 165)">
+    <text x="0" y="0" class="frame">1 · Default — usual range</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">Observations</text><text x="474" y="82" class="meta">Synthetic</text>
+    <rect x="24" y="112" width="612" height="300" rx="25" class="card"/>
+    <text x="46" y="152" class="h">☾  Sleep</text><text x="46" y="188" class="body">Usual range · 7:10 AM</text>
+    <rect x="478" y="133" width="128" height="48" rx="12" class="dest"/><text x="497" y="165" class="meta">☾ Sleep  ›</text>
+    <text x="46" y="224" class="meta">Compared with your personal pattern</text>
+    <rect x="46" y="250" width="168" height="76" rx="14" class="slot"/><text x="75" y="297" class="body">Below usual</text>
+    <rect x="224" y="250" width="168" height="76" rx="14" class="selected"/><polygon points="246,288 258,276 270,288 258,300" class="teal"/><text x="278" y="297" class="body tealText">Usual range</text>
+    <rect x="402" y="250" width="168" height="76" rx="14" class="slot"/><text x="426" y="297" class="body">Above usual</text>
+    <text x="46" y="365" class="tiny">Equal categories · no numeric distance · strip is not interactive</text>
+    <rect x="24" y="432" width="612" height="300" rx="25" class="card"/>
+    <text x="46" y="472" class="h">◒  Activity &amp; load</text><text x="46" y="508" class="body">Usual range · Yesterday</text>
+    <rect x="456" y="453" width="150" height="48" rx="12" class="dest"/><text x="475" y="485" class="meta">◒ Activity  ›</text>
+    <text x="46" y="544" class="meta">Compared with your personal pattern</text>
+    <rect x="46" y="570" width="168" height="76" rx="14" class="slot"/><text x="75" y="617" class="body">Below usual</text>
+    <rect x="224" y="570" width="168" height="76" rx="14" class="selected"/><polygon points="246,608 258,596 270,608 258,620" class="teal"/><text x="278" y="617" class="body tealText">Usual range</text>
+    <rect x="402" y="570" width="168" height="76" rx="14" class="slot"/><text x="426" y="617" class="body">Above usual</text>
+    <text x="46" y="685" class="tiny">Text + diamond + selected shape; color is redundant</text>
+    <rect x="24" y="752" width="612" height="210" rx="25" class="card"/>
+    <text x="46" y="796" class="h">⑂  Overnight signals</text><text x="46" y="834" class="body">Mixed · 6:55 AM</text>
+    <rect x="456" y="776" width="150" height="48" rx="12" class="dest"/><text x="475" y="808" class="meta">◒ Activity  ›</text>
+    <text x="46" y="878" class="meta">Split inputs · conservatively included</text><text x="46" y="914" class="body">No baseline strip or marker</text>
+    <rect x="24" y="990" width="612" height="180" rx="22" class="note"/>
+    <text x="44" y="1032" class="h">Row contract</text><text x="44" y="1070" class="body">Identity + text + freshness + destination stay primary</text>
+    <text x="44" y="1106" class="body">Whole row is one ≥44 pt button; strip adds no focus stops</text>
+    <text x="32" y="1228" class="tiny">Sleep→Sleep · Activity/load→Activity · Overnight→Activity</text>
+  </g>
+
+  <!-- 2 below above -->
+  <g transform="translate(800 165)">
+    <text x="0" y="0" class="frame">2 · Below / above variants</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">Categorical variants</text><text x="450" y="82" class="meta">No distance</text>
+    <rect x="24" y="115" width="612" height="330" rx="25" class="card"/>
+    <text x="46" y="158" class="h">☾ Sleep</text><text x="46" y="198" class="body">Below usual · 7:10 AM</text>
+    <rect x="46" y="240" width="168" height="82" rx="14" class="selected"/><polygon points="68,281 81,268 94,281 81,294" class="teal"/><text x="106" y="290" class="body tealText">Below usual</text>
+    <rect x="224" y="240" width="168" height="82" rx="14" class="slot"/><text x="252" y="290" class="body">Usual range</text>
+    <rect x="402" y="240" width="168" height="82" rx="14" class="slot"/><text x="426" y="290" class="body">Above usual</text>
+    <text x="46" y="362" class="meta">Selected category: Below usual</text><text x="46" y="400" class="tiny">Not “how far below”; not a health severity scale</text>
+    <rect x="24" y="470" width="612" height="330" rx="25" class="card"/>
+    <text x="46" y="513" class="h">◒ Activity &amp; load</text><text x="46" y="553" class="body">Above usual · Yesterday</text>
+    <rect x="46" y="595" width="168" height="82" rx="14" class="slot"/><text x="75" y="645" class="body">Below usual</text>
+    <rect x="224" y="595" width="168" height="82" rx="14" class="slot"/><text x="252" y="645" class="body">Usual range</text>
+    <rect x="402" y="595" width="168" height="82" rx="14" class="selected"/><polygon points="424,636 437,623 450,636 437,649" class="teal"/><text x="462" y="645" class="body tealText">Above usual</text>
+    <text x="46" y="717" class="meta">Selected category: Above usual</text><text x="46" y="755" class="tiny">Not “how far above”; does not unlock a harder plan</text>
+    <rect x="24" y="830" width="612" height="245" rx="24" class="safe"/>
+    <text x="46" y="874" class="h">What the marker means</text>
+    <text x="46" y="916" class="body">◆ identifies one already-declared category</text>
+    <text x="46" y="954" class="body">Equal slot spacing carries no numeric magnitude</text>
+    <text x="46" y="992" class="body">Personal pattern, never population normal/healthy</text>
+    <text x="32" y="1228" class="tiny">No ticks · numbers · percentages · gradients · axes · animation</text>
+  </g>
+
+  <!-- 3 mixed -->
+  <g transform="translate(1520 165)">
+    <text x="0" y="0" class="frame">3 · Overnight Mixed — outside strip</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">Observations</text>
+    <rect x="24" y="120" width="612" height="390" rx="25" class="card"/>
+    <text x="46" y="170" class="h">⑂  Overnight signals</text>
+    <text x="46" y="220" style="font:700 36px -apple-system,Arial;fill:#142329">Mixed</text>
+    <text x="46" y="262" class="body">Freshness: 6:55 AM · Synthetic</text>
+    <rect x="446" y="143" width="160" height="52" rx="13" class="dest"/><text x="466" y="177" class="body">◒ Activity  ›</text>
+    <path d="M72 326 L160 326 M160 326 L215 285 M160 326 L215 367" class="arrow"/>
+    <text x="250" y="310" class="h">Split inputs</text><text x="250" y="348" class="body">Cannot occupy one category</text>
+    <text x="46" y="430" class="body">No baseline strip or selected marker</text><text x="46" y="470" class="meta">Contributes conservatively when used</text>
+    <rect x="24" y="545" width="612" height="255" rx="24" class="note"/>
+    <text x="46" y="592" class="h">VoiceOver summary</text>
+    <text x="46" y="636" class="body">“Overnight signals. Mixed. Fresh at 6:55 AM.</text>
+    <text x="46" y="670" class="body">Not placed on the baseline strip. Opens Activity.</text>
+    <text x="46" y="704" class="body">Synthetic preview.”</text>
+    <text x="46" y="760" class="meta">One row/button focus; split symbol is decorative</text>
+    <rect x="24" y="835" width="612" height="215" rx="24" class="safe"/>
+    <text x="46" y="882" class="h">Prohibited</text>
+    <text x="46" y="926" class="body">No forced middle position</text><text x="46" y="962" class="body">No combined Overnight score or trend</text>
+    <text x="46" y="998" class="body">No HRV/RHR axis, weights, or causal claim</text>
+    <text x="32" y="1228" class="tiny">Mixed text + split symbol + freshness + Activity destination</text>
+  </g>
+
+  <!-- 4 missing stale -->
+  <g transform="translate(2240 165)">
+    <text x="0" y="0" class="frame">4 · Missing / stale / excluded</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">No current marker</text>
+    <rect x="24" y="115" width="612" height="390" rx="25" class="card"/>
+    <text x="46" y="158" class="h">☾ Sleep</text><text x="46" y="200" class="body">No recent data available</text>
+    <text x="46" y="236" class="meta">No current marker · cause not inferred</text>
+    <rect x="46" y="274" width="168" height="76" rx="14" class="empty"/><text x="75" y="321" class="meta">Below usual</text>
+    <rect x="224" y="274" width="168" height="76" rx="14" class="empty"/><text x="252" y="321" class="meta">Usual range</text>
+    <rect x="402" y="274" width="168" height="76" rx="14" class="empty"/><text x="426" y="321" class="meta">Above usual</text>
+    <text x="46" y="393" class="body">○ No selected category</text><text x="46" y="433" class="meta">Never say permission was denied</text>
+    <rect x="24" y="535" width="612" height="410" rx="25" class="caution"/>
+    <text x="46" y="580" class="h">◒ Activity &amp; load</text><text x="46" y="622" class="body">Out of date · Excluded</text>
+    <text x="46" y="658" class="meta">Last current 2 days ago · No current marker</text>
+    <rect x="46" y="696" width="168" height="76" rx="14" class="empty"/><text x="75" y="743" class="meta">Below usual</text>
+    <rect x="224" y="696" width="168" height="76" rx="14" class="empty"/><text x="252" y="743" class="meta">Usual range</text>
+    <rect x="402" y="696" width="168" height="76" rx="14" class="empty"/><text x="426" y="743" class="meta">Above usual</text>
+    <text x="46" y="820" class="body">◷ Stale state + reason + original age</text>
+    <text x="46" y="858" class="body">No faded or cached-looking selected mark</text>
+    <text x="46" y="896" class="body">No zero, midpoint, interpolation, or animation</text>
+    <rect x="24" y="980" width="612" height="140" rx="22" class="note"/>
+    <text x="46" y="1024" class="h">Fail closed</text><text x="46" y="1064" class="body">Production/ambiguous shows no personal-looking strip value</text>
+    <text x="32" y="1228" class="tiny">Missing ≠ zero · stale ≠ current · unavailable cause remains neutral</text>
+  </g>
+
+  <!-- 5 destination -->
+  <g transform="translate(80 1545)">
+    <text x="0" y="0" class="frame">5 · Destination + return contract</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">One row, one destination</text>
+    <rect x="24" y="118" width="612" height="290" rx="25" class="card"/>
+    <text x="46" y="160" class="h">☾ Sleep</text><text x="46" y="198" class="body">Usual range · 7:10 AM</text>
+    <rect x="46" y="235" width="168" height="70" rx="14" class="slot"/><text x="75" y="279" class="meta">Below usual</text>
+    <rect x="224" y="235" width="168" height="70" rx="14" class="selected"/><polygon points="246,270 258,258 270,270 258,282" class="teal"/><text x="278" y="279" class="meta tealText">Usual range</text>
+    <rect x="402" y="235" width="168" height="70" rx="14" class="slot"/><text x="426" y="279" class="meta">Above usual</text>
+    <rect x="430" y="330" width="176" height="50" rx="13" class="dest"/><text x="453" y="363" class="body">☾ Sleep tab  ›</text>
+    <text x="46" y="370" class="tiny">Whole card activates; strip has no separate tap</text>
+    <path d="M150 500 C235 450 390 450 475 500" class="arrow"/>
+    <rect x="46" y="520" width="230" height="120" rx="20" class="safe"/><text x="92" y="568" class="h">Today</text><text x="69" y="606" class="meta">scroll/actions/check-in</text>
+    <text x="310" y="590" class="h">→</text>
+    <rect x="350" y="520" width="230" height="120" rx="20" class="dest"/><text x="405" y="568" class="h">Sleep root</text><text x="391" y="606" class="meta">existing destination</text>
+    <text x="48" y="710" class="body">Sleep → Sleep root</text><text x="48" y="750" class="body">Activity &amp; load → Activity root</text><text x="48" y="790" class="body">Overnight Mixed → Activity root</text>
+    <text x="48" y="852" class="body">Select Today → supported state and place return</text>
+    <text x="48" y="892" class="body">Repeated taps are idempotent</text>
+    <text x="48" y="932" class="body">Unavailable route → stay on Today + neutral message</text>
+    <rect x="24" y="990" width="612" height="130" rx="22" class="note"/><text x="46" y="1034" class="h">Navigation unchanged</text><text x="46" y="1074" class="body">Concept A supplements current row; no new detail hierarchy</text>
+    <text x="32" y="1228" class="tiny">Destination icon/name + chevron remain visible before activation</text>
+  </g>
+
+  <!-- 6 dark contrast -->
+  <g transform="translate(800 1545)">
+    <text x="0" y="0" class="frame">6 · Dark + non-color meaning</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="darkphone"/>
+    <text x="32" y="82" class="h white">Observations · Increased Contrast</text>
+    <rect x="24" y="118" width="612" height="350" rx="25" class="darkcard"/>
+    <text x="46" y="162" class="h white">☾ Sleep</text><text x="46" y="202" class="body white">Usual range · 7:10 AM</text>
+    <text x="46" y="238" class="meta white">Personal pattern · text remains explicit</text>
+    <rect x="46" y="272" width="168" height="86" rx="14" class="darkslot"/><text x="73" y="323" class="body white">Below usual</text>
+    <rect x="224" y="272" width="168" height="86" rx="14" class="darkselected"/><polygon points="246,315 260,301 274,315 260,329" fill="#6ce0cc"/><text x="282" y="323" class="body white">Usual range</text>
+    <rect x="402" y="272" width="168" height="86" rx="14" class="darkslot"/><text x="424" y="323" class="body white">Above usual</text>
+    <text x="46" y="408" class="meta white">Diamond + fill + 5 pt outline + text; hue is optional</text>
+    <rect x="24" y="500" width="612" height="340" rx="25" class="darkcard"/>
+    <text x="46" y="544" class="h white">Differentiate Without Color</text>
+    <rect x="46" y="592" width="168" height="86" rx="14" class="darkslot"/><text x="73" y="643" class="body white">Below usual</text>
+    <rect x="224" y="592" width="168" height="86" rx="14" fill="#263c42" stroke="#ffffff" stroke-width="6"/><polygon points="246,635 260,621 274,635 260,649" fill="#ffffff"/><text x="282" y="643" class="body white">Usual range</text>
+    <rect x="402" y="592" width="168" height="86" rx="14" class="darkslot"/><text x="424" y="643" class="body white">Above usual</text>
+    <text x="46" y="730" class="body white">Meaning survives grayscale and color filters</text><text x="46" y="770" class="body white">Selected state never means safe, healthy, or ready</text>
+    <rect x="24" y="875" width="612" height="210" rx="24" fill="#243a40" stroke="#ffd06a" stroke-width="3"/>
+    <text x="46" y="920" class="h white">Reduce Motion</text><text x="46" y="962" class="body white">No marker travel, sweep, bounce, or pulse</text>
+    <text x="46" y="1002" class="body white">State changes update instantly with text announcement</text>
+    <text x="32" y="1228" class="tiny white">Adaptive contrast · icon/shape/text redundancy · no color-only state</text>
+  </g>
+
+  <!-- 7 zh -->
+  <g transform="translate(1520 1545)">
+    <text x="0" y="0" class="frame">7 · Traditional Chinese parity</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" class="h">觀察</text><text x="495" y="82" class="meta">合成資料</text>
+    <rect x="24" y="112" width="612" height="300" rx="25" class="card"/>
+    <text x="46" y="152" class="h">☾  睡眠</text><text x="46" y="190" class="body">平常範圍・上午 7:10</text>
+    <rect x="478" y="133" width="128" height="48" rx="12" class="dest"/><text x="497" y="165" class="meta">☾ 睡眠  ›</text>
+    <text x="46" y="226" class="meta">相較於你的個人平常模式</text>
+    <rect x="46" y="252" width="168" height="76" rx="14" class="slot"/><text x="83" y="299" class="body">低於平常</text>
+    <rect x="224" y="252" width="168" height="76" rx="14" class="selected"/><polygon points="246,290 258,278 270,290 258,302" class="teal"/><text x="282" y="299" class="body tealText">平常範圍</text>
+    <rect x="402" y="252" width="168" height="76" rx="14" class="slot"/><text x="439" y="299" class="body">高於平常</text>
+    <text x="46" y="368" class="tiny">三個等同類別・不代表數字距離・不可互動</text>
+    <rect x="24" y="432" width="612" height="300" rx="25" class="card"/>
+    <text x="46" y="472" class="h">◒  活動與負荷</text><text x="46" y="510" class="body">平常範圍・昨天</text>
+    <rect x="456" y="453" width="150" height="48" rx="12" class="dest"/><text x="475" y="485" class="meta">◒ 活動  ›</text>
+    <text x="46" y="546" class="meta">相較於你的個人平常模式</text>
+    <rect x="46" y="572" width="168" height="76" rx="14" class="slot"/><text x="83" y="619" class="body">低於平常</text>
+    <rect x="224" y="572" width="168" height="76" rx="14" class="selected"/><polygon points="246,610 258,598 270,610 258,622" class="teal"/><text x="282" y="619" class="body tealText">平常範圍</text>
+    <rect x="402" y="572" width="168" height="76" rx="14" class="slot"/><text x="439" y="619" class="body">高於平常</text>
+    <text x="46" y="688" class="tiny">文字＋菱形＋選取外框；顏色不是唯一線索</text>
+    <rect x="24" y="752" width="612" height="210" rx="25" class="card"/>
+    <text x="46" y="796" class="h">⑂  夜間訊號</text><text x="46" y="834" class="body">不一致・上午 6:55</text>
+    <rect x="456" y="776" width="150" height="48" rx="12" class="dest"/><text x="475" y="808" class="meta">◒ 活動  ›</text>
+    <text x="46" y="878" class="body">不放在基線帶上・沒有標記</text>
+    <rect x="24" y="990" width="612" height="150" rx="22" class="note"/><text x="46" y="1035" class="h">缺少／過期</text><text x="46" y="1075" class="body">無目前標記；顯示狀態、原因與新鮮度</text>
+    <text x="32" y="1228" class="tiny">語意相同 · 正確目的地 · 不推斷權限原因 · 無內部 key</text>
+  </g>
+
+  <!-- 8 AX5 -->
+  <g transform="translate(2240 1545)">
+    <text x="0" y="0" class="frame">8 · AX5 / long-locale reflow</text>
+    <rect x="0" y="25" width="660" height="1240" rx="46" class="phone"/>
+    <text x="32" y="82" style="font:700 36px -apple-system,Arial;fill:#142329">Observations</text>
+    <rect x="24" y="120" width="612" height="770" rx="25" class="card"/>
+    <text x="46" y="172" style="font:700 34px -apple-system,Arial;fill:#142329">☾ Sleep</text>
+    <text x="46" y="224" style="font:700 30px -apple-system,Arial;fill:#25363c">Usual range</text>
+    <text x="46" y="270" style="font:500 27px -apple-system,Arial;fill:#52636a">Fresh at 7:10 AM</text>
+    <text x="46" y="314" style="font:500 24px -apple-system,Arial;fill:#52636a">Compared with your personal pattern</text>
+    <rect x="46" y="350" width="540" height="96" rx="16" class="slot"/><text x="74" y="409" style="font:600 28px -apple-system,Arial;fill:#25363c">Below usual</text>
+    <rect x="46" y="462" width="540" height="104" rx="16" class="selected"/><polygon points="76,514 92,498 108,514 92,530" class="teal"/><text x="128" y="524" style="font:700 30px -apple-system,Arial;fill:#0b665c">Usual range · selected</text>
+    <rect x="46" y="582" width="540" height="96" rx="16" class="slot"/><text x="74" y="641" style="font:600 28px -apple-system,Arial;fill:#25363c">Above usual</text>
+    <text x="46" y="724" style="font:600 23px -apple-system,Arial;fill:#405159">Equal categories; no numeric distance</text>
+    <rect x="46" y="754" width="540" height="88" rx="15" class="dest"/><text x="74" y="809" style="font:700 28px -apple-system,Arial;fill:#25363c">☾ Opens Sleep  ›</text>
+    <rect x="24" y="925" width="612" height="210" rx="24" class="safe"/>
+    <text x="46" y="970" class="h">Reflow contract</text>
+    <text x="46" y="1010" class="body">Below → Usual → Above reading order</text>
+    <text x="46" y="1048" class="body">Row grows vertically; sheet/body may scroll</text>
+    <text x="46" y="1086" class="body">No clipping, scale-down, overlap, or horizontal scroll</text>
+    <text x="32" y="1228" class="tiny">One VoiceOver row/button · strip adds no separate controls</text>
+  </g>
+</svg>

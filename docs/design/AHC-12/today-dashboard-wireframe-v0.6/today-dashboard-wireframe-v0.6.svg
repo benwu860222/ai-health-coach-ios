@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2500" viewBox="0 0 1800 2500">
+  <style>
+    .bg{fill:#f3f4f6}.phone{fill:#fff;stroke:#111827;stroke-width:3}.card{fill:#f9fafb;stroke:#6b7280;stroke-width:2}.muted{fill:#e5e7eb;stroke:#9ca3af;stroke-width:2}.dark{fill:#111827}.mid{fill:#4b5563}.line{stroke:#9ca3af;stroke-width:2}.title{font:700 28px -apple-system,BlinkMacSystemFont,sans-serif;fill:#111827}.h{font:700 20px -apple-system,BlinkMacSystemFont,sans-serif;fill:#111827}.b{font:16px -apple-system,BlinkMacSystemFont,sans-serif;fill:#374151}.s{font:13px -apple-system,BlinkMacSystemFont,sans-serif;fill:#4b5563}.xs{font:11px -apple-system,BlinkMacSystemFont,sans-serif;fill:#6b7280}.btn{fill:#111827}.bt{font:700 13px -apple-system,BlinkMacSystemFont,sans-serif;fill:#fff}.anno{fill:#111827}.an{font:700 12px -apple-system,BlinkMacSystemFont,sans-serif;fill:#fff}.dash{fill:none;stroke:#6b7280;stroke-width:2;stroke-dasharray:8 6}
+  </style>
+  <rect class="bg" width="1800" height="2500"/>
+  <text x="70" y="62" class="title">AHC-12 Today Dashboard — Low-Fidelity Wireframe v0.6</text>
+  <text x="70" y="92" class="b">Product structure only · synthetic-only/fail-closed · no wireframe approval · no Design or Engineering authorization</text>
+
+  <!-- Morning -->
+  <g transform="translate(60 130)">
+    <text x="0" y="-16" class="h">A · Morning / sufficient</text><rect class="phone" width="390" height="1080" rx="34"/>
+    <text x="24" y="48" class="title">Good morning</text><text x="310" y="43" class="h">⚙︎</text><text x="24" y="72" class="xs">Updated 7:18 AM · Synthetic preview</text>
+    <rect x="20" y="92" width="350" height="112" rx="18" class="card"/><text x="38" y="124" class="s">TODAY'S STATUS</text><text x="38" y="155" class="h">Keep it steady today</text><text x="38" y="181" class="b">Around your usual pattern · Moderate confidence</text><circle cx="355" cy="105" r="12" class="anno"/><text x="351" y="110" class="an">2</text>
+    <text x="24" y="235" class="h">How do you feel?</text><rect x="20" y="252" width="350" height="70" rx="15" class="card"/>
+    <text x="38" y="277" class="s">ENERGY</text><text x="38" y="303" class="b">Okay</text><text x="145" y="277" class="s">SORENESS</text><text x="145" y="303" class="b">Some</text><text x="275" y="277" class="s">STRESS</text><text x="275" y="303" class="b">Medium</text><circle cx="355" cy="265" r="12" class="anno"/><text x="351" y="270" class="an">3</text>
+    <rect x="20" y="342" width="350" height="208" rx="18" class="muted"/><text x="38" y="374" class="s">TODAY'S ONE PLAN</text><text x="38" y="406" class="h">Keep your planned session comfortable</text><text x="38" y="433" class="b">20–40 min · Easy conversational effort</text><text x="38" y="469" class="b">Why: sleep is near usual; soreness is “Some.”</text><rect x="38" y="492" width="120" height="38" rx="10" class="btn"/><text x="74" y="516" class="bt">MARK DONE</text><rect x="170" y="492" width="86" height="38" rx="10" class="card"/><text x="191" y="516" class="s">ADJUST</text><text x="273" y="516" class="s">Why this plan ›</text><circle cx="355" cy="357" r="12" class="anno"/><text x="351" y="362" class="an">4</text>
+    <text x="24" y="585" class="h">Observations</text><rect x="20" y="600" width="350" height="144" rx="18" class="card"/>
+    <text x="38" y="630" class="b">Sleep</text><text x="260" y="630" class="s">Near usual · 7:10 AM</text><line x1="38" y1="642" x2="352" y2="642" class="line"/><text x="38" y="669" class="b">Activity &amp; load</text><text x="270" y="669" class="s">Usual · Yesterday</text><line x1="38" y1="681" x2="352" y2="681" class="line"/><text x="38" y="708" class="b">Overnight signals</text><text x="252" y="708" class="s">Mixed · 6:55 AM</text><circle cx="355" cy="613" r="12" class="anno"/><text x="351" y="618" class="an">5</text>
+    <rect x="20" y="764" width="350" height="102" rx="18" class="card"/><text x="38" y="796" class="h">Your priorities</text><text x="38" y="825" class="b">Move more · Sleep routine · Balanced meals</text><text x="38" y="849" class="s">Review priorities ›</text><circle cx="355" cy="777" r="12" class="anno"/><text x="351" y="782" class="an">6</text>
+    <rect x="20" y="882" width="350" height="58" rx="15" class="card"/><text x="38" y="917" class="b">Optional nutrition check-in ›</text><circle cx="355" cy="895" r="12" class="anno"/><text x="351" y="900" class="an">7</text>
+    <text x="72" y="973" class="xs">Fitness &amp; lifestyle information only · Not medical advice</text><line x1="20" y1="1000" x2="370" y2="1000" class="line"/><text x="37" y="1035" class="s">Today</text><text x="105" y="1035" class="s">Activity</text><text x="181" y="1035" class="s">Goals</text><text x="240" y="1035" class="s">Nutrition</text><text x="318" y="1035" class="s">Sleep</text>
+  </g>
+
+  <!-- Daytime -->
+  <g transform="translate(485 130)">
+    <text x="0" y="-16" class="h">B · Daytime / in progress</text><rect class="phone" width="390" height="1080" rx="34"/>
+    <text x="24" y="48" class="title">Good afternoon</text><text x="310" y="43" class="h">⚙︎</text><text x="24" y="72" class="xs">Updated 1:05 PM · Synthetic preview</text>
+    <rect x="20" y="92" width="350" height="92" rx="18" class="card"/><text x="38" y="124" class="s">TODAY'S STATUS</text><text x="38" y="155" class="h">Keep it steady today</text><text x="250" y="155" class="s">Moderate confidence</text>
+    <rect x="20" y="202" width="350" height="230" rx="18" class="muted"/><text x="38" y="234" class="s">PLAN IN PROGRESS</text><text x="38" y="268" class="h">Keep the remaining effort easy</text><text x="38" y="296" class="b">Recent activity is now above your usual midday load.</text><text x="38" y="332" class="b">10–20 min remaining · Easy conversation</text><rect x="38" y="366" width="120" height="38" rx="10" class="btn"/><text x="74" y="390" class="bt">MARK DONE</text><rect x="170" y="366" width="86" height="38" rx="10" class="card"/><text x="191" y="390" class="s">ADJUST</text><circle cx="355" cy="217" r="12" class="anno"/><text x="351" y="222" class="an">9</text>
+    <text x="24" y="470" class="h">Your check-in</text><rect x="20" y="486" width="350" height="64" rx="15" class="card"/><text x="38" y="516" class="b">Energy Okay · Soreness Some · Stress Medium</text><text x="285" y="538" class="s">Edit</text>
+    <text x="24" y="590" class="h">Observations</text><rect x="20" y="606" width="350" height="144" rx="18" class="card"/><text x="38" y="636" class="b">Sleep</text><text x="270" y="636" class="s">Near usual</text><line x1="38" y1="648" x2="352" y2="648" class="line"/><text x="38" y="675" class="b">Activity &amp; load</text><text x="260" y="675" class="s">Above usual</text><line x1="38" y1="687" x2="352" y2="687" class="line"/><text x="38" y="714" class="b">Overnight signals</text><text x="278" y="714" class="s">Mixed</text>
+    <rect x="20" y="772" width="350" height="90" rx="18" class="card"/><text x="38" y="804" class="h">Your priorities</text><text x="38" y="834" class="b">Move more · Sleep routine · +1</text>
+    <rect x="20" y="880" width="350" height="58" rx="15" class="card"/><text x="38" y="915" class="b">Optional nutrition check-in ›</text>
+    <text x="72" y="973" class="xs">Fitness &amp; lifestyle information only · Not medical advice</text><line x1="20" y1="1000" x2="370" y2="1000" class="line"/><text x="37" y="1035" class="s">Today</text><text x="105" y="1035" class="s">Activity</text><text x="181" y="1035" class="s">Goals</text><text x="240" y="1035" class="s">Nutrition</text><text x="318" y="1035" class="s">Sleep</text>
+  </g>
+
+  <!-- Evening -->
+  <g transform="translate(910 130)">
+    <text x="0" y="-16" class="h">C · Evening / completed</text><rect class="phone" width="390" height="1080" rx="34"/>
+    <text x="24" y="48" class="title">Good evening</text><text x="310" y="43" class="h">⚙︎</text><text x="24" y="72" class="xs">Updated 7:42 PM · Synthetic preview</text>
+    <rect x="20" y="92" width="350" height="92" rx="18" class="card"/><text x="38" y="124" class="s">TODAY'S STATUS</text><text x="38" y="155" class="h">Keep the evening easy</text><text x="262" y="155" class="s">Current</text>
+    <rect x="20" y="202" width="350" height="178" rx="18" class="muted"/><text x="38" y="234" class="s">TODAY'S PLAN · COMPLETED</text><text x="38" y="270" class="h">Comfortable activity complete ✓</text><text x="38" y="302" class="b">No harder replacement is added today.</text><text x="38" y="337" class="s">Review why this plan ›</text><circle cx="355" cy="217" r="12" class="anno"/><text x="348" y="222" class="an">10</text>
+    <rect x="20" y="400" width="350" height="132" rx="18" class="card"/><text x="38" y="432" class="h">Wind down</text><text x="38" y="463" class="b">Keep your usual bedtime routine.</text><text x="38" y="493" class="b">A brief gentle mobility option is available.</text>
+    <text x="24" y="570" class="h">Today at a glance</text><rect x="20" y="586" width="350" height="112" rx="18" class="card"/><text x="38" y="617" class="b">Sleep</text><text x="278" y="617" class="s">Near usual</text><text x="38" y="650" class="b">Activity &amp; load</text><text x="260" y="650" class="s">Above usual</text><text x="38" y="683" class="b">Overnight signals</text><text x="278" y="683" class="s">Mixed</text>
+    <rect x="20" y="718" width="350" height="142" rx="18" class="card"/><text x="38" y="750" class="h">Optional nutrition check-in</text><text x="38" y="782" class="b">□ Regular meal   □ Produce</text><text x="38" y="812" class="b">□ Protein source  □ Hydration</text><text x="38" y="842" class="s">Skip · No streak or penalty</text><circle cx="355" cy="733" r="12" class="anno"/><text x="351" y="738" class="an">7</text>
+    <rect x="20" y="878" width="350" height="60" rx="15" class="card"/><text x="38" y="914" class="b">Tomorrow starts with an unset check-in.</text>
+    <text x="72" y="973" class="xs">Fitness &amp; lifestyle information only · Not medical advice</text><line x1="20" y1="1000" x2="370" y2="1000" class="line"/><text x="37" y="1035" class="s">Today</text><text x="105" y="1035" class="s">Activity</text><text x="181" y="1035" class="s">Goals</text><text x="240" y="1035" class="s">Nutrition</text><text x="318" y="1035" class="s">Sleep</text>
+  </g>
+
+  <!-- Why -->
+  <g transform="translate(1335 130)">
+    <text x="0" y="-16" class="h">D · Why this plan</text><rect class="phone" width="390" height="1080" rx="34"/><text x="24" y="52" class="h">Why this plan</text><text x="330" y="52" class="b">Done</text>
+    <rect x="20" y="82" width="350" height="110" rx="18" class="card"/><text x="38" y="114" class="s">CONFIDENCE</text><text x="38" y="146" class="h">Moderate</text><text x="38" y="174" class="b">Coverage + freshness + agreement — not accuracy</text><circle cx="355" cy="97" r="12" class="anno"/><text x="351" y="102" class="an">8</text>
+    <text x="24" y="232" class="h">Observations used</text><rect x="20" y="248" width="350" height="250" rx="18" class="card"/><text x="38" y="282" class="b">Sleep · Near your usual pattern</text><text x="38" y="305" class="xs">Updated 7:10 AM · included</text><line x1="38" y1="320" x2="352" y2="320" class="line"/><text x="38" y="350" class="b">Activity/load · Around usual</text><text x="38" y="373" class="xs">Through yesterday · included</text><line x1="38" y1="388" x2="352" y2="388" class="line"/><text x="38" y="418" class="b">Overnight signals · Mixed</text><text x="38" y="441" class="xs">Updated 6:55 AM · included</text><line x1="38" y1="456" x2="352" y2="456" class="line"/><text x="38" y="482" class="b">User check-in · Some soreness</text>
+    <text x="24" y="538" class="h">Missing or excluded</text><rect x="20" y="554" width="350" height="92" rx="18" class="card"/><text x="38" y="588" class="b">No additional signal is available.</text><text x="38" y="616" class="s">Missing access cannot be distinguished from no data.</text>
+    <text x="24" y="687" class="h">How the plan follows</text><rect x="20" y="703" width="350" height="174" rx="18" class="muted"/><text x="38" y="737" class="s">OBSERVATION</text><text x="38" y="766" class="b">Recent signals are close to usual; soreness is Some.</text><text x="38" y="805" class="s">RECOMMENDATION</text><text x="38" y="834" class="b">Keep your planned session comfortable.</text><text x="38" y="860" class="xs">Experimental fitness heuristic · not clinically validated</text>
+    <rect x="20" y="899" width="350" height="70" rx="15" class="card"/><text x="38" y="930" class="b">About the method ›</text><text x="38" y="953" class="xs">Available only after AHC-11 approval</text>
+    <text x="72" y="1015" class="xs">Fitness &amp; lifestyle information only · Not medical advice</text>
+  </g>
+
+  <!-- Support state row -->
+  <text x="70" y="1260" class="title">Supporting interaction and conservative-state frames</text>
+  <g transform="translate(60 1300)">
+    <text x="0" y="-16" class="h">E · Quick check-in sheet</text><rect class="phone" width="390" height="900" rx="34"/><text x="24" y="52" class="h">How do you feel?</text><text x="24" y="78" class="s">Optional · You can skip or edit later</text>
+    <text x="24" y="126" class="h">Energy</text><rect x="20" y="142" width="350" height="54" rx="14" class="card"/><text x="42" y="175" class="b">Low        [ Okay ]        High</text>
+    <text x="24" y="242" class="h">Soreness</text><rect x="20" y="258" width="350" height="54" rx="14" class="card"/><text x="42" y="291" class="b">None        [ Some ]       A lot</text>
+    <text x="24" y="358" class="h">Stress</text><rect x="20" y="374" width="350" height="54" rx="14" class="card"/><text x="42" y="407" class="b">Low        [ Medium ]      High</text>
+    <rect x="20" y="470" width="350" height="96" rx="16" class="muted"/><text x="38" y="504" class="b">Your check-in can keep or lower the plan.</text><text x="38" y="534" class="b">It never unlocks a harder plan.</text><circle cx="355" cy="485" r="12" class="anno"/><text x="348" y="490" class="an">11</text>
+    <rect x="20" y="612" width="350" height="50" rx="12" class="btn"/><text x="173" y="643" class="bt">SAVE</text><text x="176" y="706" class="b">Skip</text>
+    <text x="38" y="790" class="xs">No symptom analysis · No diagnosis · Local-only proposed</text>
+  </g>
+
+  <g transform="translate(485 1300)">
+    <text x="0" y="-16" class="h">F · Low confidence / baseline</text><rect class="phone" width="390" height="900" rx="34"/><text x="24" y="52" class="title">Today</text><text x="310" y="47" class="h">⚙︎</text><text x="24" y="78" class="xs">Synthetic preview</text>
+    <rect x="20" y="100" width="350" height="130" rx="18" class="muted"/><text x="38" y="134" class="s">TODAY'S STATUS</text><text x="38" y="168" class="h">Not enough information yet</text><text x="38" y="198" class="b">Learning your usual pattern · Low confidence</text><circle cx="355" cy="115" r="12" class="anno"/><text x="348" y="120" class="an">12</text>
+    <rect x="20" y="252" width="350" height="174" rx="18" class="card"/><text x="38" y="286" class="s">CONSERVATIVE PLAN</text><text x="38" y="320" class="h">Keep activity comfortable</text><text x="38" y="351" class="b">Use the talk test and adjust to how you feel.</text><text x="38" y="393" class="s">Why this plan ›</text>
+    <rect x="20" y="450" width="350" height="145" rx="18" class="card"/><text x="38" y="484" class="h">Available information</text><text x="38" y="518" class="b">Sleep · recent</text><text x="38" y="548" class="b">Activity/load · unavailable</text><text x="38" y="578" class="b">Overnight signals · unavailable</text>
+    <rect x="20" y="620" width="350" height="76" rx="15" class="card"/><text x="38" y="653" class="b">Quick check-in remains available ›</text><text x="38" y="678" class="s">Access review is optional</text>
+    <text x="54" y="800" class="xs">No numeric score · No escalatory plan · No denial claim</text>
+  </g>
+
+  <g transform="translate(910 1300)">
+    <text x="0" y="-16" class="h">G · Conflicting signals</text><rect class="phone" width="390" height="900" rx="34"/><text x="24" y="52" class="title">Today</text><text x="310" y="47" class="h">⚙︎</text><text x="24" y="78" class="xs">Updated 7:18 AM · Synthetic preview</text>
+    <rect x="20" y="100" width="350" height="130" rx="18" class="muted"/><text x="38" y="134" class="s">TODAY'S STATUS</text><text x="38" y="168" class="h">Signals don’t agree</text><text x="38" y="198" class="b">No score shown · Low confidence</text><circle cx="355" cy="115" r="12" class="anno"/><text x="348" y="120" class="an">12</text>
+    <rect x="20" y="252" width="350" height="174" rx="18" class="card"/><text x="38" y="286" class="s">CONSERVATIVE PLAN</text><text x="38" y="320" class="h">Choose rest or gentle activity</text><text x="38" y="351" class="b">Recent inputs point in different directions.</text><text x="38" y="393" class="s">Adjust · Why this plan ›</text>
+    <rect x="20" y="450" width="350" height="160" rx="18" class="card"/><text x="38" y="484" class="h">Contributors</text><text x="38" y="520" class="b">Sleep · below usual</text><text x="38" y="551" class="b">Activity/load · around usual</text><text x="38" y="582" class="b">Overnight signals · above usual</text>
+    <rect x="20" y="635" width="350" height="74" rx="15" class="card"/><text x="38" y="668" class="b">Tell us how you feel ›</text><text x="38" y="694" class="s">Can only maintain or lower intensity</text>
+    <text x="60" y="800" class="xs">No cause stated · No illness inference · Check again later</text>
+  </g>
+
+  <g transform="translate(1335 1300)">
+    <text x="0" y="-16" class="h">H · Health data unavailable</text><rect class="phone" width="390" height="900" rx="34"/><text x="24" y="52" class="title">Today</text><text x="310" y="47" class="h">⚙︎</text>
+    <rect x="20" y="104" width="350" height="160" rx="18" class="muted"/><text x="38" y="140" class="h">No recent health data available</text><text x="38" y="174" class="b">This can mean there is no recent data or access</text><text x="38" y="199" class="b">is not available. Apple protects permission details.</text><text x="38" y="237" class="s">Review access (optional) ›</text><circle cx="355" cy="119" r="12" class="anno"/><text x="348" y="124" class="an">12</text>
+    <rect x="20" y="290" width="350" height="160" rx="18" class="card"/><text x="38" y="324" class="h">You can still check in</text><text x="38" y="358" class="b">Energy · Soreness · Stress</text><text x="38" y="392" class="b">Guidance stays general and comfortable.</text><text x="38" y="426" class="s">Start optional check-in ›</text>
+    <rect x="20" y="476" width="350" height="142" rx="18" class="card"/><text x="38" y="510" class="h">General plan</text><text x="38" y="545" class="b">Choose comfortable activity or rest.</text><text x="38" y="577" class="b">Use how you feel to adjust.</text>
+    <rect x="20" y="646" width="350" height="74" rx="15" class="dash"/><text x="38" y="679" class="b">Production/ambiguous build:</text><text x="38" y="704" class="s">No synthetic or personal-looking values</text>
+    <text x="64" y="800" class="xs">Fitness &amp; lifestyle information only · Not medical advice</text>
+  </g>
+
+  <rect x="60" y="2240" width="1665" height="190" rx="20" class="card"/><text x="85" y="2280" class="h">Approval boundary</text><text x="85" y="2315" class="b">Ben Wu must approve the complete named package “today-dashboard-wireframe-v0.6.”</text><text x="85" y="2345" class="b">Approval covers the Product structure and all eight frames together; it does not approve visual design, AHC-11’s algorithm, real HealthKit, Engineering, UAT, QA, or release.</text><text x="85" y="2385" class="s">Open decisions: nutrition placement · Mark done in MVP · daypart boundaries · “Feeling unwell” fixed context category.</text>
+</svg>

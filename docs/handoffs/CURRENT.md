@@ -1,83 +1,121 @@
 ---
-artifact_id: AHC-7-current-delivery-status-v1.0
-issue: AHC-7
+artifact_id: AHC-current-delivery-status-v1.1
+issue: AHC-12
 artifact_type: current-delivery-status
 owner_role: primary-orchestrator
-status: in-review
-version: v1.0
+status: github-integration-in-progress
+version: v1.1
 created_at: 2026-08-10
-updated_at: 2026-08-11
-candidate_commit: 83f46e9a401ea68f5145146ad78aed3a9388b09f
+updated_at: 2026-08-25
+candidate_commit: 2bca17fe8da77e1a20743d63bc66a0bdbb568ed9
 design_version: high-fidelity-v0.5
-build_id: AHC-7-83f46e9-Xcode26.3-iPhone17Pro-iOS26.3.1-20260811-165103-PDT
+build_id: AHC-12-local-2bca17f-debug-release
 data_classification: synthetic-only
 contains_personal_data: false
 approver: null
 approved_at: null
-supersedes: null
+supersedes: AHC-7-current-delivery-status-v1.0
 related_artifacts:
   - docs/workflow/LOCAL_FIRST_DELIVERY.md
   - docs/features/AHC-7/artifact-manifest.yaml
-  - docs/user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md
+  - docs/qa/AHC-7/results/integration-58415d4-candidate-83f46e9-run-2.md
+  - docs/user-testing/AHC-7/results/local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md
+  - docs/product/AHC-12/today-dashboard-product-v0.6.md
+  - docs/product/AHC-12/today-dashboard-acceptance-criteria-v0.6.md
+  - docs/product/AHC-12/today-dashboard-decision-log-v0.6.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.6/README.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.6/approvals/today-dashboard-wireframe-v0.6-ben-wu-2026-08-14.md
+  - docs/design/AHC-12/today-dashboard-visual-directions-v0.1/README.md
+  - docs/design/AHC-12/today-dashboard-visual-directions-v0.1/approvals/direction-c-teal-momentum-ben-wu-2026-08-16.md
+  - docs/design/AHC-12/high-fidelity-v0.2/README.md
+  - docs/design/AHC-12/high-fidelity-v0.2/approvals/high-fidelity-v0.2-ben-wu-2026-08-16.md
+  - docs/engineering/AHC-12/exact-candidate-0b59d4a-v0.6.md
+  - docs/user-testing/AHC-12/today-dashboard-uat-draft-v0.6.md
+  - docs/user-testing/AHC-12/results/local-uat-v0.6-0b59d4a-ben-wu-2026-08-17.md
+  - docs/product/AHC-12/today-dashboard-product-amendment-v0.7.md
+  - docs/product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.7.md
+  - docs/product/AHC-12/today-dashboard-decision-record-v0.7.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.7/README.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.7/approvals/today-dashboard-wireframe-v0.7-ben-wu-2026-08-18.md
+  - docs/design/AHC-12/high-fidelity-v0.3/README.md
+  - docs/design/AHC-12/high-fidelity-v0.3/approvals/high-fidelity-v0.3-ben-wu-2026-08-18.md
+  - docs/user-testing/AHC-12/today-dashboard-uat-draft-v0.7.md
+  - docs/engineering/AHC-12/exact-candidate-8e9e03f-v0.7.md
+  - docs/user-testing/AHC-12/results/local-uat-v0.7-8e9e03f-ben-wu-2026-08-20.md
+  - docs/product/AHC-12/today-dashboard-product-amendment-v0.8.md
+  - docs/product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.8.md
+  - docs/product/AHC-12/today-dashboard-decision-record-v0.8.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.8/README.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.8/approvals/today-dashboard-wireframe-v0.8-ben-wu-2026-08-20.md
+  - docs/design/AHC-12/high-fidelity-v0.4/README.md
+  - docs/design/AHC-12/high-fidelity-v0.4/review-feedback/why-used-signals-ben-wu-2026-08-20.md
+  - docs/design/AHC-12/high-fidelity-v0.4/approvals/high-fidelity-v0.4-ben-wu-2026-08-21.md
+  - docs/user-testing/AHC-12/today-dashboard-uat-draft-v0.8.md
+  - docs/engineering/AHC-12/exact-candidate-5749a31-v0.8.md
+  - docs/product/AHC-12/data-visualization-review-v0.1/README.md
+  - docs/design/AHC-12/data-visualization-concepts-v0.1/README.md
+  - docs/product/AHC-12/data-visualization-review-v0.1/decisions/concept-a-selected-ben-wu-2026-08-23.md
+  - docs/product/AHC-12/today-dashboard-product-amendment-v0.9.md
+  - docs/product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.9.md
+  - docs/product/AHC-12/today-dashboard-decision-record-v0.9.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.9/README.md
+  - docs/design/AHC-12/today-dashboard-wireframe-v0.9/approvals/today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md
+  - docs/design/AHC-12/high-fidelity-v0.5/README.md
+  - docs/design/AHC-12/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-25.md
+  - docs/user-testing/AHC-12/today-dashboard-uat-draft-v0.9.md
+  - docs/engineering/AHC-12/exact-candidate-2bca17f-v0.9.md
+  - docs/user-testing/AHC-12/results/local-uat-v0.9-2bca17f-ben-wu-2026-08-28.md
 ---
 
 # AI Health Coach — Current Delivery Status
 
-- Last updated: 2026-08-11 18:31 PDT (UTC-07:00)
-- Current phase: **QA_IN_PROGRESS**
+- Last updated: 2026-08-28 (PDT, UTC-07:00)
+- Current phase: **GITHUB_INTEGRATION**
 - Status: **IN PROGRESS — NO ACTION REQUIRED**
-- Action owner: **QA Engineer — independently verify the exact pushed integration commit and its UAT-approved app/test candidate**
-- Active role/subagent: **QA Engineer — starting exact pushed-candidate verification**
-- Feature: **AHC-7 — Synthetic-only Holistic Health and Personal Goals / Five-Destination IA**
-- Approved product specification: Revised Product direction is recorded in [`navigation-settings-delta-v0.2.md`](../product/AHC-7/navigation-settings-delta-v0.2.md), with Ben Wu's exact order decision in [`navigation-tab-order-decision-ben-wu-2026-08-11.md`](../product/AHC-7/decisions/navigation-tab-order-decision-ben-wu-2026-08-11.md): `Today / Activity / Goals / Nutrition / Sleep`.
-- Approved wireframe: [`navigation-settings-wireframe-v0.3/README.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/README.md) v0.3. Ben Wu's exact approval is archived in [`approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md`](../design/AHC-7/navigation-settings-wireframe-v0.3/approvals/navigation-settings-wireframe-v0.3-ben-wu-2026-08-11.md).
-- Approved UI/UX design: [`high-fidelity-v0.5/`](../design/AHC-7/high-fidelity-v0.5/) v0.5 — 80-render package integrity PASS. Ben Wu's exact approval is archived in [`approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md`](../design/AHC-7/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-11.md).
-- Branch: `codex/ahc-7-v0.5-navigation-settings`
-- Candidate commit: `83f46e9a401ea68f5145146ad78aed3a9388b09f` — **FIXED AND EXACT-CANDIDATE VALIDATED**.
-- Working tree: **DIRTY — POST-CANDIDATE EVIDENCE/HANDOFF DOCUMENTATION ONLY**. App, test, project, configuration, and script content remain exactly candidate `83f46e9`; any such change invalidates this evidence and requires a new candidate and full rerun.
-- Engineering implementation: **CODE COMPLETE** for approved v0.5 navigation, five-origin global Settings behavior, localization, semantic appearance, accessibility, and deterministic edge states.
-- Build status: **PASS** — clean Release and Debug test builds completed for exact candidate `83f46e9`.
-- Unit test status: **PASS — 8/8; 0 failed**.
-- UI test status: **PASS — 7/7; 0 failed**.
-- Local UAT status: **PASS / APPROVED** by Ben Wu against exact candidate `83f46e9`, Build ID, and locked guide v2.1. Evidence: [`local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md`](../user-testing/AHC-7/results/local-uat-v2.1-83f46e9-ben-wu-2026-08-11.md).
-- GitHub integration status: **PUSHED / VERIFIED; MERGE NOT_AUTHORIZED**. Remote branch `codex/ahc-7-v0.5-navigation-settings` points to integration commit `1fe31e744ea81c6300cbc6e21a7d887dcfd92195`, which contains exact UAT-approved app/test candidate `83f46e9` plus documentation-only evidence commits.
-- QA status: **IN PROGRESS**. Independent QA is verifying pushed integration commit `1fe31e7` and app/test candidate `83f46e9`.
-- Release status: **NOT_AUTHORIZED**. Production deployment, App Store submission, rollout, and release approval have not occurred.
+- Action owner: **Coding Engineer — publish a documentation-complete integration commit containing exact UAT-approved candidate `2bca17f`, verify the advertised remote SHA, and hand it to QA**
+- Active role/subagent: **Coding Engineer — GitHub integration publication and verification**
+- Feature: **AHC-12 — Today Dashboard and Recommendations v0.6**. This Product phase reorganizes the Today information hierarchy using synthetic/fail-closed data only. AHC-11 remains the dependency for any future explainable numeric recovery-score algorithm.
+- Approved product specification: **v0.6–v0.8 BASELINE PLUS APPROVED v0.9 CONCEPT A AMENDMENT** — [`today-dashboard-product-amendment-v0.9.md`](../product/AHC-12/today-dashboard-product-amendment-v0.9.md), [`today-dashboard-acceptance-criteria-amendment-v0.9.md`](../product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.9.md), and [`today-dashboard-decision-record-v0.9.md`](../product/AHC-12/today-dashboard-decision-record-v0.9.md), bounded by Ben Wu's exact v0.9 wireframe approval.
+- Approved wireframe: **APPROVED BY BEN WU — 2026-08-24** — complete eight-frame [`today-dashboard-wireframe-v0.9`](../design/AHC-12/today-dashboard-wireframe-v0.9/README.md); exact approval is archived in [`today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md`](../design/AHC-12/today-dashboard-wireframe-v0.9/approvals/today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md). SVG `ab7901c1…`, PNG `a6188521…`.
+- Approved UI/UX design: **APPROVED BY BEN WU — 2026-08-25** — complete [`high-fidelity-v0.5`](../design/AHC-12/high-fidelity-v0.5/README.md) covers Concept A with 336 individual renders plus three review sheets. Validation PASS: 336/336 dimensions/signatures, 339/339 image checksum entries, and 15/15 durable package entries. Screen manifest SHA-256 `656f96b8151be06f46a77ce39e6acc35864fae28a04b4e9e66770e988215e97f`; package manifest SHA-256 `7a711eeb142db6c0d46fa4c4dc2df5f6de00c88416fb23536cf6c17d3c490002`. Exact approval: [`high-fidelity-v0.5-ben-wu-2026-08-25.md`](../design/AHC-12/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-25.md).
+- Branch: `codex/ahc-12-today-dashboard-v0.6`.
+- Candidate commit: **`2bca17fe8da77e1a20743d63bc66a0bdbb568ed9` — FIXED, EXACT-CANDIDATE VALIDATED, LOCAL ONLY / NOT PUSHED**.
+- Working tree: **DIRTY — POST-CANDIDATE PRODUCT, DESIGN, QA, EVIDENCE, UAT GUIDE, AHC-7 MANIFEST, AND CURRENT STATUS DOCUMENTATION ONLY**. Candidate app/test/configuration/project/script scope is clean and fixed at `2bca17f`; any executable-input change invalidates this evidence and requires a new candidate plus complete rerun.
+- Engineering implementation: **CODE COMPLETE FOR v0.9 / approved `high-fidelity-v0.5`** — qualitative personal-baseline strips use three equal categorical slots, explicit text and selected diamond/container; missing, stale, excluded, unavailable, Production, and ambiguous states show no marker; Overnight Mixed remains outside the strip. Bilingual localization, AX5/VoiceOver semantics, exact routes/return behavior, inherited safety behavior, and deterministic coverage are implemented.
+- Build status: **PASS — EXACT CANDIDATE**. Release clean build PASS; Debug build/test PASS. Final xcresult: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.25_22-52-47--0700.xcresult`.
+- Unit test status: **PASS — 15 passed, 0 failed**.
+- UI test status: **PASS — 23 passed, 0 failed**.
+- Local UAT status: **PASS / APPROVED BY BEN WU — 2026-08-28** for exact candidate `2bca17f`, Build ID `AHC-12-local-2bca17f-debug-release`, and locked guide v0.9. Exact human evidence: [`local-uat-v0.9-2bca17f-ben-wu-2026-08-28.md`](../user-testing/AHC-12/results/local-uat-v0.9-2bca17f-ben-wu-2026-08-28.md). No additional scenario notes or defects were supplied.
+- GitHub integration status: **AUTHORIZED BY EXACT-CANDIDATE UAT PASS / PUBLICATION IN PROGRESS**. The remote branch and integration SHA must be independently verified before QA begins.
+- QA status: **NOT STARTED FOR AHC-12**. AHC-12 cannot enter QA before exact-candidate Local UAT approval and authorized GitHub publication. Historical AHC-7 QA remains FAIL — run 2.
+- Release status: **NOT_AUTHORIZED**. Merge, TestFlight, App Store submission, rollout, and Production deployment have not been approved.
 - Blockers:
-- **No active integration blocker.** Merge and deployment remain blocked on independent QA PASS and later Release approval.
-- Next action: **QA Engineer verifies the exact pushed branch, reruns required checks, and archives QA evidence.** Failures route automatically to Engineering repair; Ben does not need to relay anything between roles.
-- Required UAT guide: [`personal-goals-local-xcode-uat-v2.1.md`](../user-testing/AHC-7/personal-goals-local-xcode-uat-v2.1.md) v2.1 — **LOCKED TO CANDIDATE / READY FOR HUMAN EXECUTION / NOT EXECUTED**. Locked-guide SHA-256: `c5db560c8efe343d3b85e5c1642b7975c201122145f0d9a1c507561beff6d929`.
+  - **No active UAT or Engineering blocker. Remote publication and exact advertised-SHA verification are pending.**
+  - Historical AHC-7 `QA-CI-001` remains unresolved for that integration; it does not invalidate the new local AHC-12 candidate but must be addressed before any exact pushed candidate can pass QA.
+  - The current authorized runtime remains synthetic-only; real HealthKit and AI recommendation processing require their own approved dependencies and gates.
+- Next action: **Coding Engineer creates a scoped documentation integration commit without changing candidate executable inputs, pushes `codex/ahc-12-today-dashboard-v0.6`, verifies the exact remote SHA and candidate ancestry/content identity, then routes the exact pushed commit to independent QA.**
+- Required UAT guide: [`today-dashboard-uat-draft-v0.9.md`](../user-testing/AHC-12/today-dashboard-uat-draft-v0.9.md) — **LOCKED / EXECUTED / PASS RECORDED SEPARATELY**. SHA-256 `ce126182861333e7a937554eea8762b9750ee97f8c82ed86ebd8749db8bde9b0`.
 - Safety gates:
-  - Fitness and lifestyle guidance only; no diagnosis or treatment.
-  - Conservative, fail-closed behavior remains required for missing, stale, contradictory, anomalous, or unavailable health signals.
-  - No new HealthKit type, entitlement, permission prompt, or data access may be added without an approved plain-language purpose and renewed review.
-  - Raw health data, personal meal images, and sensitive user values must not enter logs, analytics, screenshots, GitHub, Linear, QA evidence, or this handoff.
-  - Static design approval does not satisfy rendered accessibility, localization, contrast, Dynamic Type, VoiceOver, Reduce Motion, or edge-state verification.
-  - No agent may record human UAT, infer UAT approval, or add `gate:uat-approved`.
-  - Without explicit Ben Wu UAT approval against the exact candidate: **GitHub push, merge, QA promotion, and Production deployment remain NOT_AUTHORIZED**.
+  - Fitness and lifestyle guidance only; no diagnosis, treatment, illness prediction, or medical certainty.
+  - Use personal baselines and expose confidence, missing data, freshness, and contributing signals.
+  - Do not let one HRV value or an opaque score override user-reported energy, soreness, stress, or acute-discomfort safety handling.
+  - Missing, stale, contradictory, anomalous, unavailable, or low-confidence data must produce conservative, fail-closed guidance.
+  - No new HealthKit type, entitlement, permission prompt, AI/provider call, external upload, or sensitive-data logging is authorized by this visual/content change.
+  - Traditional Chinese and English, Light/Dark, Dynamic Type, VoiceOver, Reduce Motion, and required edge states remain mandatory Design and QA gates.
+  - Product and wireframe approval do not imply visual approval; visual approval does not imply Engineering, UAT, QA, merge, or Release approval.
+  - Without a new exact-candidate manual UAT PASS from Ben Wu: **GitHub push is NOT_AUTHORIZED**.
+  - Without exact-pushed-commit QA PASS and Release approval: **merge and Production deployment are NOT_AUTHORIZED**.
 
-## Local validation evidence
+## Historical AHC-7 QA run-2 evidence
 
-- Validation command: `AHC_SIMULATOR_DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' bash scripts/check.sh`
-- Exact-candidate command completion: exit code `0`; `** TEST SUCCEEDED **`.
-- Release build: **PASS** — clean Release build completed for `generic/platform=iOS Simulator`.
-- Debug build: **PASS** — clean Debug test build completed for iPhone 17 Pro / iOS 26.3.1 and launched both XCTest targets.
-- Candidate: `83f46e9a401ea68f5145146ad78aed3a9388b09f`.
-- Build ID: `AHC-7-83f46e9-Xcode26.3-iPhone17Pro-iOS26.3.1-20260811-165103-PDT`.
-- Unit Tests: **PASS — 8 passed, 0 failed**.
-- UI Tests: **PASS — 7 passed, 0 failed**.
-- Combined automated tests: **15 passed, 0 failed, 15 executed**.
-- First true error: **none**.
-- XCTest result bundle: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.11_16-51-03--0700.xcresult`
-- `xcresulttool` summary: `Passed`; 15 total, 15 passed, 0 failed, 0 skipped, 0 expected failures.
-- Exact evidence: [`exact-candidate-83f46e9-mac-2026-08-11.md`](../engineering/AHC-7/test-evidence/exact-candidate-83f46e9-mac-2026-08-11.md).
-
-## Delivery-system setup
-
-- Setup status: **COMMITTED LOCALLY — RUNTIME DISCOVERY PASS**. In the immediately preceding setup approval context, Ben replied exactly `allowed` on 2026-08-10. This authorized only the reviewed workflow/configuration setup diff; it excluded application/test repair files and did not authorize GitHub push, merge, or deployment.
-- Primary Orchestrator: parent Desktop Codex Project task.
-- Project-scoped custom agents: `product_manager`, `ui_ux_designer`, `coding_engineer`, and `qa_engineer` are present under `.codex/agents/` with all required fields, inherited model selection, and role-appropriate sandbox defaults.
-- Workflow: [`docs/workflow/LOCAL_FIRST_DELIVERY.md`](../workflow/LOCAL_FIRST_DELIVERY.md) v1.0.
-- Validation PASS: repository scope guard, TOML required-field/static schema checks, YAML parse/schema, manifest path existence, `git diff --check`, latest xcresult existence, and clean staging area.
-- Runtime discovery: **PASS** in a fresh read-only ephemeral Codex session. It discovered exactly `product_manager`, `ui_ux_designer`, `coding_engineer`, and `qa_engineer`.
-- Setup commit: local-only `chore: install local-first delivery agents`; no GitHub push occurred. The final commit SHA is the `HEAD` containing this file after its status-recording amend.
+- Integration commit: `58415d4c72a617f9f300777b27546d732a3fc544`
+- UAT-approved app/test candidate: `83f46e9a401ea68f5145146ad78aed3a9388b09f`
+- Command: `AHC_SIMULATOR_DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' bash scripts/check.sh`
+- Release build: **PASS**
+- Debug build/test: **PASS**
+- Unit Tests: **8 passed, 0 failed**
+- UI Tests: **7 passed, 0 failed**
+- Combined: **15 passed, 0 failed**
+- First build/test error: **none**
+- xcresult: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.12_01-39-06--0700.xcresult`
+- QA conclusion: **FAIL** because acceptance/CI gates remained unsatisfied despite green local automation.
