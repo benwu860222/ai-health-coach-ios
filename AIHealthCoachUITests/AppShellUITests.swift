@@ -18,6 +18,21 @@ final class AppShellUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
 
+    private func attachScreenshot(_ name: String, of app: XCUIApplication) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func reveal(_ target: XCUIElement, in scrollContainer: XCUIElement, maxSwipes: Int = 3) {
+        XCTAssertTrue(target.exists, "Missing element before scroll: \(target)")
+        for _ in 0..<maxSwipes where !target.isHittable {
+            scrollContainer.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(target.isHittable, "Element did not become hittable after bounded scrolling: \(target)")
+    }
+
     func testFiveDestinationIAAndSettingsToolbar() {
         let app = launch()
         let expectedOrder = ["Today", "Activity", "Goals", "Nutrition", "Sleep"]
@@ -115,6 +130,7 @@ final class AppShellUITests: XCTestCase {
         let app = launch(appearance: "Dark", edge: "conflicting")
         XCTAssertTrue(element(withIdentifier: "edge-state-conflicting", in: app).waitForExistence(timeout: 5))
         XCTAssertFalse(element(withIdentifier: "recovery-card", in: app).exists)
+        attachScreenshot("today-fail-closed-dark", of: app)
         let settings = element(withIdentifier: "settings-toolbar-button-today", in: app)
         settings.tap()
         XCTAssertTrue(element(withIdentifier: "settings-screen", in: app).waitForExistence(timeout: 5))
@@ -129,6 +145,7 @@ final class AppShellUITests: XCTestCase {
         XCTAssertTrue(status.label.localizedCaseInsensitiveContains("freshness"))
         XCTAssertTrue(status.label.localizedCaseInsensitiveContains("contributing"))
         XCTAssertTrue(element(withIdentifier: "today-checkin", in: app).exists)
+        attachScreenshot("today-normal-en", of: app)
     }
 
     func testTodayCheckInWhyAndCompletionWorkflows() {
@@ -156,6 +173,9 @@ final class AppShellUITests: XCTestCase {
                 XCTAssertTrue(element(withIdentifier: "context-sheet", in: app).waitForExistence(timeout: 5))
                 app.buttons["Cancel"].tap()
             }
+            if fixture == "production-ambiguous" {
+                attachScreenshot("today-fail-closed-production-ambiguous", of: app)
+            }
             app.terminate()
         }
     }
@@ -166,6 +186,7 @@ final class AppShellUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(element(withIdentifier: "nutrition-sheet", in: app).waitForExistence(timeout: 5))
         XCTAssertTrue(app.navigationBars["營養回報"].exists)
+        attachScreenshot("today-nutrition-zh-Hant-dark-AX5", of: app)
         app.swipeUp()
         app.swipeUp()
         XCTAssertTrue(element(withIdentifier: "nutrition-not-today", in: app).waitForExistence(timeout: 5))
@@ -212,9 +233,12 @@ final class AppShellUITests: XCTestCase {
         XCTAssertFalse(app.textFields.firstMatch.exists)
         XCTAssertFalse(app.textViews.firstMatch.exists)
         element(withIdentifier: "context-option-painInjury", in: app).tap()
-        app.swipeUp()
-        app.buttons["Apply"].tap()
+        let apply = element(withIdentifier: "context-apply", in: app)
+        reveal(apply, in: element(withIdentifier: "context-sheet", in: app))
+        apply.tap()
         XCTAssertTrue(element(withIdentifier: "conservative-override-sheet", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["This context can only lower today's intensity."].exists)
+        attachScreenshot("today-pain-injury-conservative-override", of: app)
     }
 
     func testTodayGoalsTerminologyAndNavigation() {

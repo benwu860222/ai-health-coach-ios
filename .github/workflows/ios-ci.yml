@@ -3,7 +3,9 @@ name: iOS CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches:
+      - main
+      - codex/ahc-12-today-dashboard-v0.6
 
 permissions:
   contents: read
