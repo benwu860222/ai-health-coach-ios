@@ -16,10 +16,42 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Install pinned ripgrep 14.1.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          rg_version='14.1.1'
+          case "$(uname -m)" in
+            x86_64)
+              rg_target='x86_64-apple-darwin'
+              rg_sha256='fc87e78f7cb3fea12d69072e7ef3b21509754717b746368fd40d88963630e2b3'
+              ;;
+            arm64)
+              rg_target='aarch64-apple-darwin'
+              rg_sha256='24ad76777745fbff131c8fbc466742b011f925bfa4fffa2ded6def23b5b937be'
+              ;;
+            *)
+              echo "Unsupported macOS runner architecture: $(uname -m)" >&2
+              exit 1
+              ;;
+          esac
+          rg_archive="ripgrep-${rg_version}-${rg_target}.tar.gz"
+          rg_url="https://github.com/BurntSushi/ripgrep/releases/download/${rg_version}/${rg_archive}"
+          rg_download="${RUNNER_TEMP}/${rg_archive}"
+          rg_install="${RUNNER_TEMP}/ripgrep-${rg_version}"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --tlsv1.2 \
+            "${rg_url}" --output "${rg_download}"
+          printf '%s  %s\n' "${rg_sha256}" "${rg_download}" | shasum -a 256 -c -
+          mkdir -p "${rg_install}"
+          tar -xzf "${rg_download}" -C "${rg_install}" --strip-components=1
+          printf '%s\n' "${rg_install}" >> "${GITHUB_PATH}"
+          "${rg_install}/rg" --version | grep -Fxq "ripgrep ${rg_version}"
       - name: Select pinned Xcode 16.4
         run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
       - name: Record toolchain
-        run: xcodebuild -version
+        run: |
+          xcodebuild -version
+          rg --version
       - name: Build and test
         run: ./scripts/check.sh
       - name: Upload failure evidence
