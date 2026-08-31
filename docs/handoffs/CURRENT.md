@@ -7,9 +7,9 @@ status: github-integration-in-progress
 version: v1.1
 created_at: 2026-08-10
 updated_at: 2026-08-25
-candidate_commit: 29045ea3ed93dc823072dd55b4433318b6481424
+candidate_commit: d0ba49dec72ce719719ea12100e23023423c5c6f
 design_version: high-fidelity-v0.5
-build_id: AHC-12-local-29045ea-qa-repair-1-debug-release
+build_id: AHC-12-local-d0ba49d-ci-follow-up-debug-release
 data_classification: synthetic-only
 contains_personal_data: false
 approver: null
@@ -73,36 +73,39 @@ related_artifacts:
   - docs/engineering/AHC-12/exact-candidate-29045ea-qa-repair-1-v0.9.md
   - docs/user-testing/AHC-12/today-dashboard-uat-repair-loop-1-v0.9.md
   - docs/user-testing/AHC-12/results/local-uat-qa-repair-loop-1-v0.9-29045ea-ben-wu-2026-08-30.md
+  - docs/engineering/AHC-12/exact-candidate-d0ba49d-ci-follow-up-v0.9.md
+  - docs/user-testing/AHC-12/today-dashboard-uat-ci-follow-up-v0.9-d0ba49d.md
+  - docs/user-testing/AHC-12/results/local-uat-ci-follow-up-v0.9-d0ba49d-ben-wu-2026-08-31.md
 ---
 
 # AI Health Coach — Current Delivery Status
 
-- Last updated: 2026-08-30 (PDT, UTC-07:00)
+- Last updated: 2026-08-31 (PDT, UTC-07:00)
 - Current phase: **GITHUB_INTEGRATION**
 - Status: **IN PROGRESS — NO ACTION REQUIRED**
-- Action owner: **Primary Orchestrator — publish the UAT-approved repair candidate and complete QA Run 1/repair/UAT evidence, verify remote SHA and CI, then route QA Run 2**
-- Active role/subagent: **Primary Orchestrator — repair integration publication and provider verification**
+- Action owner: **Primary Orchestrator — publish the UAT-approved CI follow-up candidate, verify exact remote SHA and GitHub Actions, then route QA Run 2**
+- Active role/subagent: **Primary Orchestrator — exact-head integration and CI verification**
 - Feature: **AHC-12 — Today Dashboard and Recommendations v0.6**. This Product phase reorganizes the Today information hierarchy using synthetic/fail-closed data only. AHC-11 remains the dependency for any future explainable numeric recovery-score algorithm.
 - Approved product specification: **v0.6–v0.8 BASELINE PLUS APPROVED v0.9 CONCEPT A AMENDMENT** — [`today-dashboard-product-amendment-v0.9.md`](../product/AHC-12/today-dashboard-product-amendment-v0.9.md), [`today-dashboard-acceptance-criteria-amendment-v0.9.md`](../product/AHC-12/today-dashboard-acceptance-criteria-amendment-v0.9.md), and [`today-dashboard-decision-record-v0.9.md`](../product/AHC-12/today-dashboard-decision-record-v0.9.md), bounded by Ben Wu's exact v0.9 wireframe approval.
 - Approved wireframe: **APPROVED BY BEN WU — 2026-08-24** — complete eight-frame [`today-dashboard-wireframe-v0.9`](../design/AHC-12/today-dashboard-wireframe-v0.9/README.md); exact approval is archived in [`today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md`](../design/AHC-12/today-dashboard-wireframe-v0.9/approvals/today-dashboard-wireframe-v0.9-ben-wu-2026-08-24.md). SVG `ab7901c1…`, PNG `a6188521…`.
 - Approved UI/UX design: **APPROVED BY BEN WU — 2026-08-25** — complete [`high-fidelity-v0.5`](../design/AHC-12/high-fidelity-v0.5/README.md) covers Concept A with 336 individual renders plus three review sheets. Validation PASS: 336/336 dimensions/signatures, 339/339 image checksum entries, and 15/15 durable package entries. Screen manifest SHA-256 `656f96b8151be06f46a77ce39e6acc35864fae28a04b4e9e66770e988215e97f`; package manifest SHA-256 `7a711eeb142db6c0d46fa4c4dc2df5f6de00c88416fb23536cf6c17d3c490002`. Exact approval: [`high-fidelity-v0.5-ben-wu-2026-08-25.md`](../design/AHC-12/high-fidelity-v0.5/approvals/high-fidelity-v0.5-ben-wu-2026-08-25.md).
 - Branch: `codex/ahc-12-today-dashboard-v0.6`.
-- Candidate commit: **`29045ea3ed93dc823072dd55b4433318b6481424` — FIXED, EXACT-CANDIDATE VALIDATED, UAT-APPROVED, PUBLICATION IN PROGRESS**. It repairs QA Run 1 UI automation, screenshot evidence, and CI trigger inputs without changing app runtime source or approved visuals.
+- Candidate commit: **`d0ba49dec72ce719719ea12100e23023423c5c6f` — FIXED, EXACT-CANDIDATE VALIDATED, UAT-APPROVED, PUBLICATION IN PROGRESS**. It adds only pinned, checksum-verified ripgrep setup plus Engineering evidence; app and test content is identical to UAT-approved `29045ea`.
 - Working tree: **DIRTY — POST-CANDIDATE Engineering evidence/UAT guide, Product reconciliation, QA Run 1 evidence, CURRENT status, and excluded AHC-7 artifacts only**. Candidate app/test/workflow inputs are fixed at `29045ea`; any such change invalidates this lock.
 - Engineering implementation: **CODE COMPLETE FOR v0.9 / approved `high-fidelity-v0.5`** — qualitative personal-baseline strips use three equal categorical slots, explicit text and selected diamond/container; missing, stale, excluded, unavailable, Production, and ambiguous states show no marker; Overnight Mixed remains outside the strip. Bilingual localization, AX5/VoiceOver semantics, exact routes/return behavior, inherited safety behavior, and deterministic coverage are implemented.
-- Build status: **PASS — REPAIR LOOP 1 EXACT CANDIDATE**. Release clean build PASS; Debug build/test PASS. Final xcresult: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.29_00-30-50--0700.xcresult`.
+- Build status: **PASS — CI-FOLLOW-UP EXACT CANDIDATE**. Release clean build PASS; Debug build/test PASS. Final xcresult: `/var/folders/1q/z68ly8n17_v92pqjc9ddnybh0000gn/T/ai-health-coach-derived-data/Logs/Test/Run-AIHealthCoach-2026.08.30_00-35-24--0700.xcresult`.
 - Unit test status: **PASS — 15 passed, 0 failed**.
 - UI test status: **PASS — 23 passed, 0 failed**.
-- Local UAT status: **PASS / APPROVED BY BEN WU — 2026-08-30** for exact repair candidate `29045ea`, Build ID `AHC-12-local-29045ea-qa-repair-1-debug-release`, and locked repair-loop-1 guide. Evidence: [`local-uat-qa-repair-loop-1-v0.9-29045ea-ben-wu-2026-08-30.md`](../user-testing/AHC-12/results/local-uat-qa-repair-loop-1-v0.9-29045ea-ben-wu-2026-08-30.md).
-- GitHub integration status: **PUSHED / VERIFIED AT FINAL HEAD `5e4fc087147a81d8b9dfd803aa51c8379e3dd6f8`; QA FAIL / MERGE NOT_AUTHORIZED**. Candidate `2bca17f` ancestry and executable identity PASS; branch is not eligible for merge.
+- Local UAT status: **PASS / APPROVED BY BEN WU — 2026-08-31** for exact CI-follow-up candidate `d0ba49d`, Build ID `AHC-12-local-d0ba49d-ci-follow-up-debug-release`, and locked guide. Evidence: [`local-uat-ci-follow-up-v0.9-d0ba49d-ben-wu-2026-08-31.md`](../user-testing/AHC-12/results/local-uat-ci-follow-up-v0.9-d0ba49d-ben-wu-2026-08-31.md).
+- GitHub integration status: **REPAIR HEAD PUSHED / VERIFIED AT `e5fc18780acdbf35925b1f6b9073a8555347e886`; GITHUB ACTIONS FAILED / MERGE NOT_AUTHORIZED**. Workflow run `33299047808` failed before build/test with exit 127 because required tool `rg` was absent from PATH.
 - QA status: **RUN 1 FAIL / REPAIR LOOP 1 ENGINEERING COMPLETE / RUN 2 NOT STARTED**. Repair candidate exact validation: Release PASS, Debug PASS, Unit 15/15, UI 23/23, total 38/38; UI suite 450.739 seconds and full test action 468.409 seconds, within the 30-minute CI budget. Five named PNG attachments cover normal EN, fail-closed Dark, Production ambiguous, zh-Hant Dark AX5, and Pain/injury override. CI workflow now triggers on this branch while retaining PR/main, required script, and 30-minute timeout. Linear QA-SCOPE-001 is resolved against approved no-score/AHC-11 scope. Renewed UAT and publication are required before QA Run 2.
 - Release status: **NOT_AUTHORIZED**. Merge, TestFlight, App Store submission, rollout, and Production deployment have not been approved.
 - Blockers:
-  - **No active Engineering, Product, or UAT blocker. Repair-candidate publication, exact remote verification, and CI evidence are pending.**
+  - **No active Engineering or UAT blocker. Publication and exact-head GitHub Actions evidence are pending.**
   - Historical AHC-7 `QA-CI-001` remains unresolved for that integration; it does not invalidate the new local AHC-12 candidate but must be addressed before any exact pushed candidate can pass QA.
   - The current authorized runtime remains synthetic-only; real HealthKit and AI recommendation processing require their own approved dependencies and gates.
-- Next action: **Primary Orchestrator commits only the additive QA Run 1, Product reconciliation, repair evidence, repaired-guide/UAT, and CURRENT artifacts; pushes the repaired integration branch; verifies the exact remote head, candidate ancestry/content identity, and GitHub CI; then starts independent QA Run 2.**
-- Required UAT guide: [`today-dashboard-uat-repair-loop-1-v0.9.md`](../user-testing/AHC-12/today-dashboard-uat-repair-loop-1-v0.9.md) — **LOCKED / EXECUTED / PASS RECORDED SEPARATELY**. SHA-256 `97a47df82cc7d5c90bf086ddd6a9d1b911a09ff5831b0f73c81ef8478f7ae881`.
+- Next action: **Primary Orchestrator commits the additive exact-candidate/UAT/CURRENT documentation, pushes candidate `d0ba49d` and its documentation-only descendant, verifies the advertised remote SHA and candidate identity, waits for exact-head GitHub Actions PASS, then starts independent QA Run 2.**
+- Required UAT guide: [`today-dashboard-uat-ci-follow-up-v0.9-d0ba49d.md`](../user-testing/AHC-12/today-dashboard-uat-ci-follow-up-v0.9-d0ba49d.md) — **LOCKED / EXECUTED / PASS RECORDED SEPARATELY**. SHA-256 `f2396ba01acb14eff88d3f1e6606a1f73da782e629364ed606564c1d866dbe17`.
 - Safety gates:
   - Fitness and lifestyle guidance only; no diagnosis, treatment, illness prediction, or medical certainty.
   - Use personal baselines and expose confidence, missing data, freshness, and contributing signals.
